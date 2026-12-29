@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Trivia night game</title>
-<meta name="description" content="Five quizzes, two Who am I? rounds and phone buzzers. Get your friends around one screen.">
+<meta name="description" content="Five quizzes, Who am I? clues and phone buzzers. Get your friends around one screen.">
 <meta property="og:title" content="Trivia night">
-<meta property="og:description" content="Five quizzes, two Who am I? rounds and phone buzzers. Get your friends around one screen.">
+<meta property="og:description" content="Five quizzes, Who am I? clues and phone buzzers. Get your friends around one screen.">
 <meta property="og:type" content="website"><meta property="og:url" content="https://shikhar-diwali-party.onrender.com/trivia/">
 <meta property="og:image" content="https://shikhar-diwali-party.onrender.com/trivia/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -50,7 +50,6 @@ label{display:block;font-weight:600}.opts{display:grid;gap:12px;margin-bottom:20
 .hole{width:min(100%,82px);aspect-ratio:1;border-radius:50%;background:#b98a3e;box-shadow:inset 0 4px 0 #8f6727;display:grid;place-items:center;font-size:clamp(13px,2vw,16px);font-weight:600;overflow:hidden}
 @media(max-width:860px){.grid{grid-template-columns:minmax(0,2fr) repeat(var(--n),minmax(0,1fr));grid-template-rows:none;grid-auto-flow:row;gap:10px;align-items:center}.grid h3{justify-self:start;align-self:center;text-align:start}.coin,.hole{width:min(100%,64px)}}
 @media(max-width:560px){.grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:7px 8px}.grid h3{grid-column:1/-1;font-size:17px;margin-top:5px}.coin,.hole{width:min(100%,52px)}}
-@media(max-width:560px){.grid.who{grid-template-columns:minmax(0,1fr) repeat(var(--n),46px)}.grid.who h3{grid-column:auto}}
 .old{margin:14px 0 10px;padding-left:22px;font-size:18px}.old li{margin-bottom:3px}.old .now{font-weight:600;text-decoration:underline;text-underline-offset:3px}.cl{font-weight:600;margin-bottom:14px}
 .join{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:32px;align-items:start;margin-bottom:22px}.qr{background:#fff;border-radius:16px;aspect-ratio:1;overflow:hidden}.qr svg{width:100%;height:100%;display:block}
 .nums{list-style:none;padding:0;margin:0 0 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px}.nums li{display:grid;grid-template-columns:1.6em minmax(0,1fr) auto;gap:8px;align-items:center;background:var(--deep);border-radius:12px;padding:9px 14px;overflow-wrap:anywhere}.nums b{font:800 26px/1 "Baloo 2",sans-serif}.nums .in{background:var(--ivory);color:var(--black)}
@@ -65,6 +64,10 @@ ol.rank{list-style:none;padding:0;margin:0 0 24px;max-width:720px}.rank li{displ
 details{margin-top:18px}summary{cursor:pointer;min-height:44px;padding-top:10px;font-weight:600}.adj{display:grid;grid-template-columns:minmax(0,1fr) auto 92px auto;gap:8px;align-items:center;max-width:460px;margin-bottom:8px}.adj label{overflow-wrap:anywhere}.adj input{text-align:center;font-weight:600}
 .key{columns:2 320px;column-gap:36px}.key section{break-inside:avoid;margin-bottom:26px}.key dl{margin:0}.key dt{margin-top:10px}.key dd{margin:0;font-weight:600;color:#ffe2a0}
 .guess{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:18px}
+/* host's phone: controls */
+.ctl{margin-bottom:22px}.ctl h1{font-size:28px}.ctl .big{margin-bottom:12px}.ctl .card{margin-bottom:26px;padding:16px;box-shadow:0 8px 0 var(--deep)}.ctl .players{margin:18px 0}.ctl .tools{margin-top:18px}.ctl .row button{flex:1 1 auto;min-height:54px}
+.ctl .board{box-shadow:0 8px 0 var(--deep);margin-bottom:24px;border-width:8px;padding:6px}.busy{opacity:.55;transition:opacity .2s}
+@media(max-width:560px){.ctl .grid{gap:5px 8px;padding:6px 8px 10px}.ctl .grid h3{font-size:16px;margin-top:2px}.ctl .coin,.ctl .hole{width:46px}}
 /* TV and landscape screens: every size comes from --u (about 1% of the window height, set in fit()), so each screen fits without scrolling */
 .tv body{font-size:calc(var(--u)*3.3);line-height:1.35}
 .tv header,.tv main{width:100%;padding-inline:calc(var(--u)*3)}
@@ -85,13 +88,13 @@ details{margin-top:18px}summary{cursor:pointer;min-height:44px;padding-top:10px;
 .tv .setup .note{margin:calc(var(--u)*1.4) 0 0!important}
 .tv .players{flex-wrap:nowrap;gap:calc(var(--u)*1);margin-bottom:calc(var(--u)*1.8)}.tv .players li{flex:1 1 0;justify-content:space-between;gap:calc(var(--u)*1);padding:calc(var(--u)*.7) calc(var(--u)*1.6);border-radius:calc(var(--u)*1.4)}.tv .players b{font-size:calc(var(--u)*4)}
 .tv.many .players{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
-.tv main[data-s=board] h1{display:inline-block;margin-right:calc(var(--u)*3)}.tv main[data-s=board] h1+.note{display:inline-block;margin:0 0 calc(var(--u)*1.2)}
+.tv main[data-scr=board] h1{display:inline-block;margin-right:calc(var(--u)*3)}.tv main[data-scr=board] h1+.note{display:inline-block;margin:0 0 calc(var(--u)*1.2)}
 .tv .board{max-width:none;border-width:calc(var(--u)*1.4);border-radius:calc(var(--u)*2.4);padding:calc(var(--u)*1);box-shadow:none;margin-bottom:calc(var(--u)*1.6)}
 .tv .grid{gap:calc(var(--u)*1.2) calc(var(--u)*2);padding:calc(var(--u)*1) calc(var(--u)*1.5) calc(var(--u)*1.4)}.tv .grid h3{font-size:calc(var(--u)*3.2);line-height:1.05}
 .tv .coin,.tv .hole{width:calc(var(--u)*9.2);max-width:100%;padding:0;border-radius:50%;min-height:0}.tv .coin{font-size:calc(var(--u)*4.2);box-shadow:0 calc(var(--u)*.6) 0 var(--s)}.tv .hole{font-size:calc(var(--u)*2.8);box-shadow:inset 0 calc(var(--u)*.6) 0 #8f6727}
 .tv.many .coin,.tv.many .hole{width:calc(var(--u)*8.2)}
 .tv .card{border-width:calc(var(--u)*1.6);border-radius:calc(var(--u)*2.4);padding:calc(var(--u)*2.6) calc(var(--u)*4);box-shadow:none;margin-bottom:calc(var(--u)*2.2)}
-.tv .card .ask{font-size:calc(var(--u)*6.4);max-width:none;margin:.2em 0 .35em}.tv main[data-s=question] .old~.ask{font-size:calc(var(--u)*5.6)}
+.tv .card .ask{font-size:calc(var(--u)*6.4);max-width:none;margin:.2em 0 .35em}.tv main[data-scr=question] .old~.ask{font-size:calc(var(--u)*5.6)}
 .tv .old{font-size:calc(var(--u)*3.4);margin:calc(var(--u)*1.2) 0;padding-left:calc(var(--u)*4)}.tv .old li{margin-bottom:0}.tv .cl{margin-bottom:calc(var(--u)*1)}
 .tv .ans{padding:calc(var(--u)*1.4) calc(var(--u)*2.4);margin:0;border-radius:calc(var(--u)*1.6);font-size:calc(var(--u)*3.6)}.tv .ans b{font-size:calc(var(--u)*5.2)}
 .tv .big{font-size:calc(var(--u)*4.8);margin-bottom:calc(var(--u)*1.6)}.tv .time{min-width:7.5em}
@@ -105,12 +108,10 @@ details{margin-top:18px}summary{cursor:pointer;min-height:44px;padding-top:10px;
 </style>
 <main id="app" aria-live="polite"></main>
 <script>{
-let L=[["India fun facts","Mathematics","Desi meme origins","Popular anime","Shah Rukh Khan","Marvel Cinematic Universe"],
-["Desi pop culture","Tech","Olympics","2010s global pop music","Top content creators","Geography"]];
-// two quizzes on the same 12 themes; TB is one tie-breaker per theme, Set 1 themes first
-const NL=[["Indian street food","90s kid nostalgia","Scams and heists","Famous firsts and last words","Weird laws","Animals"],["Indian ads and slogans","Hollywood","Mythology","Startups and flops","Words English doesn’t have","Cricket controversies"]];
-const QZ=[{Q:[[
-[["How many spokes does the wheel on India’s flag have?","24","It is the Ashoka Chakra."],
+let L=[["India fun facts","Mathematics","Desi meme origins","Popular anime","Shah Rukh Khan","Marvel Cinematic Universe","Who am I?"],["Desi pop culture","Tech","Olympics","2010s global pop music","Top content creators","Geography","Who am I?"]],NL=[["Indian street food","90s kid nostalgia","Scams and heists","Famous firsts and last words","Weird laws","Animals","Who am I?"],["Indian ads and slogans","Hollywood","Mythology","Startups and flops","Words English doesn’t have","Cricket controversies","Who am I?"]];
+// five quizzes: 1 and 2 share the themes in L, 3 to 5 the themes in NL. The seventh theme in each set is "Who am I?":
+// its questions are [five clues from vague to clear, answer, fact, topic]. TB is one tie-breaker for each of the other 12 themes, Set 1 first
+const QZ=[{Q:[[[["How many spokes does the wheel on India’s flag have?","24","It is the Ashoka Chakra."],
 ["Which board game descends from the ancient Indian game chaturanga?","Chess","Chaturanga had infantry, cavalry, elephants and chariots."],
 ["Houses in the village of Shani Shingnapur, Maharashtra, traditionally lack what?","Doors","Villagers trust Lord Shani to guard their homes."],
 ["Hikkim, often billed as home to the world’s highest post office, is in which Indian state?","Himachal Pradesh","It is in the Spiti valley, above 4,000 metres."],
@@ -139,9 +140,13 @@ const QZ=[{Q:[[
 ["How many Infinity Stones are there?","6","They are Space, Mind, Reality, Power, Time and Soul."],
 ["Which food do the team eat after the battle in The Avengers (2012)?","Shawarma","It is the scene at the very end of the credits."],
 ["Which AI became Tony Stark’s assistant after J.A.R.V.I.S.?","F.R.I.D.A.Y.","She takes over in Avengers: Age of Ultron."],
-["Which prison holds Captain America’s allies in Civil War?","The Raft","It is an underwater prison built for people with powers."]]
-],[
-[["What is Jethalal’s shop called in Taarak Mehta Ka Ooltah Chashmah?","Gada Electronics","Gada is his surname."],
+["Which prison holds Captain America’s allies in Civil War?","The Raft","It is an underwater prison built for people with powers."]],
+[[["People visit me, but nobody lives with me for good.","I don’t belong to any country.","I am technically a desert.","I hold most of the world’s fresh water.","I am the continent at the South Pole."],"Antarctica","The fresh water is locked up in its ice.","Geography"],
+[["I was discovered through home videos online.","I am Canadian.","Usher helped launch my career.","My fans have their own name, ending in “-liebers”.","My hits include “Baby” and “Sorry”."],"Justin Bieber","His fans are Beliebers.","2010s global pop music"],
+[["I can last for years without going bad.","I have been used to treat wounds.","People have collected me for thousands of years.","My makers visit millions of flowers for a single jar.","Bees make me."],"Honey","Salt fits the first three clues.","Unexpected facts"],
+[["I am a woman from Scotland.","I didn’t learn how unusual I was until late in life.","Scientists tested me and were amazed.","They handed me worn T-shirts and asked me to sniff them.","I can smell Parkinson’s disease."],"The woman who can smell Parkinson’s","Accept Joy Milne. The first three clues also fit Jo Cameron, who feels no pain.","Real-life superhumans"],
+[["I did poorly when I came out.","Today I am called a classic.","Two of my stars are Aamir and Salman Khan.","My villain has a twin brother.","My heroes, Amar and Prem, both want to marry an heiress."],"Andaz Apna Apna","Sholay fits the first two clues. The villain is Teja, and his twin is Ram Gopal Bajaj.","Bollywood films"]]],
+[[["What is Jethalal’s shop called in Taarak Mehta Ka Ooltah Chashmah?","Gada Electronics","Gada is his surname."],
 ["In which fictional village is the series Panchayat set?","Phulera","Its hero, Abhishek, takes a job there as panchayat secretary."],
 ["Which actor played Shaktimaan on Doordarshan?","Mukesh Khanna","He had earlier played Bhishma in Mahabharat."],
 ["Who won the first season of Indian Idol?","Abhijeet Sawant","He won in 2005."],
@@ -170,8 +175,12 @@ const QZ=[{Q:[[
 ["What is the capital of Australia?","Canberra","It was purpose-built, as a compromise between Sydney and Melbourne."],
 ["Which river flows through Baghdad?","Tigris","The Euphrates runs to the west of the city."],
 ["Counting overseas territories, which country has the most time zones?","France","It has 12, one more than Russia."],
-["Name either of the two countries surrounded entirely by landlocked countries.","Liechtenstein or Uzbekistan","The term is “doubly landlocked”."]]
-]],
+["Name either of the two countries surrounded entirely by landlocked countries.","Liechtenstein or Uzbekistan","The term is “doubly landlocked”."]],
+[[["The name I was born with is not the one you know.","I played the keyboard to support my family when I was young.","I come from Chennai.","My first film as a composer was Roja.","I won two Oscars for Slumdog Millionaire."],"A.R. Rahman","He was born Dileep Kumar.","Desi pop culture"],
+[["I am a symbol of love, but I was built out of grief.","It took about 20,000 workers to make me.","I am made of white marble, and I seem to change colour through the day.","I stand on the bank of the Yamuna.","Shah Jahan built me in Agra."],"Taj Mahal","It is the tomb of Mumtaz Mahal.","India fun facts"],
+[["I am an alien stranded on Earth.","I only want to go home.","Humans find me very strange.","The device that calls my spaceship was stolen on my first day.","Aamir Khan played me."],"PK","The first three clues also fit E.T. and Jadoo.","Lost in space"],
+[["Botanically, I am a berry.","I am very slightly radioactive.","My wild relatives are full of big, hard seeds.","Most of me sold around the world are clones of one plant.","You peel me before you eat me."],"Banana","Grapes and tomatoes are berries too. The common type is called the Cavendish.","Unexpected facts"],
+[["Name three Indian batters, by the names fans use, starting with S, R and K.","S scored two Test triple centuries.","R has hit three double centuries in one-day internationals.","K has more one-day international centuries than anyone else.","S is Virender, R is a Sharma and K is Virat."],"Sehwag, Rohit, Kohli","All three parts are needed for the points.","SRK"]]]],
 TB:[["How tall is the Statue of Unity, in metres, without its base?",182,"metres"],
 ["In which year was Srinivasa Ramanujan born?",1887,""],
 ["In which year was Phir Hera Pheri released?",2006,""],
@@ -184,8 +193,7 @@ TB:[["How tall is the Statue of Unity, in metres, without its base?",182,"metres
 ["In which year was Justin Bieber’s “Baby” released?",2010,""],
 ["In which year did Bhuvan Bam start BB Ki Vines?",2015,""],
 ["How many countries in Africa are members of the United Nations?",54,"countries"]]},
-{Q:[[
-[["What is India’s national bird?","Peacock","It has held the title since 1963."],
+{Q:[[[["What is India’s national bird?","Peacock","It has held the title since 1963."],
 ["Which Indian city is known as the Pink City?","Jaipur","It was painted pink in 1876 to welcome a British royal visit."],
 ["The Kumbh Mela rotates between Prayagraj, Haridwar, Ujjain and which other place?","Nashik","Nashik’s fair is held on the banks of the Godavari."],
 ["Which lake in Manipur is famous for its floating islands?","Loktak Lake","The islands are called phumdis."],
@@ -214,9 +222,13 @@ TB:[["How tall is the Statue of Unity, in metres, without its base?",182,"metres
 ["Black Panther rules which fictional country?","Wakanda","It is hidden from the world behind advanced technology."],
 ["What is the name of the axe Thor gets in Infinity War?","Stormbreaker","Groot’s arm becomes its handle."],
 ["What is the name of Thanos’s home world?","Titan","Part of the Infinity War battle takes place there."],
-["What is the name of the “cat” in Captain Marvel?","Goose","It is really an alien called a Flerken, and it scratches out Nick Fury’s eye."]]
-],[
-[["In which web series does Manoj Bajpayee play secret agent Srikant Tiwari?","The Family Man","His family thinks he has a boring desk job."],
+["What is the name of the “cat” in Captain Marvel?","Goose","It is really an alien called a Flerken, and it scratches out Nick Fury’s eye."]],
+[[["I was born into a family of film stars.","My mother is the actress Tanuja.","My husband is an action star.","My first film with Shah Rukh Khan was Baazigar.","I played Simran in DDLJ and Anjali in Kuch Kuch Hota Hai."],"Kajol","Her husband is Ajay Devgn.","Shah Rukh Khan"],
+[["I was a merchant’s son who travelled around the Mediterranean.","I am an Italian from Pisa.","I helped bring Indian numerals to Europe.","My most famous puzzle is about breeding rabbits.","0, 1, 1, 2, 3, 5, 8, 13 is named after me."],"Fibonacci","Accept Leonardo of Pisa.","Mathematics"],
+[["People first wrote me off as a flop.","Today I am called a classic.","I star two heroes who are partners in crime.","I was shot among the rocky hills of Ramanagara, near Bengaluru.","My villain is Gabbar Singh."],"Sholay","The first three clues also fit Andaz Apna Apna.","Bollywood films"],
+[["I passed through the solar system, and I won’t be back.","I came from another star.","Some people wondered if I was an alien spacecraft.","I was the first visitor of my kind ever spotted, in 2017.","My name is Hawaiian and starts with an O."],"ʻOumuamua","Borisov and 3I/ATLAS also came from beyond the solar system. Accept any good try at the name.","Lost in space"],
+[["I have no way to the ocean.","I am smaller than Bengaluru.","I have no army of my own.","I use the Swiss franc, but I am not Switzerland.","I am a principality between Switzerland and Austria."],"Liechtenstein","The first three clues also fit Andorra. This is the other doubly landlocked country.","Landlocked countries"]]],
+[[["In which web series does Manoj Bajpayee play secret agent Srikant Tiwari?","The Family Man","His family thinks he has a boring desk job."],
 ["What is Pankaj Tripathi’s character in Mirzapur known as?","Kaleen Bhaiya","Carpets are the cover for his illegal business."],
 ["Which actor plays ACP Pradyuman in CID?","Shivaji Satam","He worked in a bank before acting full time."],
 ["Which actor played Harshad Mehta in the series Scam 1992?","Pratik Gandhi","He was already a well-known Gujarati theatre actor."],
@@ -245,8 +257,12 @@ TB:[["How tall is the Statue of Unity, in metres, without its base?",182,"metres
 ["Which is the largest country in the world by area?","Russia","It is nearly twice the size of the next largest, Canada."],
 ["What is the capital of Canada?","Ottawa","Many people guess Toronto."],
 ["Which strait lies between Tamil Nadu and northern Sri Lanka?","Palk Strait","The chain of shoals known as Ram Setu lies just south of it."],
-["Which country has the most islands in the world?","Sweden","It has more than 200,000, and most are uninhabited."]]
-]],
+["Which country has the most islands in the world?","Sweden","It has more than 200,000, and most are uninhabited."]],
+[[["I never sleep, not even on bank holidays.","I am younger than WhatsApp.","I am run by an organisation called NPCI.","Chai stalls and shopping malls both rely on me.","I move money between bank accounts when you scan a QR code."],"UPI","It stands for Unified Payments Interface.","Tech"],
+[["I try to be the perfect daughter-in-law.","I only exist on television.","My mother-in-law, Kokila, terrifies everyone.","I once washed a laptop with soap and water.","I am the heroine of Saath Nibhaana Saathiya."],"Gopi Bahu","Accept Gopi. The laptop scene has been a meme for years.","Desi meme origins"],
+[["I am an alien stranded on Earth.","I only want to go home.","A few humans help me and keep me out of trouble.","I am blue, and I need sunlight to use my powers.","I am Hrithik Roshan’s friend in Koi… Mil Gaya."],"Jadoo","The first three clues also fit E.T. and PK.","Not of this Earth"],
+[["I was born outside India.","I had to work on my Hindi when I started.","I was a model before I got films.","I was born in Hong Kong.","I danced to “Sheila Ki Jawani” and “Chikni Chameli”."],"Katrina Kaif","The first three clues also fit Jacqueline Fernandez, who was born in Bahrain.","Bollywood people"],
+[["Name three countries starting with S, R and K.","S is mountainous, rich and known for its banks.","R is the largest country in the world.","K is where you would go to see the Maasai Mara.","Their capitals are Bern, Moscow and Nairobi."],"Switzerland, Russia, Kenya","All three parts are needed for the points.","SRK"]]]],
 TB:[["In which year did India’s first passenger train run?",1853,""],
 ["What is the 100th prime number?",541," "],
 ["In which year did “Pawri ho rahi hai” go viral?",2021,""],
@@ -259,66 +275,6 @@ TB:[["In which year did India’s first passenger train run?",1853,""],
 ["In which year was “Call Me Maybe” released?",2011,""],
 ["In which year was the first YouTube video uploaded?",2005,""],
 ["How many countries share a land border with China?",14,"countries"]]},
-// quiz 3, Who am I?: each question is [five clues from vague to clear, answer, fact]
-{Q:[[[[["I am a symbol of love, but I was built out of grief.","It took about 20,000 workers to make me.","I am made of white marble, and I seem to change colour through the day.","I stand on the bank of the Yamuna.","Shah Jahan built me in Agra."],"Taj Mahal","It is the tomb of Mumtaz Mahal."],
-[["My first office was a church in a fishing village.","My early parts travelled by bicycle.","My headquarters are in Bengaluru.","I reached Mars on my first attempt.","I run the Chandrayaan missions."],"ISRO","The church was in Thumba, Kerala. Accept Indian Space Research Organisation."]],
-[[["I am worth nothing, yet you can’t run a bank without me.","Add me to anything and it stays the same.","Roman numerals have no symbol for me.","Brahmagupta wrote down rules for me in the 7th century.","You are never allowed to divide by me."],"Zero","Accept shunya."],
-[["I was a merchant’s son who travelled around the Mediterranean.","I am an Italian from Pisa.","I helped bring Indian numerals to Europe.","My most famous puzzle is about breeding rabbits.","0, 1, 1, 2, 3, 5, 8, 13 is named after me."],"Fibonacci","Accept Leonardo of Pisa."]],
-[[["Half the memes in your group chats come from me.","I came out in the year 2000.","I am a remake of a Malayalam film.","A wrong number brings my heroes a kidnapper’s call.","My heroes are Raju, Shyam and Baburao."],"Hera Pheri","The original is Ramji Rao Speaking."],
-[["I try to be the perfect daughter-in-law.","I only exist on television.","My mother-in-law, Kokila, terrifies everyone.","I once washed a laptop with soap and water.","I am the heroine of Saath Nibhaana Saathiya."],"Gopi Bahu","Accept Gopi. The laptop scene has been a meme for years."]],
-[[["I came here from the future.","I am terrified of mice.","I will do almost anything for dorayaki.","I keep hundreds of gadgets in one pocket.","I am a blue robot cat who looks after Nobita."],"Doraemon","He comes from the 22nd century."],
-[["As a child, almost everyone in my village avoided me.","I could eat ramen every day.","My dream was to lead my village.","I wear orange and make copies of myself.","A nine-tailed fox is sealed inside me."],"Naruto","His full name is Naruto Uzumaki."]],
-[[["I am a love story that would not leave the cinema.","I was my director’s first film.","I begin in London and end in Punjab.","I ran for more than 20 years at Maratha Mandir.","I end with Simran running for a train."],"Dilwale Dulhania Le Jayenge","Accept DDLJ. The director was Aditya Chopra."],
-[["I was born into a family of film stars.","My mother is the actress Tanuja.","My husband is an action star.","My first film with Shah Rukh Khan was Baazigar.","I played Simran in DDLJ and Anjali in Kuch Kuch Hota Hai."],"Kajol","Her husband is Ajay Devgn."]],
-[[["I have died more than once, and it never quite sticks.","I found out late in life that I was adopted.","I was born a Frost Giant.","I led an alien army into New York.","I am Thor’s brother and the god of mischief."],"Loki","He is played by Tom Hiddleston."],
-[["I have a very small vocabulary.","I gave my life for my friends, then came back much smaller.","My best friend insists he is not a raccoon.","I am one of the Guardians of the Galaxy.","I am a walking tree who mostly says his own name."],"Groot","He is voiced by Vin Diesel."]]],
-[[[["I kept children glued to their TVs at weekends.","I first appeared in 1997, on Doordarshan.","I travel by spinning very fast.","In daily life I am a bumbling man called Gangadhar.","I am the Indian superhero played by Mukesh Khanna."],"Shaktimaan","Gangadhar works for a newspaper."],
-[["The name I was born with is not the one you know.","I played the keyboard to support my family when I was young.","I come from Chennai.","My first film as a composer was Roja.","I won two Oscars for Slumdog Millionaire."],"A.R. Rahman","He was born Dileep Kumar."]],
-[[["I dropped out of college, but still sat in on a calligraphy class.","I was pushed out of the company I had started.","I helped turn Pixar into a film studio.","I wore a black turtleneck almost every day.","I introduced the first iPhone."],"Steve Jobs","He came back to Apple in 1997."],
-[["I never sleep, not even on bank holidays.","I am younger than WhatsApp.","I am run by an organisation called NPCI.","Chai stalls and shopping malls both rely on me.","I move money between bank accounts when you scan a QR code."],"UPI","It stands for Unified Payments Interface."]],
-[[["I come from an island.","I retired with eight Olympic gold medals.","I said I lived on chicken nuggets in Beijing.","My victory pose looks like a lightning bolt.","I hold the men’s 100 metres world record of 9.58 seconds."],"Usain Bolt","He comes from Jamaica."],
-[["I kept winning after I became a mother.","I come from Manipur.","I am a six-time world champion.","Priyanka Chopra played me in a film.","I won boxing bronze at London 2012."],"Mary Kom","She competed in the flyweight class in London."]],
-[[["I never went to a regular school.","I make my music with my older brother.","I was born in December 2001.","I won all four of the biggest Grammys in one night.","My 2019 hit was “Bad Guy”."],"Billie Eilish","Her brother is Finneas."],
-[["I was discovered through home videos online.","I am Canadian.","Usher helped launch my career.","My fans have their own name, ending in “-liebers”.","My hits include “Baby” and “Sorry”."],"Justin Bieber","His fans are Beliebers."]],
-[[["I once filmed myself counting to 100,000.","I sell my own chocolate bars.","I built a real-life version of Squid Game.","My first name is Jimmy.","I have the most subscribed channel on YouTube."],"MrBeast","His full name is Jimmy Donaldson."],
-[["My first videos were football tutorials.","I come from Faridabad.","I stream games on a second channel.","YouTube took down my video about TikTok in 2020.","I am known for my roasts, and my real name is Ajey Nagar."],"CarryMinati","He began posting videos when he was about 10."]],
-[[["People visit me, but nobody lives with me for good.","I don’t belong to any country.","I am technically a desert.","I hold most of the world’s fresh water.","I am the continent at the South Pole."],"Antarctica","The fresh water is locked up in its ice."],
-[["I used to go by a different name.","I am famous for my tea.","I am an island nation.","I won the Cricket World Cup in 1996.","I sit just off the southern tip of India."],"Sri Lanka","It was called Ceylon until 1972."]]]],
-TB:[["In which year did the rupee get its ₹ symbol?",2010,""],["Without a calculator, what is 37 × 43?",1591," "],["In which year did “Rasode mein kaun tha?” go viral as a rap?",2020,""],["In which year did the Pokémon anime first air in Japan?",1997,""],["In which year was Om Shanti Om released?",2007,""],["How many minutes long is the first Iron Man film?",126,"minutes"],["In which year was Sholay released?",1975,""],["In which year was Google founded?",1998,""],["In which year did women first compete at the Olympics?",1900,""],["In which year was “Despacito” released?",2017,""],["In which year did Instagram launch?",2010,""],["How tall is Mount Everest, in metres?",8849,"metres"]]},
-// quiz 4, Who am I? Tricky: has its own themes; early clues also fit someone else, named in the last field
-{L:[["Landlocked countries","Real-life superhumans","Not of this Earth","Bollywood people","Bollywood films","Unexpected facts","SRK"],["Countries with a catch","More real-life superhumans","Lost in space","More Bollywood people","More Bollywood films","More unexpected facts","SRK"]],
-Q:[[[[["I have no way to the ocean.","None of my neighbours has a way to the ocean either.","Only one other country in the world can say that.","The names of all my neighbours end in the same four letters.","Samarkand and Tashkent are my cities."],"Uzbekistan","The first three clues also fit Liechtenstein. My neighbours all end in “-stan”."],
-[["I have no way to the ocean.","I am smaller than Bengaluru.","I have no army of my own.","I use the Swiss franc, but I am not Switzerland.","I am a principality between Switzerland and Austria."],"Liechtenstein","The first three clues also fit Andorra. This is the other doubly landlocked country."]],
-[[["I was first found in Australia.","Doctors treasure me, because I can save lives.","I flow through people’s veins.","Only about 50 people have ever been known to have me.","I am a blood type nicknamed after a precious metal."],"Golden blood","Accept Rh-null. The first three clues also fit the blood of James Harrison, a famous Australian donor."],
-[["I am a woman from Scotland.","I didn’t learn I was different until late in life.","Scientists tested me and were amazed.","I have only noticed I was being burnt when I smelled it.","I went through childbirth and surgery feeling almost nothing."],"The woman who feels no pain","Accept Jo Cameron. The first three clues also fit Joy Milne, who can smell Parkinson’s disease."]],
-[[["I am a moon.","I am bigger than the planet Mercury.","Scientists think I hide an ocean under my surface.","I have a thick atmosphere, and lakes of liquid methane.","I am Saturn’s largest moon."],"Titan","The first three clues also fit Jupiter’s moon Ganymede."],
-[["I am an alien stranded on Earth.","I only want to go home.","A few humans help me and keep me out of trouble.","I am blue, and I need sunlight to use my powers.","I am Hrithik Roshan’s friend in Koi… Mil Gaya."],"Jadoo","The first three clues also fit E.T. and PK."]],
-[[["I waited tables before I was famous.","The name you know is not the one I was born with.","I was a model before I got films.","I learned Muay Thai in Bangkok.","I am Bollywood’s Khiladi."],"Akshay Kumar","He was born Rajiv Bhatia. Randeep Hooda and Boman Irani also waited tables."],
-[["I waited tables before I was famous.","My film career only took off in my forties.","I spent years running my family’s wafer shop.","I was a photographer, and I shot boxing matches.","I played Virus in 3 Idiots."],"Boman Irani","He was a waiter at the Taj in Mumbai. Akshay Kumar fits clue 1 too."]],
-[[["I ran for years at Maratha Mandir in Mumbai.","I am about a love that a father forbids.","I broke box office records.","I took more than ten years to make, mostly in black and white.","I am the story of Salim and Anarkali."],"Mughal-e-Azam","The first three clues also fit DDLJ. A full-colour version came out in 2004."],
-[["I am based on a true story.","I am a wrestling film set in Haryana.","My leading man is a Khan who changed his body for me.","I earned more in China than I did in India.","I tell the story of the Phogat sisters."],"Dangal","Sultan fits clues 2 and 3, but it isn’t a true story."]],
-[[["My blood is blue.","I have three hearts.","I can change colour in the blink of an eye.","Most of my nerve cells are in my arms.","I have eight of those arms."],"Octopus","The first three clues also fit the cuttlefish."],
-[["I live in Australia.","I raise my babies in a pouch.","My pouch opens towards the back.","I dig long burrows.","My poo comes out in cubes."],"Wombat","The first three clues also fit the koala, my closest living relative."]],
-[[["Name three Indian foods starting with S, R and K.","S is a triangle, fried and usually filled with potato.","R is white, round and soaked in syrup.","K is a dense frozen dessert, often served on a stick.","S comes with chutney, R is claimed by both Bengal and Odisha, and K comes with falooda."],"Samosa, Rasgulla, Kulfi","All three parts are needed for the points."],
-[["Name three Hindi film stars by first name, starting with S, R and K.","S is a nawab’s son.","R played the lead in Barfi!","K is S’s wife and R’s cousin.","Their surnames are Ali Khan, Kapoor and Kapoor Khan."],"Saif, Ranbir, Kareena","All three parts are needed for the points. Salman, Ranveer and Katrina are the tempting wrong ones."],
-[["Name three Indian cities starting with S, R and K.","S cuts and polishes most of the world’s diamonds.","R is M.S. Dhoni’s home town.","K is a port known for its Chinese fishing nets.","They are in Gujarat, Jharkhand and Kerala, in that order."],"Surat, Ranchi, Kochi","All three parts are needed for the points. Accept Cochin."]]],
-[[[["I am a kingdom.","I have no way to the ocean.","I am covered in mountains.","All of my land is more than 1,000 metres above sea level.","I am completely surrounded by South Africa."],"Lesotho","The first three clues also fit Bhutan."],
-[["I have no way to the ocean.","I am in South America.","I still have a navy.","I lost my coast in a war with Chile, and I still want it back.","I am named after Simón Bolívar."],"Bolivia","The first three clues also fit Paraguay, whose navy sails on rivers."]],
-[[["I came from Australia.","Doctors treasured my blood.","I hated needles.","I gave blood more than 1,100 times, and helped over two million babies.","My nickname is a body part made of a precious metal."],"The Man with the Golden Arm","Accept James Harrison. The first two clues also point to golden blood, which was first found in Australia."],
-[["I am a woman from Scotland.","I didn’t learn how unusual I was until late in life.","Scientists tested me and were amazed.","They handed me worn T-shirts and asked me to sniff them.","I can smell Parkinson’s disease."],"The woman who can smell Parkinson’s","Accept Joy Milne. The first three clues also fit Jo Cameron, who feels no pain."]],
-[[["I passed through the solar system, and I won’t be back.","I came from another star.","Some people wondered if I was an alien spacecraft.","I was the first visitor of my kind ever spotted, in 2017.","My name is Hawaiian and starts with an O."],"ʻOumuamua","Borisov and 3I/ATLAS also came from beyond the solar system. Accept any good try at the name."],
-[["I am an alien stranded on Earth.","I only want to go home.","Humans find me very strange.","The device that calls my spaceship was stolen on my first day.","Aamir Khan played me."],"PK","The first three clues also fit E.T. and Jadoo."]],
-[[["I come from a small town in Uttar Pradesh.","I trained at the National School of Drama.","I played tiny parts for years before anyone noticed me.","I have worked as a chemist and as a watchman.","I was Faizal Khan in Gangs of Wasseypur."],"Nawazuddin Siddiqui","Rajpal Yadav also comes from Uttar Pradesh and trained at the same school."],
-[["I was born outside India.","I had to work on my Hindi when I started.","I was a model before I got films.","I was born in Hong Kong.","I danced to “Sheila Ki Jawani” and “Chikni Chameli”."],"Katrina Kaif","The first three clues also fit Jacqueline Fernandez, who was born in Bahrain."]],
-[[["People first wrote me off as a flop.","Today I am called a classic.","I star two heroes who are partners in crime.","I was shot among the rocky hills of Ramanagara, near Bengaluru.","My villain is Gabbar Singh."],"Sholay","The first three clues also fit Andaz Apna Apna."],
-[["I did poorly when I came out.","Today I am called a classic.","Two of my stars are Aamir and Salman Khan.","My villain has a twin brother.","My heroes, Amar and Prem, both want to marry an heiress."],"Andaz Apna Apna","Sholay fits the first two clues. The villain is Teja, and his twin is Ram Gopal Bajaj."]],
-[[["Botanically, I am a berry.","I am very slightly radioactive.","My wild relatives are full of big, hard seeds.","Most of me sold around the world are clones of one plant.","You peel me before you eat me."],"Banana","Grapes and tomatoes are berries too. The common type is called the Cavendish."],
-[["I can last for years without going bad.","I have been used to treat wounds.","People have collected me for thousands of years.","My makers visit millions of flowers for a single jar.","Bees make me."],"Honey","Salt fits the first three clues."]],
-[[["Name three Indian batters, by the names fans use, starting with S, R and K.","S scored two Test triple centuries.","R has hit three double centuries in one-day internationals.","K has more one-day international centuries than anyone else.","S is Virender, R is a Sharma and K is Virat."],"Sehwag, Rohit, Kohli","All three parts are needed for the points."],
-[["Name three countries starting with S, R and K.","S is mountainous, rich and known for its banks.","R is the largest country in the world.","K is where you would go to see the Maasai Mara.","Their capitals are Bern, Moscow and Nairobi."],"Switzerland, Russia, Kenya","All three parts are needed for the points."],
-[["Name three Shah Rukh Khan films starting with S, R and K.","In S, he leaves a job at NASA for an Indian village.","In R, he runs an illegal liquor business in Gujarat.","In K, he lives in New York and hides that his heart is failing.","S has one word, R has one word and K has four."],"Swades, Raees, Kal Ho Naa Ho","All three parts are needed for the points. Kuch Kuch Hota Hai and Kabhi Khushi Kabhie Gham are the tempting wrong ones."]]]],
-TB:[["How many landlocked countries are there in the world?",44,"countries"],["How many bones does an adult human body have?",206,"bones"],["How many Earth days does Venus take to go around the Sun?",225,"days"],["In which year was Amitabh Bachchan born?",1942,""],["How many minutes long is Lagaan?",224,"minutes"],["How many teeth does an adult have, including wisdom teeth?",32,"teeth"],["In which year was Kuch Kuch Hota Hai released?",1998,""],["How many countries share a land border with Germany?",9,"countries"],["How many chromosomes are in a normal human cell?",46,"chromosomes"],["In which year did humans first walk on the Moon?",1969,""],["In which year was Madhuri Dixit born?",1967,""],["In which year was Lagaan released?",2001,""],["How many squares of all sizes are on a chessboard?",204,"squares"],["In which year was Jab Tak Hai Jaan released?",2012,""]]},
-// quizzes 3 to 5 share these 12 themes (NL)
 {L:NL,Q:[[[["Golgappa in Delhi, puchka in Kolkata. What is it called in Mumbai?","Pani puri","One snack with a dozen names across India."],
 ["Which Mumbai snack is a spiced potato fritter inside a bun?","Vada pav","It took off in the 1960s as a cheap, filling bite for mill workers."],
 ["Pav bhaji began as a quick meal for workers in which Mumbai industry?","Textile mills","Accept cotton mills. Workers had little time for lunch."],
@@ -348,7 +304,13 @@ TB:[["How many landlocked countries are there in the world?",44,"countries"],["H
 ["Which bird can fly backwards?","Hummingbird","It can also hover in one spot."],
 ["In which sea creature does the male give birth?","Seahorse","The female lays her eggs in his pouch."],
 ["What colour is a polar bear’s skin?","Black","Its hairs have no colour. They only look white."],
-["Which bird has eyes bigger than its brain?","Ostrich","Its eyes are the largest of any land animal."]]],[[["Which brand is “utterly butterly delicious”?","Amul","The Amul girl has been on hoardings since the 1960s."],
+["Which bird has eyes bigger than its brain?","Ostrich","Its eyes are the largest of any land animal."]],
+[[["I kept winning after I became a mother.","I come from Manipur.","I am a six-time world champion.","Priyanka Chopra played me in a film.","I won boxing bronze at London 2012."],"Mary Kom","She competed in the flyweight class in London.","Olympics"],
+[["I am worth nothing, yet you can’t run a bank without me.","Add me to anything and it stays the same.","Roman numerals have no symbol for me.","Brahmagupta wrote down rules for me in the 7th century.","You are never allowed to divide by me."],"Zero","Accept shunya.","Mathematics"],
+[["I came from Australia.","Doctors treasured my blood.","I hated needles.","I gave blood more than 1,100 times, and helped over two million babies.","My nickname is a body part made of a precious metal."],"The Man with the Golden Arm","Accept James Harrison. The first two clues also point to golden blood, which was first found in Australia.","Real-life superhumans"],
+[["I live in Australia.","I raise my babies in a pouch.","My pouch opens towards the back.","I dig long burrows.","My poo comes out in cubes."],"Wombat","The first three clues also fit the koala, my closest living relative.","Unexpected facts"],
+[["Name three Shah Rukh Khan films starting with S, R and K.","In S, he leaves a job at NASA for an Indian village.","In R, he runs an illegal liquor business in Gujarat.","In K, he lives in New York and hides that his heart is failing.","S has one word, R has one word and K has four."],"Swades, Raees, Kal Ho Naa Ho","All three parts are needed for the points. Kuch Kuch Hota Hai and Kabhi Khushi Kabhie Gham are the tempting wrong ones.","SRK"]]],
+[[["Which brand is “utterly butterly delicious”?","Amul","The Amul girl has been on hoardings since the 1960s."],
 ["Which breed of dog followed a boy everywhere in the Hutch ads?","Pug","The ads made pugs hugely popular in India."],
 ["Which actor told us “Thanda matlab Coca-Cola”?","Aamir Khan","Prasoon Joshi wrote the line."],
 ["“Jo biwi se kare pyaar, woh … se kaise kare inkaar?” Which brand?","Prestige","The line sold pressure cookers from the 1980s."],
@@ -377,7 +339,12 @@ TB:[["How many landlocked countries are there in the world?",44,"countries"],["H
 ["Whom did Harbhajan Singh slap in the first IPL season?","Sreesanth","Harbhajan was banned for the rest of the season."],
 ["How was Angelo Mathews given out at the 2023 World Cup, a first in international cricket?","Timed out","His helmet strap broke while he was getting ready."],
 ["Which two IPL teams were suspended for 2016 and 2017?","Chennai Super Kings and Rajasthan Royals","Accept CSK and RR. It followed the 2013 betting scandal."],
-["Which Australian bowled the last ball underarm to stop a six in 1981?","Trevor Chappell","His brother Greg, the captain, told him to. The opponents were New Zealand."]]]],
+["Which Australian bowled the last ball underarm to stop a six in 1981?","Trevor Chappell","His brother Greg, the captain, told him to. The opponents were New Zealand."]],
+[[["I came here from the future.","I am terrified of mice.","I will do almost anything for dorayaki.","I keep hundreds of gadgets in one pocket.","I am a blue robot cat who looks after Nobita."],"Doraemon","He comes from the 22nd century.","Popular anime"],
+[["My first office was a church in a fishing village.","My early parts travelled by bicycle.","My headquarters are in Bengaluru.","I reached Mars on my first attempt.","I run the Chandrayaan missions."],"ISRO","The church was in Thumba, Kerala. Accept Indian Space Research Organisation.","India fun facts"],
+[["Name three Indian cities starting with S, R and K.","S cuts and polishes most of the world’s diamonds.","R is M.S. Dhoni’s home town.","K is a port known for its Chinese fishing nets.","They are in Gujarat, Jharkhand and Kerala, in that order."],"Surat, Ranchi, Kochi","All three parts are needed for the points. Accept Cochin.","SRK"],
+[["I come from a small town in Uttar Pradesh.","I trained at the National School of Drama.","I played tiny parts for years before anyone noticed me.","I have worked as a chemist and as a watchman.","I was Faizal Khan in Gangs of Wasseypur."],"Nawazuddin Siddiqui","Rajpal Yadav also comes from Uttar Pradesh and trained at the same school.","Bollywood people"],
+[["I am a woman from Scotland.","I didn’t learn I was different until late in life.","Scientists tested me and were amazed.","I have only noticed I was being burnt when I smelled it.","I went through childbirth and surgery feeling almost nothing."],"The woman who feels no pain","Accept Jo Cameron. The first three clues also fit Joy Milne, who can smell Parkinson’s disease.","Real-life superhumans"]]]],
 TB:[["How many kilograms did the record samosa made in London in 2017 weigh, to the nearest kilo?",153,"kilograms"],
 ["In which year did Cartoon Network launch in India?",1995,""],
 ["To how many years in prison was the fraudster Bernie Madoff sentenced?",150,"years"],
@@ -419,7 +386,13 @@ TB:[["How many kilograms did the record samosa made in London in 2017 weigh, to 
 ["Which duck-billed mammal lays eggs?","Platypus","Males also have a venomous spur on each back leg."],
 ["What turns flamingos pink?","Their food","Accept shrimp or algae. Chicks hatch grey."],
 ["Which sleepy Australian animal has fingerprints that look almost human?","Koala","They look alike even under a microscope."],
-["Which shark can live for more than 250 years?","Greenland shark","It is the longest-living animal with a backbone."]]],[[["“Daag achhe hain” sells which detergent?","Surf Excel","Children get dirty doing something kind."],
+["Which shark can live for more than 250 years?","Greenland shark","It is the longest-living animal with a backbone."]],
+[[["I am a love story that would not leave the cinema.","I was my director’s first film.","I begin in London and end in Punjab.","I ran for more than 20 years at Maratha Mandir.","I end with Simran running for a train."],"Dilwale Dulhania Le Jayenge","Accept DDLJ. The director was Aditya Chopra.","Shah Rukh Khan"],
+[["I dropped out of college, but still sat in on a calligraphy class.","I was pushed out of the company I had started.","I helped turn Pixar into a film studio.","I wore a black turtleneck almost every day.","I introduced the first iPhone."],"Steve Jobs","He came back to Apple in 1997.","Tech"],
+[["I waited tables before I was famous.","The name you know is not the one I was born with.","I was a model before I got films.","I learned Muay Thai in Bangkok.","I am Bollywood’s Khiladi."],"Akshay Kumar","He was born Rajiv Bhatia. Randeep Hooda and Boman Irani also waited tables.","Bollywood people"],
+[["I have no way to the ocean.","I am in South America.","I still have a navy.","I lost my coast in a war with Chile, and I still want it back.","I am named after Simón Bolívar."],"Bolivia","The first three clues also fit Paraguay, whose navy sails on rivers.","Countries with a catch"],
+[["My blood is blue.","I have three hearts.","I can change colour in the blink of an eye.","Most of my nerve cells are in my arms.","I have eight of those arms."],"Octopus","The first three clues also fit the cuttlefish.","Unexpected facts"]]],
+[[["“Daag achhe hain” sells which detergent?","Surf Excel","Children get dirty doing something kind."],
 ["“Taste the thunder” sells which drink?","Thums Up","Coca-Cola bought the brand in 1993."],
 ["The ZooZoos were made for which company?","Vodafone","They were real people in white suits, not animation."],
 ["Which washing powder is named after its founder’s daughter?","Nirma","Karsanbhai Patel named it after Nirupama."],
@@ -448,7 +421,12 @@ TB:[["How many kilograms did the record samosa made in London in 2017 weigh, to 
 ["Which South African captain admitted taking money from bookmakers in 2000?","Hansie Cronje","He was banned for life, and died in a plane crash in 2002."],
 ["Which Australian was on the other side of “Monkeygate” from Harbhajan Singh?","Andrew Symonds","It happened in the Sydney Test of January 2008."],
 ["Which England batter was stumped by Alex Carey after wandering out of his crease at Lord’s in 2023?","Jonny Bairstow","Members in the Long Room shouted at the Australian players."],
-["What was England’s plan to bowl at Don Bradman’s body in 1932–33 called?","Bodyline","Douglas Jardine was the captain and Harold Larwood the main bowler."]]]],
+["What was England’s plan to bowl at Don Bradman’s body in 1932–33 called?","Bodyline","Douglas Jardine was the captain and Harold Larwood the main bowler."]],
+[[["I never went to a regular school.","I make my music with my older brother.","I was born in December 2001.","I won all four of the biggest Grammys in one night.","My 2019 hit was “Bad Guy”."],"Billie Eilish","Her brother is Finneas.","2010s global pop music"],
+[["I have died more than once, and it never quite sticks.","I found out late in life that I was adopted.","I was born a Frost Giant.","I led an alien army into New York.","I am Thor’s brother and the god of mischief."],"Loki","He is played by Tom Hiddleston.","Marvel Cinematic Universe"],
+[["I ran for years at Maratha Mandir in Mumbai.","I am about a love that a father forbids.","I broke box office records.","I took more than ten years to make, mostly in black and white.","I am the story of Salim and Anarkali."],"Mughal-e-Azam","The first three clues also fit DDLJ. A full-colour version came out in 2004.","Bollywood films"],
+[["I am a kingdom.","I have no way to the ocean.","I am covered in mountains.","All of my land is more than 1,000 metres above sea level.","I am completely surrounded by South Africa."],"Lesotho","The first three clues also fit Bhutan.","Countries with a catch"],
+[["Name three Indian foods starting with S, R and K.","S is a triangle, fried and usually filled with potato.","R is white, round and soaked in syrup.","K is a dense frozen dessert, often served on a stick.","S comes with chutney, R is claimed by both Bengal and Odisha, and K comes with falooda."],"Samosa, Rasgulla, Kulfi","All three parts are needed for the points.","SRK"]]]],
 TB:[["In which year did India’s food regulator ban Maggi noodles for a few months?",2015,""],
 ["In which year did Zee TV launch?",1992,""],
 ["In which year was the stolen Mona Lisa found?",1913,""],
@@ -490,7 +468,13 @@ TB:[["In which year did India’s food regulator ban Maggi noodles for a few mon
 ["What does a snake use to smell?","Its tongue","It picks up scents and passes them to an organ in the roof of its mouth."],
 ["Which creature kills more people each year than any other animal?","Mosquito","It spreads malaria, dengue and other diseases."],
 ["What do sea otters sometimes do so they don’t drift apart while sleeping?","Hold hands","Accept hold paws. They also wrap themselves in seaweed."],
-["Which tiny animal survived in open space in 2007?","Tardigrade","Accept water bear. It dries out and shuts down until things improve."]]],[[["“Kuch meetha ho jaaye” sells which brand?","Cadbury","Accept Dairy Milk."],
+["Which tiny animal survived in open space in 2007?","Tardigrade","Accept water bear. It dries out and shuts down until things improve."]],
+[[["I come from an island.","I retired with eight Olympic gold medals.","I said I lived on chicken nuggets in Beijing.","My victory pose looks like a lightning bolt.","I hold the men’s 100 metres world record of 9.58 seconds."],"Usain Bolt","He comes from Jamaica.","Olympics"],
+[["I used to go by a different name.","I am famous for my tea.","I am an island nation.","I won the Cricket World Cup in 1996.","I sit just off the southern tip of India."],"Sri Lanka","It was called Ceylon until 1972.","Geography"],
+[["I have no way to the ocean.","None of my neighbours has a way to the ocean either.","Only one other country in the world can say that.","The names of all my neighbours end in the same four letters.","Samarkand and Tashkent are my cities."],"Uzbekistan","The first three clues also fit Liechtenstein. My neighbours all end in “-stan”.","Landlocked countries"],
+[["I waited tables before I was famous.","My film career only took off in my forties.","I spent years running my family’s wafer shop.","I was a photographer, and I shot boxing matches.","I played Virus in 3 Idiots."],"Boman Irani","He was a waiter at the Taj in Mumbai. Akshay Kumar fits clue 1 too.","Bollywood people"],
+[["I was first found in Australia.","Doctors treasure me, because I can save lives.","I flow through people’s veins.","Only about 50 people have ever been known to have me.","I am a blood type nicknamed after a precious metal."],"Golden blood","Accept Rh-null. The first three clues also fit the blood of James Harrison, a famous Australian donor.","Real-life superhumans"]]],
+[[["“Kuch meetha ho jaaye” sells which brand?","Cadbury","Accept Dairy Milk."],
 ["“Dimaag ki batti jala de” sells which sweet?","Mentos","The ads show quick thinkers getting out of trouble."],
 ["“Kya aapke toothpaste mein namak hai?” Which brand asks?","Colgate","It was for Colgate Active Salt."],
 ["“Har ghar kuch kehta hai” belongs to which company?","Asian Paints","The words are by Piyush Pandey."],
@@ -519,7 +503,12 @@ TB:[["In which year did India’s food regulator ban Maggi noodles for a few mon
 ["Whom did R. Ashwin run out at the bowler’s end in the 2019 IPL?","Jos Buttler","Many people called it Mankading."],
 ["Which India coach had a public fall-out with Sourav Ganguly in 2005?","Greg Chappell","His email criticising Ganguly was leaked."],
 ["Which bowler was called for throwing in the Boxing Day Test of 1995?","Muttiah Muralitharan","Accept Murali. Umpire Darrell Hair called him seven times."],
-["Which team was ruled to have forfeited the Oval Test of 2006?","Pakistan","They stayed off the field after being accused of ball tampering."]]]],
+["Which team was ruled to have forfeited the Oval Test of 2006?","Pakistan","They stayed off the field after being accused of ball tampering."]],
+[[["I have a very small vocabulary.","I gave my life for my friends, then came back much smaller.","My best friend insists he is not a raccoon.","I am one of the Guardians of the Galaxy.","I am a walking tree who mostly says his own name."],"Groot","He is voiced by Vin Diesel.","Marvel Cinematic Universe"],
+[["Half the memes in your group chats come from me.","I came out in the year 2000.","I am a remake of a Malayalam film.","A wrong number brings my heroes a kidnapper’s call.","My heroes are Raju, Shyam and Baburao."],"Hera Pheri","The original is Ramji Rao Speaking.","Desi meme origins"],
+[["I am based on a true story.","I am a wrestling film set in Haryana.","My leading man is a Khan who changed his body for me.","I earned more in China than I did in India.","I tell the story of the Phogat sisters."],"Dangal","Sultan fits clues 2 and 3, but it isn’t a true story.","Bollywood films"],
+[["I am a moon.","I am bigger than the planet Mercury.","Scientists think I hide an ocean under my surface.","I have a thick atmosphere, and lakes of liquid methane.","I am Saturn’s largest moon."],"Titan","The first three clues also fit Jupiter’s moon Ganymede.","Not of this Earth"],
+[["Name three Hindi film stars by first name, starting with S, R and K.","S is a nawab’s son.","R played the lead in Barfi!","K is S’s wife and R’s cousin.","Their surnames are Ali Khan, Kapoor and Kapoor Khan."],"Saif, Ranbir, Kareena","All three parts are needed for the points. Salman, Ranveer and Katrina are the tempting wrong ones.","SRK"]]]],
 TB:[["In which year did McDonald’s open its first restaurant in India?",1996,""],
 ["In which year was the first mobile phone call made in India?",1995,""],
 ["In which year did Britain’s Great Train Robbery happen?",1963,""],
@@ -535,20 +524,18 @@ TB:[["In which year did McDonald’s open its first restaurant in India?",1996,"
 const HOST=new URLSearchParams(location.search).get('host')==='1';
 let Q=QZ[0].Q,TB=QZ[0].TB,K=null;
 // buzzer round: ten quick questions for each quiz
-const BZ=[[["What is 15% of 200?", "30"], ["Which Avenger turns green when he gets angry?", "The Hulk"], ["What is the capital of Nepal?", "Kathmandu"], ["Which colour is at the top of India’s flag?", "Saffron"], ["Finish the Shah Rukh Khan film title: Chennai …", "Express"], ["How many sides does a hexagon have?", "6"], ["Which company makes the PlayStation?", "Sony"], ["Which singer’s fans are called Swifties?", "Taylor Swift"], ["Which is the largest planet in the solar system?", "Jupiter"], ["Which is the highest mountain in the world?", "Mount Everest"]], [["What is 12 × 12?", "144"], ["What is Spider-Man’s real name in the Marvel films?", "Peter Parker"], ["What is the capital of Japan?", "Tokyo"], ["What is India’s national animal?", "Tiger"], ["Which singer is nicknamed Queen Bey?", "Beyoncé"], ["In which sport did Sakshi Malik win an Olympic medal?", "Wrestling"], ["What does PDF stand for?", "Portable Document Format"], ["What is the square root of 81?", "9"], ["Thiruvananthapuram is the capital of which state?", "Kerala"], ["In which anime does writing a name in a notebook kill someone?", "Death Note"]], [["How many minutes are there in two hours?", "120"], ["What does Captain America carry to protect himself?", "A shield"], ["What is the capital of France?", "Paris"], ["What is India’s national fruit?", "Mango"], ["Which company makes the iPhone?", "Apple"], ["How many players from one team are on a cricket field?", "11"], ["Which ocean lies between Africa and South America?", "Atlantic"], ["How many months have 31 days?", "7"], ["In which Indian city is the Gateway of India?", "Mumbai"], ["What do bees make?", "Honey"]],
-[["Which planet is known as the Red Planet?","Mars"],["Which Bollywood actor is nicknamed Bhai?","Salman Khan"],["Which is the smallest country in the world?","Vatican City"],["How many planets are in the solar system?","8"],["What is a baby kangaroo called?","A joey"],["Which organ pumps blood around the body?","The heart"],["Which gas do humans need to breathe in to stay alive?","Oxygen"],["Which Bollywood star is known as the Dream Girl?","Hema Malini"],["In which continent is the Sahara desert?","Africa"],["What is the nearest star to Earth?","The Sun"]],
+const BZ=[[["What is 15% of 200?","30"],["Which Avenger turns green when he gets angry?","The Hulk"],["What is the capital of Nepal?","Kathmandu"],["Which colour is at the top of India’s flag?","Saffron"],["Finish the Shah Rukh Khan film title: Chennai …","Express"],["How many sides does a hexagon have?","6"],["Which company makes the PlayStation?","Sony"],["Which singer’s fans are called Swifties?","Taylor Swift"],["Which is the largest planet in the solar system?","Jupiter"],["Which is the highest mountain in the world?","Mount Everest"]],
+[["What is 12 × 12?","144"],["What is Spider-Man’s real name in the Marvel films?","Peter Parker"],["What is the capital of Japan?","Tokyo"],["What is India’s national animal?","Tiger"],["Which singer is nicknamed Queen Bey?","Beyoncé"],["In which sport did Sakshi Malik win an Olympic medal?","Wrestling"],["What does PDF stand for?","Portable Document Format"],["What is the square root of 81?","9"],["Thiruvananthapuram is the capital of which state?","Kerala"],["In which anime does writing a name in a notebook kill someone?","Death Note"]],
 [["What do you call a baby dog?","A puppy"],["Which spice makes haldi doodh yellow?","Turmeric"],["How many balls are in an over in cricket?","6"],["Which company makes Dairy Milk?","Cadbury"],["Who is the Greek god of the sea?","Poseidon"],["Which vegetable is the main filling in a samosa?","Potato"],["How many legs does a spider have?","8"],["Which city is home to Hollywood?","Los Angeles"],["How many zeros are in one lakh?","5"],["Which is the fastest land animal?","Cheetah"]],
 [["Which soft, white, steamed cake is eaten with sambar?","Idli"],["What is a group of wolves called?","A pack"],["Which superhero drives the Batmobile?","Batman"],["Which colour do you get by mixing blue and yellow?","Green"],["Which app has a white phone on a green logo?","WhatsApp"],["Which island was Ravana’s kingdom?","Lanka"],["How many players are in a football team on the pitch?","11"],["Which animal is the king of the jungle?","Lion"],["Which country is Sydney in?","Australia"],["How many days are there in a leap year?","366"]],
 [["Which fruit are raisins made from?","Grapes"],["How many strings does a normal guitar have?","6"],["Which animal is known as the ship of the desert?","Camel"],["Which boy wizard goes to Hogwarts?","Harry Potter"],["Which planet has the most famous rings?","Saturn"],["What is paneer made from?","Milk"],["How many runs is a hit over the boundary worth, without a bounce?","6"],["Which bird is a symbol of peace?","Dove"],["Which festival is known as the festival of lights?","Diwali"],["What is frozen water called?","Ice"]]];
-const QN=['Quiz 1','Quiz 2','Who am I?','Who am I? Tricky','Quiz 3','Quiz 4','Quiz 5'],
-// order on the buttons; the numbers are positions in QZ, which saved games use
-ORD=[0,1,4,5,6,2,3],nextQ=()=>ORD[(ORD.indexOf(S.quiz)+1)%ORD.length],isWho=e=>Array.isArray(e[0]),whoQuiz=()=>isWho(Q[0][0][0]),perSet=(k=S.set)=>Q[k].reduce((a,t)=>a+t.length,0),rows=()=>Math.max(...Q[S.set].map(t=>t.length));
+const QN=["Quiz 1","Quiz 2","Quiz 3","Quiz 4","Quiz 5"],nextQ=()=>(S.quiz+1)%QZ.length,isWho=e=>Array.isArray(e[0]),whoQ=()=>isWho(Q[S.set][S.q.t][S.q.i]),perSet=(k=S.set)=>Q[k].reduce((a,t)=>a+t.length,0),rows=()=>Math.max(...Q[S.set].map(t=>t.length));
 // clues shown so far: the newest large, the earlier ones above it
 const clues=(c,n)=>`${n?`<ol class="old">${c.slice(0,n).map(x=>`<li>${x}</li>`).join('')}</ol>`:''}<p class="ask">${c[n]}</p><p class="cl">Clue ${n+1} of ${c.length}</p>`;
-const themes=z=>QZ[z].L||L0,L0=L;let LT=[...L[0],...L[1]];const num=(v,n)=>Number(v).toLocaleString('en-IN',{useGrouping:!!TB[n][2]});
+const themes=z=>QZ[z].L||L0,L0=L;const topic=q=>q[3]?` ${q[3]}`:'';const ties=z=>themes(z).flatMap(s=>s.slice(0,6));let LT=ties(0);const num=(v,n)=>Number(v).toLocaleString('en-IN',{useGrouping:!!TB[n][2]});
 const $=s=>document.querySelector(s),app=$('#app'),KEY='trivia-night-4';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const fresh=(n=6,o={secs:30,eyes:'all',half:false})=>({v:4,quiz:0,screen:'setup',players:Array.from({length:n},()=>({name:'',pts:0,tb:[]})),set:0,done:{},turn:0,q:null,tie:null,bz:null,tbUsed:[],opts:o});
+const fresh=(n=6,o={secs:30,eyes:'all',half:false})=>({v:5,quiz:0,screen:'setup',players:Array.from({length:n},()=>({name:'',pts:0,tb:[]})),set:0,done:{},turn:0,q:null,tie:null,bz:null,tbUsed:[],opts:o});
 let S=fresh(),past=[],left=null,tick=null;
 const nm=i=>S.players[i].name.trim()||'Player '+(i+1);
 
@@ -558,7 +545,7 @@ function act(f,stay){past.push(JSON.stringify(S));if(past.length>80)past.shift()
 // ranking: points first, then tie-breaker results in order
 const cmp=(a,b)=>{const A=S.players[a],B=S.players[b];if(A.pts!==B.pts)return B.pts-A.pts;for(let i=0;i<Math.max(A.tb.length,B.tb.length);i++){const d=(B.tb[i]||0)-(A.tb[i]||0);if(d)return d}return 0};
 const groups=()=>{const o=S.players.map((_,i)=>i).sort(cmp),g=[];for(const i of o){const l=g[g.length-1];l&&!cmp(l[0],i)?l.push(i):g.push([i])}return g};
-const worth=()=>{if(whoQuiz())return 50-10*S.q.out.length;const v=(S.q.i+1)*10;return S.q.out.length&&S.opts.half?v/2:v};
+const worth=()=>{if(whoQ())return 50-10*S.q.out.length;const v=(S.q.i+1)*10;return S.q.out.length&&S.opts.half?v/2:v};
 const strip=(on,out=[])=>`<ul class="players">${S.players.map((p,i)=>`<li class="${i===on?'on':out.includes(i)?'out':''}"><span>${esc(nm(i))}</span><b>${p.pts}</b></li>`).join('')}</ul>`;
 const standings=btn=>{let place=1;return `<ol class="rank">${groups().map(g=>{const p=place;place+=g.length;return g.map((i,k)=>`<li class="${p===1?'first':''}"><b>${p}${g.length>1?'=':''}</b><span>${esc(nm(i))}</span><b>${S.players[i].pts}</b></li>`).join('')+(btn&&g.length>1&&S.tbUsed.length<TB.length?`<p><button class="go" data-a="tie" data-v="${g.join()}">Break the tie for ${ord(p)}</button></p>`:'')}).join('')}</ol>`};
 const ord=n=>n+(['th','st','nd','rd'][n%100>10&&n%100<14?0:n%10]||'th');
@@ -568,36 +555,50 @@ const adjust=()=>`<details id="fix" ${adjOpen?'open':''}><summary>Correct a scor
 const typed=()=>document.querySelectorAll('[data-s]').forEach(e=>{const n=Math.round(e.valueAsNumber);if(Number.isFinite(n)&&Math.abs(n)<1e6)S.players[e.dataset.s].pts=n});
 const coins=[[150,150,'q'],[150,108,'k'],[186,129,'w'],[186,171,'k'],[150,192,'w'],[114,171,'k'],[114,129,'w'],[72,226,'w'],[232,82,'k'],[226,222,'k']];
 const art=`<svg viewBox="0 0 300 312" role="img" aria-label="Carrom board with coins"><rect y="12" width="300" height="300" rx="22" fill="#073b40"/><rect width="300" height="300" rx="22" fill="#4b1722"/><rect x="22" y="22" width="256" height="256" rx="6" fill="#f2cd83"/><path d="M22 278 278 22V278Z" fill="#e3b661"/>${[[38,38],[262,38],[38,262],[262,262]].map(c=>`<circle cx="${c[0]}" cy="${c[1]}" r="15" fill="#1d1a1c"/>`).join('')}<g fill="none" stroke="#7a2a2a" stroke-width="2"><path d="M70 58H230M70 70H230M70 242H230M70 230H230M58 70V230M70 70V230M242 70V230M230 70V230"/><circle cx="150" cy="150" r="66"/></g>${coins.map(([x,y,c])=>{const f={k:['#1d1a1c','#5b5358','#000'],w:['#fff6e2','#cdb98e','#a5854a'],q:['#d3203f','#f58a9b','#7f0e23']}[c];return `<circle cx="${x}" cy="${y+4}" r="19" fill="${f[2]}"/><circle cx="${x}" cy="${y}" r="19" fill="${f[0]}"/><circle cx="${x}" cy="${y}" r="12" fill="none" stroke="${f[1]}" stroke-width="2"/>`}).join('')}</svg>`;
-const pick=(on,a)=>ORD.map(i=>`<button data-a="${a}" data-v="${i}" class="${i===on?'ok':''}" aria-pressed="${i===on}">${QN[i]}</button>`).join('');
+const pick=(on,a)=>QN.map((_,i)=>`<button data-a="${a}" data-v="${i}" class="${i===on?'ok':''}" aria-pressed="${i===on}">${QN[i]}</button>`).join('');
 const boot=Math.random().toString(36).slice(2,8),phones=new Map();let hits=[];
 // buttons for the buzzer round, the same on the game screen and the host's phone
 const bzBtns=ph=>({lobby:`<button class="go" data-a="bzstart">Start the buzzer round</button><button data-a="bzskip">Skip to the final scores</button>`,read:`<button class="go" data-a="bzopen">Open buzzers</button><button data-a="bznone">Skip question</button>`,open:`<button data-a="bznone">Nobody knows</button>`,hit:`<button class="ok" data-a="bzright">Correct, +20</button><button class="go" data-a="bzwrong">Wrong, −10</button>`,end:`<button class="go" data-a="bznext">Next</button>`})[ph];
 const hostBuzz=o=>{const[ask,ans]=BZ[o.quiz][o.n];return `<div class="card">${o.ph==='lobby'?'<p class="big" style="margin:0">Buzzer round</p><p>Wait until every team’s phone has joined, then start.</p>':`<p class="meta"><span>Buzzer round</span><span>Question ${o.n+1} of 10</span></p><p class="ans" style="max-width:none;margin:12px 0"><b class="huge">${ans}</b></p><p style="font-size:21px;margin:0 0 8px">${ask}</p><p style="margin:0"><b>${{read:'Read it out, then open the buzzers',open:'Buzzers are open',hit:`Team ${Number(o.who)+1} buzzed first`,end:'Finished'}[o.ph]}</b></p>`}</div><div class="row" style="margin-bottom:22px">${bzBtns(o.ph)}</div>`};
 // a player's phone: joining, or buzzing. The quickest reaction within 0.6 s of the first buzz wins.
 function fromPlayer(x){const t=x?.team;if(!Number.isInteger(t)||t<0||t>=S.players.length||typeof x.id!=='string'||x.id.length>12)return;
-if(x.k==='join'){if(phones.size>60||phones.get(x.id)===t)return;phones.set(x.id,t);if(S.screen==='buzz'&&S.bz.ph==='lobby'&&!onKey())draw();return}
+if(x.k==='join'){if(phones.size>60||phones.get(x.id)===t)return;phones.set(x.id,t);if(S.screen==='buzz'&&S.bz.ph==='lobby'&&!onKey()){draw();tell()}return}
 const b=S.bz;if(x.k!=='buzz'||S.screen!=='buzz'||b.ph!=='open'||x.r!==b.r||b.no.includes(t)||!(x.ms>=0&&x.ms<6e5))return;
 hits.push({t,ms:x.ms,r:x.r});if(hits.length===1)setTimeout(()=>{const h=hits.filter(y=>y.r===S.bz?.r).sort((p,q)=>p.ms-q.ms)[0];hits=[];if(h&&S.screen==='buzz'&&S.bz.ph==='open'){act(()=>{S.bz.ph='hit';S.bz.who=h.t;S.bz.ms=h.ms});ding()}},600)}
-function fromHost(x){if(S.screen==='buzz'&&x?.k in A&&/^bz/.test(x.k)&&x.ph===S.bz.ph&&x.n===S.bz.n&&x.r===S.bz.r)act(()=>A[x.k]())}
+const seen=new Set();
+function fromHost(x){if(HOST||!x||x.boot!==boot||typeof x.id!=='string'||x.id.length>12||seen.has(x.id)||x.k!=='adj'&&x.at!==pending?.at)return;seen.add(x.id);
+if(x.k==='opt'){const[o,v]=Array.isArray(x.v)?x.v:[];if(S.screen!=='setup'||!({eyes:['all','host'],secs:['0','15','30','60'],half:['','1']})[o]?.includes(v))return tell();S.opts[o]=o==='half'?!!v:o==='secs'?+v:v;save();draw();return tell()}
+if(x.k==='setpts'&&Array.isArray(x.v))x.v.forEach((n,i)=>{const e=$('#s'+i);if(e&&Number.isInteger(n))e.value=n});
+if(x.k==='check'&&S.tie&&Array.isArray(x.v))S.tie.g.forEach((p,i)=>{if(Number.isFinite(x.v[i]))S.tie.v[p]=x.v[i]});
+const v=typeof x.v==='string'?x.v:'',b=[...document.querySelectorAll('[data-a]')].find(b=>b.dataset.a===x.k&&!b.disabled&&(b.dataset.v??'')===v);b?b.click():tell()}
 let au=null;const ding=()=>{try{au??=new AudioContext();const t=au.currentTime,g=au.createGain(),w=au.createOscillator();w.type='square';w.frequency.setValueAtTime(330,t);w.frequency.setValueAtTime(220,t+.12);g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.45);w.connect(g).connect(au.destination);w.start(t);w.stop(t+.45)}catch(e){}};
 let live=null,pending=null,status='wait',keyOpen=false;
 const onKey=()=>location.hash==='#answers'&&HOST;
-const redrawKey=()=>{if(onKey()&&document.activeElement?.id!=='code')draw()};
+const redrawKey=()=>{if(onKey()&&!/INPUT|SELECT/.test(document.activeElement?.tagName)){if($('#fix'))adjOpen=$('#fix').open;draw();for(const k in draft){const e=document.getElementById(k);if(e)e.value=draft[k]}}};
 function tell(){if(HOST)return;const q=S.q,o={v:1,at:Math.max(Date.now(),(pending?.at||0)+1),quiz:S.quiz,set:S.set,screen:S.screen};
 if(S.screen==='question'&&q)Object.assign(o,{t:q.t,i:q.i,out:q.out.length,end:q.res===undefined?0:q.res<0?2:1});
-o.teams=S.players.length;o.boot=boot;if(S.screen==='buzz')Object.assign(o,{ph:S.bz.ph,n:S.bz.n,r:S.bz.r,who:S.bz.who,no:S.bz.no,ok:S.bz.ok});
+o.teams=S.players.length;o.boot=boot;if(S.screen==='buzz')Object.assign(o,{ph:S.bz.ph,n:S.bz.n,r:S.bz.r,who:S.bz.who,no:S.bz.no,ok:S.bz.ok,on:[...phones.values()]});
+const t=S.tie;o.undo=past.length>0;o.st={pl:S.players.map(p=>[p.pts,...p.tb]),done:S.done,turn:S.turn,q:q&&{t:q.t,i:q.i,who:q.who,out:q.out,res:q.res},tie:t&&{g:t.g,n:t.n,v:t.v,over:!!t.over,w:t.w},bz:S.bz,used:S.tbUsed,opts:S.opts};
 if(S.screen==='tie'&&S.tie?.n!=null)o.tie=S.tie.n;pending=o;link?.send(o)}
+// rebuild the game's state from a message. The relays are public, so keep only values of the right type and size.
+function read(o){try{const s=o.st,Z=QZ[o.quiz],I=(v,a,b)=>{if(!Number.isInteger(v)||v<a||v>b)throw 0;return v},n=I(s.pl.length,2,12),P=v=>I(v,0,n-1),list=(a,g)=>{if(!Array.isArray(a)||a.length>40)throw 0;return a.map(g)},opt=(v,g)=>v==null?v:g(v);
+if(!Object.hasOwn(CTL,o.screen))throw 0;const done={};for(const k of Object.keys(s.done)){if(!/^[01],\d,[0-4]$/.test(k))throw 0;done[k]=I(s.done[k],-1,n-1)}
+const cell=(t,i)=>{if(!Z.Q[o.set][t]?.[i])throw 0},q=s.q&&{t:I(s.q.t,0,9),i:I(s.q.i,0,4),who:P(s.q.who),out:list(s.q.out,P),res:s.q.res==null?undefined:I(s.q.res,-1,n-1)};if(q)cell(q.t,q.i);
+const e=s.tie,tie=e&&{g:list(e.g,P),n:opt(e.n,v=>I(v,0,Z.TB.length-1)),v:{},over:!!e.over,w:list(e.w||[],P)};if(tie){for(const p of tie.g){const v=e.v?.[p];if(v!==''&&v!=null&&Number.isFinite(+v))tie.v[p]=+v}if(tie.over&&!(tie.w.length&&tie.g.every(p=>p in tie.v)))throw 0}
+const b=s.bz,bz=b&&{ph:o.ph??b.ph,n:I(b.n,0,9),who:opt(b.who,P),no:list(b.no,P),ok:opt(b.ok,P)};
+if(o.screen==='question'&&!q||o.screen==='tie'&&!tie||o.screen==='buzz'&&!bz)throw 0;o.on=list(o.on||[],P);
+return{remote:true,quiz:o.quiz,screen:o.screen,set:o.set,players:s.pl.map(p=>({name:'',pts:I(p[0],-1e6,1e6),tb:list(p.slice(1),v=>I(v,-12,0))})),done,turn:P(s.turn),q,tie,bz,tbUsed:list(s.used,v=>I(v,0,Z.TB.length-1)),opts:{secs:I(s.opts.secs,0,60),eyes:s.opts.eyes==='host'?'host':'all',half:!!s.opts.half}}}catch(e){return null}}
 function got(o){const n=(v,m)=>Number.isInteger(v)&&v>=0&&v<m;if(!o||o.v!==1||!n(o.quiz,QZ.length)||!n(o.set,2)||!(o.at>(live?.at||0)))return;
 if(o.screen==='question'&&!(n(o.t,9)&&n(o.i,5)&&QZ[o.quiz].Q[o.set][o.t]?.[o.i]&&n(o.out,12)))return;if(o.tie!==undefined&&!n(o.tie,QZ[o.quiz].TB.length))return;if(o.screen==='buzz'&&!(n(o.n,10)&&['lobby','read','open','hit','end'].includes(o.ph)))return;
-const id=x=>x&&[x.quiz,x.set,x.screen,x.t,x.i,x.tie,x.screen==='buzz'?x.n:''].join(),moved=id(o)!==id(live);live=o;if(moved)K=null;redrawKey();if(moved&&onKey())scrollTo(0,0)}
+const id=x=>x&&[x.quiz,x.set,x.screen,x.t,x.i,x.tie,x.screen==='buzz'?x.n:''].join(),moved=id(o)!==id(live);o.s=read(o);live=o;clearTimeout(sent);sent=0;lost=false;app.classList.remove('busy');if(moved){K=null;adjOpen=false;for(const k in draft)delete draft[k]}redrawKey();if(moved&&onKey())scrollTo(0,0)}
 const nowCard=()=>{const o=live,Z=o&&QZ[o.quiz];
 if(PAIR&&!code)return `<form id="pair" class="card"><p class="big">Enter the code from the game screen</p><div class="row"><input id="code" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Host code" style="max-width:180px;text-transform:uppercase"><button class="go">Connect</button></div></form>`;
 if(status==='off'&&!o)return `<div class="card"><p class="big">Can’t reach the game screen</p><p>Use the full answer key below for now. This page keeps trying.</p></div>`;
-if(o?.screen==='question'){const[ask,ans,fact]=Z.Q[o.set][o.t][o.i];return `<div class="card"><p class="meta"><span>${themes(o.quiz)[o.set][o.t]}</span><span>${Array.isArray(ask)?50-10*o.out:(o.i+1)*10} points</span></p><p class="ans" style="max-width:none;margin:12px 0"><b class="huge">${ans}</b>${fact}</p>${Array.isArray(ask)?`<ol class="old all">${ask.map((x,k)=>`<li class="${k===o.out?'now':''}">${x}</li>`).join('')}</ol>`:`<p style="font-size:19px;margin:0 0 8px">${ask}</p>`}<p style="margin:0"><b>${o.end===1?'Answered correctly':o.end===2?'Nobody got it':o.name?esc(o.name)+' is answering':'Waiting for an answer'}</b>${o.out?`, passed ${o.out} time${o.out>1?'s':''}`:''}</p></div>`}
-if(o?.screen==='tie'&&o.tie!==undefined){const[ask,ans,unit]=Z.TB[o.tie];return `<div class="card"><p class="meta"><span>Tie-breaker: ${themes(o.quiz).flat()[o.tie]}</span></p><p class="ans" style="max-width:none;margin:12px 0"><b class="huge">${Number(ans).toLocaleString('en-IN',{useGrouping:!!unit})} ${unit}</b></p><p style="font-size:19px;margin:0">${ask}</p></div>`}
+if(o?.screen==='question'){const[ask,ans,fact]=Z.Q[o.set][o.t][o.i];return `<div class="card"><p class="meta"><span>${themes(o.quiz)[o.set][o.t]}${topic(Z.Q[o.set][o.t][o.i])}</span><span>${Array.isArray(ask)?50-10*o.out:(o.i+1)*10} points</span></p><p class="ans" style="max-width:none;margin:12px 0"><b class="huge">${ans}</b>${fact}</p>${Array.isArray(ask)?`<ol class="old all">${ask.map((x,k)=>`<li class="${k===o.out?'now':''}">${x}</li>`).join('')}</ol>`:`<p style="font-size:19px;margin:0 0 8px">${ask}</p>`}<p style="margin:0"><b>${o.end===1?'Answered correctly':o.end===2?'Nobody got it':o.name?esc(o.name)+' is answering':'Waiting for an answer'}</b>${o.out?`, passed ${o.out} time${o.out>1?'s':''}`:''}</p></div>`}
+if(o?.screen==='tie'&&o.tie!==undefined){const[ask,ans,unit]=Z.TB[o.tie];return `<div class="card"><p class="meta"><span>Tie-breaker: ${ties(o.quiz)[o.tie]}</span></p><p class="ans" style="max-width:none;margin:12px 0"><b class="huge">${Number(ans).toLocaleString('en-IN',{useGrouping:!!unit})} ${unit}</b></p><p style="font-size:19px;margin:0">${ask}</p></div>`}
 if(o?.screen==='buzz')return hostBuzz(o);
 return `<div class="card"><p class="big" style="margin:0">${status==='wait'?'Connecting to the game screen':'Waiting for the next coin'}</p><p style="margin:8px 0 0">The answer shows here as soon as a question is picked.</p></div>`};
-// live link to the host's phone: only question positions are sent, never names or answers.
+// live link to the host's phone: question positions, scores and button presses are sent, never names or answers.
 // Two free public MQTT relays are used at once, so one being down does not matter.
 const BROKERS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'],ABC='ABCDEFGHJKLMNPQRSTUVWXYZ';
 const store=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}return v};
@@ -613,8 +614,29 @@ const set=v=>{if(v!==up){up=v;ups+=v?1:-1;status=ups?'on':'off';redrawKey()}};
 c.on('connect',()=>{set(true);if(HOST)return c.subscribe(topic,{qos:1});c.subscribe([topic+'/in',topic+'/host'],{qos:1});if(pending)c.publish(topic,JSON.stringify(pending),{qos:1,retain:true})});
 c.on('close',()=>set(false));c.on('error',()=>{});
 c.on('message',(t,m)=>{let x;try{x=JSON.parse(m.toString())}catch(e){return}t===topic?got(x):HOST?0:t.endsWith('/in')?fromPlayer(x):fromHost(x)});return c});
-link={send(o){clients.forEach(c=>{if(c.connected)c.publish(topic,JSON.stringify(o),{qos:1,retain:true})})},cmd(k){clients.forEach(c=>{if(c.connected)c.publish(topic+'/host',JSON.stringify({k,ph:live.ph,n:live.n,r:live.r}),{qos:1})})}}
+link={send(o){clients.forEach(c=>{if(c.connected)c.publish(topic,JSON.stringify(o),{qos:1,retain:true})})},cmd(o){clients.forEach(c=>{if(c.connected)c.publish(topic+'/host',JSON.stringify(o),{qos:1})})}}
 }).catch(()=>{status='off';redrawKey()});
+const qCtl=()=>{const q=S.q,over=q.res!==undefined,n=S.players.length,who=whoQ(),last=lastTry(),next=(q.who+1)%n;return (over?`<p class="big">${q.res<0?'Nobody got it. No points.':`${esc(nm(q.res))} gets ${worth()} points.`}</p><button class="go" data-a="next">${count()>=perSet()-1?(S.set?'See the final scores':'See the scores'):`Next: ${esc(nm((S.turn+1)%n))} picks`}</button>`:
+`<p class="big">${q.out.length?'Passed to ':''}${esc(nm(q.who))}${q.out.length?'':' to answer'}</p><div class="row"><button class="ok" data-a="right">Correct</button><button class="go" data-a="wrong">${last?'Wrong, show the answer':`Wrong, ${who?'next clue for':'pass to'} ${esc(nm(next))}`}</button>${S.opts.secs?`<button class="time" data-a="time" aria-label="Restart the timer" title="Restart the timer">${S.remote?'Restart timer':S.opts.secs+'s left'}</button>`:''}<button data-a="giveup">Nobody knows</button></div>`)};
+const tMsg=t=>t.w.length>1?'Still level: '+t.w.map(i=>esc(nm(i))).join(' and ')+'.':esc(nm(t.w[0]))+' is closest.';
+const tCtl=()=>{const t=S.tie;return (t.over?`<p class="big">${tMsg(t)}</p><ul class="players">${t.g.map(i=>`<li><span>${esc(nm(i))}</span><b>${num(t.v[i],t.n)}</b></li>`).join('')}</ul><button class="go" data-a="tiedone">Back to the final scores</button>`:
+`<p>Write your guesses on paper first, then enter them all.</p><div class="guess">${t.g.map(i=>`<label>${esc(nm(i))}<input id="g${i}" data-g="${i}" type="number" inputmode="decimal" value="${esc(t.v[i]??'')}"></label>`).join('')}</div><button class="go" data-a="check">Compare guesses</button><p id="err" role="status"></p>`)};
+// the same controls on the host's phone, drawn from the state the game sends. Every tap goes to the game as a command.
+const sel=(o,l,v,a)=>`<label>${l}<select data-o="${o}">${a.map(([x,t])=>`<option value="${x}" ${String(x)===String(v)?'selected':''}>${t}</option>`).join('')}</select></label>`;
+const CTL={
+setup(){const n=S.players.length;return `<h1>Set up the game</h1><div class="pick">${pick(S.quiz,'quiz')}</div><div class="step"><button data-a="less" aria-label="Fewer players" ${n<3?'disabled':''}>−</button><output>${n}</output><button data-a="more" aria-label="More players" ${n>11?'disabled':''}>+</button><span>players or teams</span></div><div class="opts">${sel('eyes','Who can see the TV?',S.opts.eyes,[['all','Everyone (answers stay hidden)'],['host','Only the host (answers shown)']])}${sel('secs','Answer timer',S.opts.secs,[[15,'15 seconds'],[30,'30 seconds'],[60,'60 seconds'],[0,'No timer']])}${sel('half','A passed question is worth',S.opts.half?1:'',[['','Full points'],[1,'Half points']])}</div><p class="note">Type the players’ names on the TV. This page calls them Player 1, Player 2 and so on, in the same order.</p><button class="go" data-a="start">Start Set 1</button>`},
+board:()=>V.board(),question:()=>nowCard()+qCtl()+strip(S.q.res===undefined?S.q.who:S.q.res),half:()=>V.half(),final:()=>V.final(),
+tie:()=>S.tie.n===null?V.tie():nowCard()+tCtl(),
+buzz:()=>nowCard()+(S.bz.ph==='lobby'?`<p>${new Set(live.on).size} of ${S.players.length} teams have a phone ready.</p>`:strip(S.bz.ph==='hit'?S.bz.who:S.bz.ok??-1,S.bz.no)+(S.bz.ph==='end'?adjust():''))};
+let sent=0,lost=false;const draft={};
+function ctl(){const mine=S,k=[Q,TB,L,LT];S=live.s;({Q,TB}=QZ[S.quiz]);L=themes(S.quiz);LT=ties(S.quiz);
+try{return `<div class="ctl">${lost?'<p class="big" role="status">The TV didn’t answer. Check that the game is open there, then try again.</p>':''}${CTL[S.screen]()}<div class="row tools">${live.undo?'<button data-a="undo">Undo</button>':''}${S.screen==='setup'?'':'<button data-a="reset">Restart the game</button>'}</div></div>`}finally{S=mine;[Q,TB,L,LT]=k}}
+function remote(a,v){if(!live?.boot||sent&&a!=='adj')return;
+if(a==='setpts')v=[...document.querySelectorAll('[data-s]')].map(e=>e.value===''?null:Math.round(+e.value));
+if(a==='check'){v=[...document.querySelectorAll('[data-g]')].map(e=>e.value===''?null:+e.value);if(v.includes(null)){setTimeout(()=>{if($('#err'))$('#err').textContent='Enter a number for every player.'},300);return}}
+if(a!=='adj'&&a!=='setpts')adjOpen=false;for(const k in draft)delete draft[k];document.activeElement?.blur?.();
+link?.cmd({k:a,v,at:live.at,boot:live.boot,id:Math.random().toString(36).slice(2,12)});
+clearTimeout(sent);app.classList.add('busy');sent=setTimeout(()=>{sent=0;lost=true;app.classList.remove('busy');redrawKey()},4000)}
 const V={
 setup(){const n=S.players.length,all=perSet(0)+perSet(1),x=all%n;return `<div class="setup"><div><div><h1>Pick a quiz</h1><div class="pick">${pick(S.quiz,'quiz')}</div><h2>How many are playing?</h2><div class="step"><button data-a="less" aria-label="Fewer players" ${n<3?'disabled':''}>−</button><output>${n}</output><button data-a="more" aria-label="More players" ${n>11?'disabled':''}>+</button><span>players or teams</span></div></div>
 <div><div class="names">${S.players.map((p,i)=>`<input id="name${i}" data-name="${i}" maxlength="24" autocomplete="off" aria-label="Name of player ${i+1}" placeholder="Player ${i+1}" value="${esc(p.name)}">`).join('')}</div>
@@ -622,34 +644,30 @@ setup(){const n=S.players.length,all=perSet(0)+perSet(1),x=all%n;return `<div cl
 <label>Answer timer<select id="secs" data-o="secs"><option value="15">15 seconds</option><option value="30">30 seconds</option><option value="60">60 seconds</option><option value="0">No timer</option></select></label>
 <label>A passed question is worth<select id="half" data-o="half"><option value="">Full points</option><option value="1">Half points</option></select></label></div>
 <div class="row"><button class="go" data-a="start">Start Set 1</button>${HOST?'<a class="btn" href="#answers">Open host view</a>':''}</div>
-<p class="note" style="margin-top:16px">${x?`With ${n} players, the ${all} questions don’t split evenly: the first ${x} get${x===1?'s':''} one extra turn.`:`Everyone gets ${all/n} turns across both sets.`}</p>${whoQuiz()?'<p class="note">Each question starts with a vague clue worth 50 points. Every pass adds a clearer clue and takes 10 points off.</p>':''}</div></div>${art}</div>`},
+<p class="note" style="margin-top:16px">${x?`With ${n} players, the ${all} questions don’t split evenly: the first ${x} get${x===1?'s':''} one extra turn.`:`Everyone gets ${all/n} turns across both sets.`}</p><p class="note">Every set has a “Who am I?” theme, marked with ? coins. The first clue is worth 50 points. Each pass adds a clearer clue and takes 10 points off.</p></div></div>${art}</div>`},
 board(){return `<h1>${esc(nm(S.turn))}, pick a coin</h1><p class="note">${QN[S.quiz]} · Set ${S.set+1} of 2. ${perSet()-count()} questions left.</p>${strip(S.turn)}
-<div class="board"><div class="grid${whoQuiz()?' who':''}" style="--n:${rows()};--m:${Q[S.set].length}">${L[S.set].map((t,c)=>`<h3>${t}</h3>`+Array.from({length:rows()},(_,i)=>{if(!Q[S.set][c][i])return '<span></span>';const d=S.done[[S.set,c,i]];return d===undefined?`<button class="coin ${i===4?'q':(i+c)%2?'w':'k'}" data-a="open" data-v="${c},${i}" aria-label="${t}, ${whoQuiz()?'mystery '+(i+1):(i+1)*10+' points'}">${whoQuiz()?'?':(i+1)*10}</button>`:`<span class="hole">${d<0?'':esc(nm(d).slice(0,3))}</span>`}).join('')).join('')}</div></div>
+<div class="board"><div class="grid" style="--n:${rows()};--m:${Q[S.set].length}">${L[S.set].map((t,c)=>`<h3>${t}</h3>`+Array.from({length:rows()},(_,i)=>{if(!Q[S.set][c][i])return '<span></span>';const d=S.done[[S.set,c,i]];return d===undefined?`<button class="coin ${i===4?'q':(i+c)%2?'w':'k'}" data-a="open" data-v="${c},${i}" aria-label="${t}, ${isWho(Q[S.set][c][i])?'mystery '+(i+1):(i+1)*10+' points'}">${isWho(Q[S.set][c][i])?'?':(i+1)*10}</button>`:`<span class="hole">${d<0?'':S.remote?'P'+(d+1):esc(nm(d).slice(0,3))}</span>`}).join('')).join('')}</div></div>
 <button data-a="endset">${S.set?'Finish the game now':'End Set 1 now'}</button>${adjust()}`},
 question(){const q=S.q,[ask,ans,fact]=Q[S.set][q.t][q.i],over=q.res!==undefined,n=S.players.length,who=Array.isArray(ask),last=lastTry(),next=(q.who+1)%n;
-return `${strip(over?(q.res<0?-1:q.res):q.who,who?[]:q.out)}<div class="card"><p class="meta"><span>${L[S.set][q.t]}</span><span>${worth()} points</span></p>${who?clues(ask,over&&q.res<0?ask.length-1:q.out.length):`<p class="ask">${ask}</p>`}${over||S.opts.eyes==='host'?`<p class="ans" style="max-width:none"><b>${ans}</b>${fact}</p>`:''}</div>`+
-(over?`<p class="big">${q.res<0?'Nobody got it. No points.':`${esc(nm(q.res))} gets ${worth()} points.`}</p><button class="go" data-a="next">${count()>=perSet()-1?(S.set?'See the final scores':'See the scores'):`Next: ${esc(nm((S.turn+1)%n))} picks`}</button>`:
-`<p class="big">${q.out.length?'Passed to ':''}${esc(nm(q.who))}${q.out.length?'':' to answer'}</p><div class="row"><button class="ok" data-a="right">Correct</button><button class="go" data-a="wrong">${last?'Wrong, show the answer':`Wrong, ${who?'next clue for':'pass to'} ${esc(nm(next))}`}</button>${S.opts.secs?`<button class="time" data-a="time" aria-label="Restart the timer" title="Restart the timer">${S.opts.secs}s left</button>`:''}<button data-a="giveup">Nobody knows</button></div>`)},
+return `${strip(over?(q.res<0?-1:q.res):q.who,who?[]:q.out)}<div class="card"><p class="meta"><span>${L[S.set][q.t]}${topic(Q[S.set][q.t][q.i])}</span><span>${worth()} points</span></p>${who?clues(ask,over&&q.res<0?ask.length-1:q.out.length):`<p class="ask">${ask}</p>`}${over||S.opts.eyes==='host'?`<p class="ans" style="max-width:none"><b>${ans}</b>${fact}</p>`:''}</div>`+qCtl()},
 half(){return `<h1>Set 1 is done</h1>${standings()}<div class="row"><button class="go" data-a="set2">Start Set 2</button><button data-a="finish">Finish here</button></div>${adjust()}`},
 buzz(){const b=S.bz,[ask,ans]=BZ[S.quiz][b.n],on=[...phones.values()];
 if(b.ph==='lobby')return `<h1>Last round: buzzers</h1><div class="join"><div class="qr">${qr(buzzUrl())}</div><div><p class="big">Scan this with your phone, then tap your team number</p><ol class="nums">${S.players.map((p,i)=>`<li class="${on.includes(i)?'in':''}"><b>${i+1}</b><span>${esc(nm(i))}</span><span>${on.includes(i)?'Ready':'Waiting'}</span></li>`).join('')}</ol><p>Ten quick questions. First to buzz answers: 20 points if right, 10 off if wrong. Press too early and you’re locked for 2 seconds.</p><p class="note">Can’t scan? Open ${esc(buzzUrl().replace(/^https?:\/\//,''))}</p></div></div><div class="row">${bzBtns('lobby')}</div>`;
 return `${strip(b.ph==='hit'?b.who:b.ph==='end'&&b.ok!=null?b.ok:-1,b.no)}<div class="card"><p class="meta"><span>Buzzer round</span><span>Question ${b.n+1} of 10</span></p><p class="ask">${ask}</p>${b.ph==='end'||S.opts.eyes==='host'?`<p class="ans" style="max-width:none"><b>${ans}</b></p>`:''}</div><p class="big">${{read:'Fingers off. Wait for the red button',open:'Buzz now!',hit:`${esc(nm(b.who??0))} buzzed first (${((b.ms||0)/1000).toFixed(2)} s)`,end:b.ok!=null?`${esc(nm(b.ok))} gets 20 points.`:'Nobody got it.'}[b.ph]}</p><div class="row">${bzBtns(b.ph)}</div>${b.ph==='end'?adjust():''}`},
 final(){const g=groups()[0],tied=g.length>1;return `<h1>${tied?(S.tbUsed.length<TB.length?'It’s a tie for first':'Shared win'):esc(nm(g[0]))+' wins'}</h1>${standings(true)}<div class="row"><button class="ok" data-a="other">Play ${QN[nextQ()]} with the same players</button><button data-a="again">New game</button></div>${adjust()}`},
 tie(){const t=S.tie;if(t.n===null)return `<h1>Pick a tie-breaker theme</h1><p>${t.g.map(i=>esc(nm(i))).join(', ')} are level. The closest number wins.</p><div class="row">${LT.map((l,n)=>S.tbUsed.includes(n)?'':`<button class="ok" data-a="theme" data-v="${n}">${l}</button>`).join('')}</div>`;
-const[ask,ans,unit]=TB[t.n];return `<h1>Tie-breaker</h1><div class="card"><p class="meta"><span>${LT[t.n]}</span><span>Closest number wins</span></p><p class="ask">${ask}</p>${t.over||S.opts.eyes==='host'?`<p class="ans" style="max-width:none"><b>${num(ans,t.n)} ${unit}</b></p>`:''}</div>`+
-(t.over?`<p class="big">${t.msg}</p><ul class="players">${t.g.map(i=>`<li><span>${esc(nm(i))}</span><b>${num(t.v[i],t.n)}</b></li>`).join('')}</ul><button class="go" data-a="tiedone">Back to the final scores</button>`:
-`<p>Write your guesses on paper first, then enter them all.</p><div class="guess">${t.g.map(i=>`<label>${esc(nm(i))}<input id="g${i}" data-g="${i}" type="number" inputmode="decimal" value="${esc(t.v[i]??'')}"></label>`).join('')}</div><button class="go" data-a="check">Compare guesses</button><p id="err" role="status"></p>`)},
-key(){return `<h1>Host view</h1>${nowCard()}<p class="row">${PAIR&&code?`<span class="note">Code ${esc(code)}</span><button data-a="unpair">Change code</button>`:''}<a class="btn" href="#">Open the game instead</a></p><details id="all" ${keyOpen?'open':''}><summary>Full answer key, ${QN[K??live?.quiz??S.quiz]}</summary><div class="pick">${pick(K??live?.quiz??S.quiz,'kq')}</div><div class="key">${Q.map((s,n)=>s.map((t,c)=>`<section><h3>Set ${n+1}: ${L[n][c]}</h3><dl>${t.map((q,i)=>`<dt>${isWho(q)?q[0].join(' '):(i+1)*10+'. '+q[0]}</dt><dd>${q[1]}</dd>`).join('')}</dl></section>`).join('')).join('')}<section><h3>Tie-breakers</h3><dl>${TB.map((q,n)=>`<dt>${LT[n]}. ${q[0]}</dt><dd>${num(q[1],n)} ${q[2]}</dd>`).join('')}</dl></section></div></details>`}
+const[ask,ans,unit]=TB[t.n];return `<h1>Tie-breaker</h1><div class="card"><p class="meta"><span>${LT[t.n]}</span><span>Closest number wins</span></p><p class="ask">${ask}</p>${t.over||S.opts.eyes==='host'?`<p class="ans" style="max-width:none"><b>${num(ans,t.n)} ${unit}</b></p>`:''}</div>`+tCtl()},
+key(){return `${live?.s?ctl():'<h1>Host view</h1>'+nowCard()}<p class="row">${PAIR&&code?`<span class="note">Code ${esc(code)}</span><button data-a="unpair">Change code</button>`:''}<a class="btn" href="#">Open the game instead</a></p><details id="all" ${keyOpen?'open':''}><summary>Full answer key, ${QN[K??live?.quiz??S.quiz]}</summary><div class="pick">${pick(K??live?.quiz??S.quiz,'kq')}</div><div class="key">${Q.map((s,n)=>s.map((t,c)=>`<section><h3>Set ${n+1}: ${L[n][c]}</h3><dl>${t.map((q,i)=>`<dt>${isWho(q)?q[0].join(' '):(i+1)*10+'. '+q[0]}</dt><dd>${q[1]}</dd>`).join('')}</dl></section>`).join('')).join('')}<section><h3>Tie-breakers</h3><dl>${TB.map((q,n)=>`<dt>${LT[n]}. ${q[0]}</dt><dd>${num(q[1],n)} ${q[2]}</dd>`).join('')}</dl></section></div></details>`}
 };
-const lastTry=()=>S.q.out.length>=(whoQuiz()?4:S.players.length-1);
+const lastTry=()=>S.q.out.length>=(whoQ()?4:S.players.length-1);
 function count(){return Object.keys(S.done).filter(k=>k[0]==S.set).length}
-function draw(){const key=HOST&&location.hash==='#answers';if(!key)K=null;else if($('#all'))keyOpen=$('#all').open;const z=key?K??live?.quiz??S.quiz:S.quiz;({Q,TB}=QZ[z]);L=themes(z);LT=[...L[0],...L[1]];app.innerHTML=V[key?'key':S.screen]();
+function draw(){const key=HOST&&location.hash==='#answers';if(!key)K=null;else if($('#all'))keyOpen=$('#all').open;const z=key?K??live?.quiz??S.quiz:S.quiz;({Q,TB}=QZ[z]);L=themes(z);LT=ties(z);app.innerHTML=V[key?'key':S.screen]();
 $('#hc').textContent=key?'':'Code '+(HOST?store('trivia-game-code')||'':code);$('#hc').hidden=key||HOST;
 $('#tools').innerHTML=key?'':(document.fullscreenEnabled&&!document.fullscreenElement?'<button id="fs" onclick="document.documentElement.requestFullscreen().then(()=>this.remove(),()=>this.remove())">Full screen</button>':'')+(past.length?'<button data-a="undo">Undo</button>':'')+(S.screen==='setup'?'':'<button data-a="reset">Restart</button>');
 if(!key&&S.screen==='setup'){$('#eyes').value=S.opts.eyes;$('#secs').value=S.opts.secs;$('#half').value=S.opts.half?'1':''}if(S.screen==='half')qr(' ');fit()}
 // on a TV-shaped window, size everything from the window height, then shrink a little more if a screen is still too tall
 function fit(){const r=document.documentElement,tv=innerWidth>860&&innerWidth>innerHeight*1.25&&!$('.key');
-r.classList.toggle('tv',tv);r.classList.toggle('many',S.players.length>6);app.dataset.s=S.screen;if(!tv)return;
+r.classList.toggle('tv',tv);r.classList.toggle('many',S.players.length>6);app.dataset.scr=S.screen;if(!tv)return;
 const u=Math.min(innerHeight/100,innerWidth/165);r.style.setProperty('--u',u+'px');
 // screens with little on them start bigger, so they read well from a sofa
 for(let v=u*(S.screen==='board'||S.screen==='setup'?1.1:1.35);;v*=.97){app.style.setProperty('--v',v+'px');if(v<u*.55||r.scrollHeight<=innerHeight&&r.scrollWidth<=innerWidth)break}scrollTo(0,0)}
@@ -657,7 +675,7 @@ for(let v=u*(S.screen==='board'||S.screen==='setup'?1.1:1.35);;v*=.97){app.style
 addEventListener('resize',()=>{if(!/INPUT|SELECT/.test(document.activeElement?.tagName))fit()});
 document.fonts?.ready.then(()=>fit());
 // the timer starts by itself for every open question, and again after a pass
-function auto(){if($('.time')&&S.screen==='question'&&S.q.res===undefined)timer()}
+function auto(){if(!onKey()&&$('.time')&&S.screen==='question'&&S.q.res===undefined)timer()}
 function timer(){stop();left=+S.opts.secs;const show=()=>{const b=$('.time');if(!b)return stop();b.textContent=left>0?left+'s left':'Time’s up';b.classList.toggle('up',left<=0);if(left--<=0)clearInterval(tick)};show();tick=setInterval(show,1000)}
 const wipe=()=>{const z=S.quiz,o=S.opts,p=S.players.map(x=>({name:x.name,pts:0,tb:[]}));S=fresh(2,o);S.players=p;S.quiz=z};
 const toEnd=()=>{if(S.bz)S.screen='final';else{S.bz={ph:'lobby',n:0,r:0,who:null,no:[],ok:null};S.screen='buzz'}};
@@ -677,26 +695,25 @@ bznext(){const b=S.bz;if(b.n>=9)S.screen='final';else S.bz={ph:'read',n:b.n+1,r:
 adj(v){const[i,d]=v.split(',').map(Number);S.players[i].pts+=d},
 tie(v){S.tie={g:v.split(',').map(Number),n:null,v:{}};S.screen='tie'},
 theme(v){S.tie.n=+v;S.tbUsed.push(+v)},
-check(){const t=S.tie,a=TB[t.n][1],d=t.g.map(i=>Math.abs(t.v[i]-a)),u=[...new Set(d)].sort((x,y)=>x-y);t.g.forEach((i,k)=>S.players[i].tb.push(-u.indexOf(d[k])));const w=t.g.filter((_,k)=>d[k]===u[0]);t.msg=w.length>1?'Still level: '+w.map(i=>esc(nm(i))).join(' and ')+'.':esc(nm(w[0]))+' is closest.';t.over=true},
+check(){const t=S.tie,a=TB[t.n][1],d=t.g.map(i=>Math.abs(t.v[i]-a)),u=[...new Set(d)].sort((x,y)=>x-y);t.g.forEach((i,k)=>S.players[i].tb.push(-u.indexOf(d[k])));const w=t.g.filter((_,k)=>d[k]===u[0]);t.w=w;t.over=true},
 tiedone(){S.tie=null;S.screen='final'},again(){wipe()},quiz(v){S.quiz=+v},other(){const z=nextQ();wipe();S.quiz=z;S.screen='board'},reset(){wipe()}
 };
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+if(onKey()){if(a==='kq'){K=+b.dataset.v;return draw()}if(a==='unpair'){code='';live=null;linkUp();return draw()}return remote(a,b.dataset.v)}
 if(a==='undo'){stop();adjOpen=!!$('#fix')?.open;S=JSON.parse(past.pop());if(S.bz?.ph==='open')S.bz.r=Date.now();save();draw();auto();return tell()}
-if(onKey()&&/^bz/.test(a)){link?.cmd(a);return}
-if(a==='kq'){K=+b.dataset.v;return draw()}
-if(a==='unpair'){code='';live=null;linkUp();return draw()}
-if(a==='time')return timer();
+if(a==='time'){timer();return tell()}
 if(a==='check'&&S.tie.g.some(i=>S.tie.v[i]===undefined||S.tie.v[i]==='')){$('#err').textContent='Enter a number for every player.';return}
 act(()=>A[a](b.dataset.v),a==='adj'||a==='setpts')});
 document.addEventListener('submit',e=>{if(e.target.id!=='pair')return;e.preventDefault();const v=$('#code').value.trim().toUpperCase();if(!/^[A-Z]{5}$/.test(v))return $('#code').focus();code=store('trivia-host-code',v);status='wait';live=null;$('#code').blur();draw();linkUp();stayOn()});
 document.addEventListener('focusin',e=>{if(e.target.dataset.s!==undefined)e.target.select()});
-document.addEventListener('keydown',e=>{const i=e.target.dataset?.s;if(e.key==='Enter'&&i!==undefined){e.preventDefault();act(()=>{},true);$('#s'+i)?.focus()}});
-document.addEventListener('input',e=>{const d=e.target.dataset;if(d.name!==undefined)S.players[d.name].name=e.target.value;else if(d.g!==undefined)S.tie.v[d.g]=e.target.value;else if(d.o)S.opts[d.o]=d.o==='half'?!!e.target.value:d.o==='secs'?+e.target.value:e.target.value;else return;save()});
+document.addEventListener('keydown',e=>{const i=e.target.dataset?.s;if(e.key==='Enter'&&i!==undefined){e.preventDefault();if(onKey())return remote('setpts');act(()=>{},true);$('#s'+i)?.focus()}});
+document.addEventListener('focusout',()=>setTimeout(()=>{if(!sent)redrawKey()},150));
+document.addEventListener('input',e=>{const d=e.target.dataset;if(onKey()){if(d.o)remote('opt',[d.o,e.target.value]);else if(e.target.id)draft[e.target.id]=e.target.value;return}if(d.name!==undefined)S.players[d.name].name=e.target.value;else if(d.g!==undefined)S.tie.v[d.g]=e.target.value;else if(d.o)S.opts[d.o]=d.o==='half'?!!e.target.value:d.o==='secs'?+e.target.value:e.target.value;else return;save();if(d.o)tell()});
 addEventListener('hashchange',()=>{stop();draw();scrollTo(0,0);auto()});
 // keep the host's phone awake while it shows the answers
 const stayOn=()=>{if(onKey()&&document.visibilityState==='visible')navigator.wakeLock?.request('screen').catch(()=>{})};
 document.addEventListener('visibilitychange',stayOn);
-const start=d=>{let s=d&&d.S;if(!s)try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(s&&s.v===4&&V[s.screen]&&Array.isArray(s.players)){S=s;S.quiz??=1}else try{const o=s?.players?s:JSON.parse(localStorage.getItem('trivia-night-3')||localStorage.getItem('trivia-night-2')||localStorage.getItem('trivia-night-1'));if(o){S.players=o.players.map(p=>({name:p.name,pts:0,tb:[]}));S.opts=o.opts}}catch(e){}if(S.screen==='setup'&&S.players.length===4&&S.players.every(p=>!p.name))S.players=fresh().players;draw();auto();if(!onKey()&&S.screen!=='setup')tell();linkUp();stayOn()};
+const start=d=>{let s=d&&d.S;if(!s)try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(s&&s.v===5&&V[s.screen]&&Array.isArray(s.players)){S=s;S.quiz??=1}else try{const o=s?.players?s:JSON.parse(localStorage.getItem('trivia-night-3')||localStorage.getItem('trivia-night-2')||localStorage.getItem('trivia-night-1'));if(o){S.players=o.players.map(p=>({name:p.name,pts:0,tb:[]}));S.opts=o.opts}}catch(e){}if(S.screen==='setup'&&S.players.length===4&&S.players.every(p=>!p.name))S.players=fresh().players;draw();auto();if(!HOST)tell();linkUp();stayOn()};
 window.claude?.hot?.snapshot(()=>({S}));
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
 }</script></body></html>

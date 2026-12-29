@@ -65,6 +65,43 @@ ol.rank{list-style:none;padding:0;margin:0 0 24px;max-width:720px}.rank li{displ
 details{margin-top:18px}summary{cursor:pointer;min-height:44px;padding-top:10px;font-weight:600}.adj{display:grid;grid-template-columns:minmax(0,1fr) auto 92px auto;gap:8px;align-items:center;max-width:460px;margin-bottom:8px}.adj label{overflow-wrap:anywhere}.adj input{text-align:center;font-weight:600}
 .key{columns:2 320px;column-gap:36px}.key section{break-inside:avoid;margin-bottom:26px}.key dl{margin:0}.key dt{margin-top:10px}.key dd{margin:0;font-weight:600;color:#ffe2a0}
 .guess{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:18px}
+/* TV and landscape screens: every size comes from --u (about 1% of the window height, set in fit()), so each screen fits without scrolling */
+.tv body{font-size:calc(var(--u)*3.3);line-height:1.35}
+.tv header,.tv main{width:100%;padding-inline:calc(var(--u)*3)}
+.tv header{padding-block:calc(var(--u)*1.2) 0;gap:calc(var(--u)*1.5);min-height:calc(var(--u)*8)}.tv header b{font-size:calc(var(--u)*4)}
+.tv main{--u:var(--v);padding-block:calc(var(--u)*1.2) calc(var(--u)*1)}
+.tv h1{font-size:calc(var(--u)*6);margin-bottom:calc(var(--u)*1.5)}.tv h2{font-size:calc(var(--u)*4.6);margin-bottom:calc(var(--u)*1.2)}
+.tv p{margin-bottom:calc(var(--u)*1.6)}.tv .note{font-size:calc(var(--u)*3)}
+.tv button,.tv .btn,.tv header button,.tv header .btn{font-size:calc(var(--u)*3.4);min-height:calc(var(--u)*7);padding:calc(var(--u)*1) calc(var(--u)*2.6);border-radius:calc(var(--u)*1.6)}
+.tv header button{font-size:calc(var(--u)*3);min-height:calc(var(--u)*6.2)}
+.tv input,.tv select{font-size:calc(var(--u)*3.2);min-height:calc(var(--u)*6.4);padding:calc(var(--u)*.6) calc(var(--u)*1.6);border-radius:calc(var(--u)*1.4)}
+.tv .row{gap:calc(var(--u)*1.6)}
+.tv button:hover,.tv button:focus-visible{outline:calc(var(--u)*.6) solid #fff;outline-offset:calc(var(--u)*.4)}
+.tv .setup{display:block}.tv .setup svg{display:none}.tv .setup>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:calc(var(--u)*5)}
+.tv .pick{max-width:none;gap:calc(var(--u)*1.2);margin-bottom:calc(var(--u)*2.4)}.tv .pick button{min-height:calc(var(--u)*8.4);font-size:calc(var(--u)*3.8)}
+.tv .step{gap:calc(var(--u)*2.4);margin:0}.tv .step output{font-size:calc(var(--u)*8)}.tv .step button{width:calc(var(--u)*9);font-size:calc(var(--u)*5);padding:0}
+.tv .names{gap:calc(var(--u)*1.2);margin-bottom:calc(var(--u)*2.4)}.tv.many .names{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tv .opts{gap:calc(var(--u)*1.1);margin-bottom:calc(var(--u)*2.4)}.tv .opts label{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:calc(var(--u)*2);align-items:center}.tv .opts select{margin:0}
+.tv .setup .note{margin:calc(var(--u)*1.4) 0 0!important}
+.tv .players{flex-wrap:nowrap;gap:calc(var(--u)*1);margin-bottom:calc(var(--u)*1.8)}.tv .players li{flex:1 1 0;justify-content:space-between;gap:calc(var(--u)*1);padding:calc(var(--u)*.7) calc(var(--u)*1.6);border-radius:calc(var(--u)*1.4)}.tv .players b{font-size:calc(var(--u)*4)}
+.tv.many .players{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+.tv main[data-s=board] h1{display:inline-block;margin-right:calc(var(--u)*3)}.tv main[data-s=board] h1+.note{display:inline-block;margin:0 0 calc(var(--u)*1.2)}
+.tv .board{max-width:none;border-width:calc(var(--u)*1.4);border-radius:calc(var(--u)*2.4);padding:calc(var(--u)*1);box-shadow:none;margin-bottom:calc(var(--u)*1.6)}
+.tv .grid{gap:calc(var(--u)*1.2) calc(var(--u)*2);padding:calc(var(--u)*1) calc(var(--u)*1.5) calc(var(--u)*1.4)}.tv .grid h3{font-size:calc(var(--u)*3.2);line-height:1.05}
+.tv .coin,.tv .hole{width:calc(var(--u)*9.2);max-width:100%;padding:0;border-radius:50%;min-height:0}.tv .coin{font-size:calc(var(--u)*4.2);box-shadow:0 calc(var(--u)*.6) 0 var(--s)}.tv .hole{font-size:calc(var(--u)*2.8);box-shadow:inset 0 calc(var(--u)*.6) 0 #8f6727}
+.tv.many .coin,.tv.many .hole{width:calc(var(--u)*8.2)}
+.tv .card{border-width:calc(var(--u)*1.6);border-radius:calc(var(--u)*2.4);padding:calc(var(--u)*2.6) calc(var(--u)*4);box-shadow:none;margin-bottom:calc(var(--u)*2.2)}
+.tv .card .ask{font-size:calc(var(--u)*6.4);max-width:none;margin:.2em 0 .35em}.tv main[data-s=question] .old~.ask{font-size:calc(var(--u)*5.6)}
+.tv .old{font-size:calc(var(--u)*3.4);margin:calc(var(--u)*1.2) 0;padding-left:calc(var(--u)*4)}.tv .old li{margin-bottom:0}.tv .cl{margin-bottom:calc(var(--u)*1)}
+.tv .ans{padding:calc(var(--u)*1.4) calc(var(--u)*2.4);margin:0;border-radius:calc(var(--u)*1.6);font-size:calc(var(--u)*3.6)}.tv .ans b{font-size:calc(var(--u)*5.2)}
+.tv .big{font-size:calc(var(--u)*4.8);margin-bottom:calc(var(--u)*1.6)}.tv .time{min-width:7.5em}
+.tv ol.rank{max-width:calc(var(--u)*110);margin-bottom:calc(var(--u)*2)}.tv .rank li{padding:calc(var(--u)*1.1) calc(var(--u)*2.4);margin-bottom:calc(var(--u)*1);font-size:calc(var(--u)*3.8);break-inside:avoid;border-radius:calc(var(--u)*1.4)}.tv .rank b{font-size:calc(var(--u)*5)}.tv.many ol.rank{max-width:none;columns:2;column-gap:calc(var(--u)*3)}.tv .rank p{margin-bottom:calc(var(--u)*1)}
+.tv .guess{grid-template-columns:repeat(auto-fit,minmax(calc(var(--u)*24),1fr));gap:calc(var(--u)*1.4);margin-bottom:calc(var(--u)*2)}
+.tv #fix{margin:0;position:fixed;right:calc(var(--u)*3);bottom:calc(var(--u)*1.2)}.tv #fix summary{min-height:0;padding:calc(var(--u)*1.2) 0;font-size:calc(var(--u)*3.2)}
+.tv #fix[open]{inset:calc(var(--u)*3);background:var(--deep);border:calc(var(--u)*.5) solid var(--ply);border-radius:calc(var(--u)*2.4);padding:calc(var(--u)*2) calc(var(--u)*4);overflow:auto;z-index:5}.tv #fix[open] summary::after{content:" (press here to close)";font-weight:400}
+.tv .adj{max-width:none;grid-template-columns:minmax(0,1fr) auto calc(var(--u)*17) auto;gap:calc(var(--u)*1.2);margin-bottom:calc(var(--u)*1.2)}.tv .adj button{background:var(--bg)}.tv.many .adj{display:inline-grid;width:48%;margin-right:1.5%}.tv .adj label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tv .join{grid-template-columns:calc(var(--u)*56) minmax(0,1fr);gap:calc(var(--u)*4);margin-bottom:calc(var(--u)*1.6)}.tv .qr{border-radius:calc(var(--u)*1.6)}
+.tv .nums{grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--u)*1);margin-bottom:calc(var(--u)*1.8)}.tv .nums li{padding:calc(var(--u)*.8) calc(var(--u)*1.6);border-radius:calc(var(--u)*1.4)}.tv .nums b{font-size:calc(var(--u)*4.4)}.tv .nums li span:nth-child(2){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tv.many .nums{grid-template-columns:repeat(3,minmax(0,1fr))}
 </style>
 <main id="app" aria-live="polite"></main>
 <script>{
@@ -579,13 +616,13 @@ c.on('message',(t,m)=>{let x;try{x=JSON.parse(m.toString())}catch(e){return}t===
 link={send(o){clients.forEach(c=>{if(c.connected)c.publish(topic,JSON.stringify(o),{qos:1,retain:true})})},cmd(k){clients.forEach(c=>{if(c.connected)c.publish(topic+'/host',JSON.stringify({k,ph:live.ph,n:live.n,r:live.r}),{qos:1})})}}
 }).catch(()=>{status='off';redrawKey()});
 const V={
-setup(){const n=S.players.length,all=perSet(0)+perSet(1),x=all%n;return `<div class="setup"><div><h1>Pick a quiz</h1><div class="pick">${pick(S.quiz,'quiz')}</div><h2>How many are playing?</h2><div class="step"><button data-a="less" aria-label="Fewer players" ${n<3?'disabled':''}>−</button><output>${n}</output><button data-a="more" aria-label="More players" ${n>11?'disabled':''}>+</button><span>players or teams</span></div>
-<div class="names">${S.players.map((p,i)=>`<input id="name${i}" data-name="${i}" maxlength="24" autocomplete="off" aria-label="Name of player ${i+1}" placeholder="Player ${i+1}" value="${esc(p.name)}">`).join('')}</div>
+setup(){const n=S.players.length,all=perSet(0)+perSet(1),x=all%n;return `<div class="setup"><div><div><h1>Pick a quiz</h1><div class="pick">${pick(S.quiz,'quiz')}</div><h2>How many are playing?</h2><div class="step"><button data-a="less" aria-label="Fewer players" ${n<3?'disabled':''}>−</button><output>${n}</output><button data-a="more" aria-label="More players" ${n>11?'disabled':''}>+</button><span>players or teams</span></div></div>
+<div><div class="names">${S.players.map((p,i)=>`<input id="name${i}" data-name="${i}" maxlength="24" autocomplete="off" aria-label="Name of player ${i+1}" placeholder="Player ${i+1}" value="${esc(p.name)}">`).join('')}</div>
 <div class="opts"><label>Who can see this screen?<select id="eyes" data-o="eyes"><option value="all">Everyone (answers stay hidden)</option><option value="host">Only the host (answers shown)</option></select></label>
 <label>Answer timer<select id="secs" data-o="secs"><option value="15">15 seconds</option><option value="30">30 seconds</option><option value="60">60 seconds</option><option value="0">No timer</option></select></label>
 <label>A passed question is worth<select id="half" data-o="half"><option value="">Full points</option><option value="1">Half points</option></select></label></div>
 <div class="row"><button class="go" data-a="start">Start Set 1</button>${HOST?'<a class="btn" href="#answers">Open host view</a>':''}</div>
-<p class="note" style="margin-top:16px">${x?`With ${n} players, the ${all} questions don’t split evenly: the first ${x} get${x===1?'s':''} one extra turn.`:`Everyone gets ${all/n} turns across both sets.`}</p>${whoQuiz()?'<p class="note">Each question starts with a vague clue worth 50 points. Every pass adds a clearer clue and takes 10 points off.</p>':''}</div>${art}</div>`},
+<p class="note" style="margin-top:16px">${x?`With ${n} players, the ${all} questions don’t split evenly: the first ${x} get${x===1?'s':''} one extra turn.`:`Everyone gets ${all/n} turns across both sets.`}</p>${whoQuiz()?'<p class="note">Each question starts with a vague clue worth 50 points. Every pass adds a clearer clue and takes 10 points off.</p>':''}</div></div>${art}</div>`},
 board(){return `<h1>${esc(nm(S.turn))}, pick a coin</h1><p class="note">${QN[S.quiz]} · Set ${S.set+1} of 2. ${perSet()-count()} questions left.</p>${strip(S.turn)}
 <div class="board"><div class="grid${whoQuiz()?' who':''}" style="--n:${rows()};--m:${Q[S.set].length}">${L[S.set].map((t,c)=>`<h3>${t}</h3>`+Array.from({length:rows()},(_,i)=>{if(!Q[S.set][c][i])return '<span></span>';const d=S.done[[S.set,c,i]];return d===undefined?`<button class="coin ${i===4?'q':(i+c)%2?'w':'k'}" data-a="open" data-v="${c},${i}" aria-label="${t}, ${whoQuiz()?'mystery '+(i+1):(i+1)*10+' points'}">${whoQuiz()?'?':(i+1)*10}</button>`:`<span class="hole">${d<0?'':esc(nm(d).slice(0,3))}</span>`}).join('')).join('')}</div></div>
 <button data-a="endset">${S.set?'Finish the game now':'End Set 1 now'}</button>${adjust()}`},
@@ -608,8 +645,17 @@ const lastTry=()=>S.q.out.length>=(whoQuiz()?4:S.players.length-1);
 function count(){return Object.keys(S.done).filter(k=>k[0]==S.set).length}
 function draw(){const key=HOST&&location.hash==='#answers';if(!key)K=null;else if($('#all'))keyOpen=$('#all').open;const z=key?K??live?.quiz??S.quiz:S.quiz;({Q,TB}=QZ[z]);L=themes(z);LT=[...L[0],...L[1]];app.innerHTML=V[key?'key':S.screen]();
 $('#hc').textContent=key?'':'Code '+(HOST?store('trivia-game-code')||'':code);$('#hc').hidden=key||HOST;
-$('#tools').innerHTML=key?'':(past.length?'<button data-a="undo">Undo</button>':'')+(S.screen==='setup'?'':'<button data-a="reset">Restart</button>');
-if(!key&&S.screen==='setup'){$('#eyes').value=S.opts.eyes;$('#secs').value=S.opts.secs;$('#half').value=S.opts.half?'1':''}}
+$('#tools').innerHTML=key?'':(document.fullscreenEnabled&&!document.fullscreenElement?'<button id="fs" onclick="document.documentElement.requestFullscreen().then(()=>this.remove(),()=>this.remove())">Full screen</button>':'')+(past.length?'<button data-a="undo">Undo</button>':'')+(S.screen==='setup'?'':'<button data-a="reset">Restart</button>');
+if(!key&&S.screen==='setup'){$('#eyes').value=S.opts.eyes;$('#secs').value=S.opts.secs;$('#half').value=S.opts.half?'1':''}if(S.screen==='half')qr(' ');fit()}
+// on a TV-shaped window, size everything from the window height, then shrink a little more if a screen is still too tall
+function fit(){const r=document.documentElement,tv=innerWidth>860&&innerWidth>innerHeight*1.25&&!$('.key');
+r.classList.toggle('tv',tv);r.classList.toggle('many',S.players.length>6);app.dataset.s=S.screen;if(!tv)return;
+const u=Math.min(innerHeight/100,innerWidth/165);r.style.setProperty('--u',u+'px');
+// screens with little on them start bigger, so they read well from a sofa
+for(let v=u*(S.screen==='board'||S.screen==='setup'?1.1:1.35);;v*=.97){app.style.setProperty('--v',v+'px');if(v<u*.55||r.scrollHeight<=innerHeight&&r.scrollWidth<=innerWidth)break}scrollTo(0,0)}
+// the on-screen keyboard also resizes the window, so leave the layout alone while someone types
+addEventListener('resize',()=>{if(!/INPUT|SELECT/.test(document.activeElement?.tagName))fit()});
+document.fonts?.ready.then(()=>fit());
 // the timer starts by itself for every open question, and again after a pass
 function auto(){if($('.time')&&S.screen==='question'&&S.q.res===undefined)timer()}
 function timer(){stop();left=+S.opts.secs;const show=()=>{const b=$('.time');if(!b)return stop();b.textContent=left>0?left+'s left':'Time’s up';b.classList.toggle('up',left<=0);if(left--<=0)clearInterval(tick)};show();tick=setInterval(show,1000)}

@@ -574,7 +574,7 @@ const v=typeof x.v==='string'?x.v:'',b=[...document.querySelectorAll('[data-a]')
 let au=null;const ding=()=>{try{au??=new AudioContext();const t=au.currentTime,g=au.createGain(),w=au.createOscillator();w.type='square';w.frequency.setValueAtTime(330,t);w.frequency.setValueAtTime(220,t+.12);g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.45);w.connect(g).connect(au.destination);w.start(t);w.stop(t+.45)}catch(e){}};
 let live=null,pending=null,status='wait',keyOpen=false;
 const onKey=()=>location.hash==='#answers'&&HOST;
-const redrawKey=()=>{if(onKey()&&!/INPUT|SELECT/.test(document.activeElement?.tagName)){if($('#fix'))adjOpen=$('#fix').open;draw();for(const k in draft){const e=document.getElementById(k);if(e)e.value=draft[k]}}};
+const redrawKey=()=>{if(onKey()&&!/INPUT|SELECT/.test(document.activeElement?.tagName)){if($('#fix'))adjOpen=$('#fix').open;draw();for(const k in draft){const e=document.getElementById(k);if(e)e.value=draft[k]}if($('#err'))$('#err').textContent=warn}};
 function tell(){if(HOST)return;const q=S.q,o={v:1,at:Math.max(Date.now(),(pending?.at||0)+1),quiz:S.quiz,set:S.set,screen:S.screen};
 if(S.screen==='question'&&q)Object.assign(o,{t:q.t,i:q.i,out:q.out.length,end:q.res===undefined?0:q.res<0?2:1});
 o.teams=S.players.length;o.boot=boot;if(S.screen==='buzz')Object.assign(o,{ph:S.bz.ph,n:S.bz.n,r:S.bz.r,who:S.bz.who,no:S.bz.no,ok:S.bz.ok,on:[...phones.values()]});
@@ -628,13 +628,13 @@ setup(){const n=S.players.length;return `<h1>Set up the game</h1><div class="pic
 board:()=>V.board(),question:()=>nowCard()+qCtl()+strip(S.q.res===undefined?S.q.who:S.q.res),half:()=>V.half(),final:()=>V.final(),
 tie:()=>S.tie.n===null?V.tie():nowCard()+tCtl(),
 buzz:()=>nowCard()+(S.bz.ph==='lobby'?`<p>${new Set(live.on).size} of ${S.players.length} teams have a phone ready.</p>`:strip(S.bz.ph==='hit'?S.bz.who:S.bz.ok??-1,S.bz.no)+(S.bz.ph==='end'?adjust():''))};
-let sent=0,lost=false;const draft={};
+let sent=0,lost=false,warn='';const draft={};
 function ctl(){const mine=S,k=[Q,TB,L,LT];S=live.s;({Q,TB}=QZ[S.quiz]);L=themes(S.quiz);LT=ties(S.quiz);
 try{return `<div class="ctl">${lost?'<p class="big" role="status">The TV didn’t answer. Check that the game is open there, then try again.</p>':''}${CTL[S.screen]()}<div class="row tools">${live.undo?'<button data-a="undo">Undo</button>':''}${S.screen==='setup'?'':'<button data-a="reset">Restart the game</button>'}</div></div>`}finally{S=mine;[Q,TB,L,LT]=k}}
 function remote(a,v){if(!live?.boot||sent&&a!=='adj')return;
 if(a==='setpts')v=[...document.querySelectorAll('[data-s]')].map(e=>e.value===''?null:Math.round(+e.value));
-if(a==='check'){v=[...document.querySelectorAll('[data-g]')].map(e=>e.value===''?null:+e.value);if(v.includes(null)){setTimeout(()=>{if($('#err'))$('#err').textContent='Enter a number for every player.'},300);return}}
-if(a!=='adj'&&a!=='setpts')adjOpen=false;for(const k in draft)delete draft[k];document.activeElement?.blur?.();
+if(a==='check'){v=[...document.querySelectorAll('[data-g]')].map(e=>e.value===''?null:+e.value);if(v.includes(null)){warn='Enter a number for every player.';return redrawKey()}}
+warn='';if(a!=='adj'&&a!=='setpts')adjOpen=false;for(const k in draft)delete draft[k];document.activeElement?.blur?.();
 link?.cmd({k:a,v,at:live.at,boot:live.boot,id:Math.random().toString(36).slice(2,12)});
 clearTimeout(sent);app.classList.add('busy');sent=setTimeout(()=>{sent=0;lost=true;app.classList.remove('busy');redrawKey()},4000)}
 const V={

@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Trivia night game</title>
-<meta name="description" content="Five quizzes, Who am I? clues and phone buzzers. Get your friends around one screen.">
+<meta name="description" content="Eight quizzes, three made for New Year, and phone buzzers. Get your friends around one screen.">
 <meta property="og:title" content="Trivia night">
-<meta property="og:description" content="Five quizzes, Who am I? clues and phone buzzers. Get your friends around one screen.">
+<meta property="og:description" content="Eight quizzes, three made for New Year, and phone buzzers. Get your friends around one screen.">
 <meta property="og:type" content="website"><meta property="og:url" content="https://shikhar-diwali-party.onrender.com/trivia/">
 <meta property="og:image" content="https://shikhar-diwali-party.onrender.com/trivia/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -68,6 +68,7 @@ details{margin-top:18px}summary{cursor:pointer;min-height:44px;padding-top:10px;
 .ctl{margin-bottom:22px}.ctl h1{font-size:28px}.ctl .big{margin-bottom:12px}.ctl .card{margin-bottom:26px;padding:16px;box-shadow:0 8px 0 var(--deep)}.ctl .players{margin:18px 0}.ctl .tools{margin-top:18px}.ctl .row button{flex:1 1 auto;min-height:54px}
 .ctl .board{box-shadow:0 8px 0 var(--deep);margin-bottom:24px;border-width:8px;padding:6px}.busy{opacity:.55;transition:opacity .2s}
 @media(max-width:560px){.ctl .grid{gap:5px 8px;padding:6px 8px 10px}.ctl .grid h3{font-size:16px;margin-top:2px}.ctl .coin,.ctl .hole{width:46px}}
+.rule{font-weight:600;margin:10px 0 0;padding-bottom:10px;border-bottom:2px solid #1d1a1c33}.emo{font-size:1.5em;letter-spacing:.08em;line-height:1.3}
 /* TV and landscape screens: every size comes from --u (about 1% of the window height, set in fit()), so each screen fits without scrolling */
 .tv body{font-size:calc(var(--u)*3.3);line-height:1.35}
 .tv header,.tv main{width:100%;padding-inline:calc(var(--u)*3)}
@@ -97,6 +98,7 @@ details{margin-top:18px}summary{cursor:pointer;min-height:44px;padding-top:10px;
 .tv .card .ask{font-size:calc(var(--u)*6.4);max-width:none;margin:.2em 0 .35em}.tv main[data-scr=question] .old~.ask{font-size:calc(var(--u)*5.6)}
 .tv .old{font-size:calc(var(--u)*3.4);margin:calc(var(--u)*1.2) 0;padding-left:calc(var(--u)*4)}.tv .old li{margin-bottom:0}.tv .cl{margin-bottom:calc(var(--u)*1)}
 .tv .ans{padding:calc(var(--u)*1.4) calc(var(--u)*2.4);margin:0;border-radius:calc(var(--u)*1.6);font-size:calc(var(--u)*3.6)}.tv .ans b{font-size:calc(var(--u)*5.2)}
+.tv .rule{font-size:calc(var(--u)*3.4);margin:calc(var(--u)*.6) 0 0;padding-bottom:calc(var(--u)*1)}
 .tv .big{font-size:calc(var(--u)*4.8);margin-bottom:calc(var(--u)*1.6)}.tv .time{min-width:7.5em}
 .tv ol.rank{max-width:calc(var(--u)*110);margin-bottom:calc(var(--u)*2)}.tv .rank li{padding:calc(var(--u)*1.1) calc(var(--u)*2.4);margin-bottom:calc(var(--u)*1);font-size:calc(var(--u)*3.8);break-inside:avoid;border-radius:calc(var(--u)*1.4)}.tv .rank b{font-size:calc(var(--u)*5)}.tv.many ol.rank{max-width:none;columns:2;column-gap:calc(var(--u)*3)}.tv .rank p{margin-bottom:calc(var(--u)*1)}
 .tv .guess{grid-template-columns:repeat(auto-fit,minmax(calc(var(--u)*24),1fr));gap:calc(var(--u)*1.4);margin-bottom:calc(var(--u)*2)}
@@ -108,9 +110,11 @@ details{margin-top:18px}summary{cursor:pointer;min-height:44px;padding-top:10px;
 </style>
 <main id="app" aria-live="polite"></main>
 <script>{
-let L=[["India fun facts","Mathematics","Desi meme origins","Popular anime","Shah Rukh Khan","Marvel Cinematic Universe","Who am I?"],["Desi pop culture","Tech","Olympics","2010s global pop music","Top content creators","Geography","Who am I?"]],NL=[["Indian street food","90s kid nostalgia","Scams and heists","Famous firsts and last words","Weird laws","Animals","Who am I?"],["Indian ads and slogans","Hollywood","Mythology","Startups and flops","Words English doesn’t have","Cricket controversies","Who am I?"]];
-// five quizzes: 1 and 2 share the themes in L, 3 to 5 the themes in NL. The seventh theme in each set is "Who am I?":
-// its questions are [five clues from vague to clear, answer, fact, topic]. TB is one tie-breaker for each of the other 12 themes, Set 1 first
+let L=[["India fun facts","Mathematics","Desi meme origins","Popular anime","Shah Rukh Khan","Marvel Cinematic Universe","Who am I?"],["Desi pop culture","Tech","Olympics","2010s global pop music","Top content creators","Geography","Who am I?"]],NL=[["Indian street food","90s kid nostalgia","Scams and heists","Famous firsts and last words","Weird laws","Animals","Who am I?"],["Indian ads and slogans","Hollywood","Mythology","Startups and flops","Words English doesn’t have","Cricket controversies","Who am I?"]],NY=[["Emoji Bollywood","Connections","Two truths and a lie","Explained badly","S-R-K","Name 3 in 10 seconds"],["2026 rewind","Odd one out","Put in order","Guess the year","New Year around the world","Who am I?"]];
+// what to do, shown above each question
+const RULE={"Emoji Bollywood":"Name the Hindi film.","Connections":"What links all four?","Two truths and a lie":"Two are true. Which one is the lie?","Explained badly":"Name the film.","S-R-K":"Three separate clues. Give all three answers: one starting with S, one with R and one with K.","Name 3 in 10 seconds":"Any three that fit are right. After a pass, you can’t repeat an answer.","Odd one out":"Which one doesn’t belong, and why?","Guess the year":"All three happened in the same year. Which one?","Who am I?":"Only one answer is right. Guess from the clues."};
+// quizzes 1 and 2 share the themes in L, 3 to 5 those in NL, the New Year ones those in NY.
+// A question with a list instead of a text shows one more clue after each pass: [[clues], answer, fact, kind]. TB is one tie-breaker for each of the first six themes of Set 1, then Set 2
 const QZ=[{Q:[[[["How many spokes does the wheel on India’s flag have?","24","It is the Ashoka Chakra."],
 ["Which board game descends from the ancient Indian game chaturanga?","Chess","Chaturanga had infantry, cavalry, elephants and chariots."],
 ["Houses in the village of Shani Shingnapur, Maharashtra, traditionally lack what?","Doors","Villagers trust Lord Shani to guard their homes."],
@@ -141,11 +145,11 @@ const QZ=[{Q:[[[["How many spokes does the wheel on India’s flag have?","24","
 ["Which food do the team eat after the battle in The Avengers (2012)?","Shawarma","It is the scene at the very end of the credits."],
 ["Which AI became Tony Stark’s assistant after J.A.R.V.I.S.?","F.R.I.D.A.Y.","She takes over in Avengers: Age of Ultron."],
 ["Which prison holds Captain America’s allies in Civil War?","The Raft","It is an underwater prison built for people with powers."]],
-[[["People visit me, but nobody lives with me for good.","I don’t belong to any country.","I am technically a desert.","I hold most of the world’s fresh water.","I am the continent at the South Pole."],"Antarctica","The fresh water is locked up in its ice.","Geography"],
-[["I was discovered through home videos online.","I am Canadian.","Usher helped launch my career.","My fans have their own name, ending in “-liebers”.","My hits include “Baby” and “Sorry”."],"Justin Bieber","His fans are Beliebers.","2010s global pop music"],
-[["I can last for years without going bad.","I have been used to treat wounds.","People have collected me for thousands of years.","My makers visit millions of flowers for a single jar.","Bees make me."],"Honey","Salt fits the first three clues.","Unexpected facts"],
-[["I am a woman from Scotland.","I didn’t learn how unusual I was until late in life.","Scientists tested me and were amazed.","They handed me worn T-shirts and asked me to sniff them.","I can smell Parkinson’s disease."],"The woman who can smell Parkinson’s","Accept Joy Milne. The first three clues also fit Jo Cameron, who feels no pain.","Real-life superhumans"],
-[["I did poorly when I came out.","Today I am called a classic.","Two of my stars are Aamir and Salman Khan.","My villain has a twin brother.","My heroes, Amar and Prem, both want to marry an heiress."],"Andaz Apna Apna","Sholay fits the first two clues. The villain is Teja, and his twin is Ram Gopal Bajaj.","Bollywood films"]]],
+[[["People visit me, but nobody lives with me for good.<br>I don’t belong to any country.","I am technically a desert.","I hold most of the world’s fresh water.","I am the continent at the South Pole."],"Antarctica","The fresh water is locked up in its ice.","A place"],
+[["I was discovered through home videos online.<br>I am Canadian.","Usher helped launch my career.","My fans have their own name, ending in “-liebers”.","My hits include “Baby” and “Sorry”."],"Justin Bieber","His fans are Beliebers.","A person"],
+[["I can last for years without going bad.<br>I have been used to treat wounds.","People have collected me for thousands of years.","My makers visit millions of flowers for a single jar.","Bees make me."],"Honey","Salt fits the first three clues.","A food"],
+[["I am a woman from Scotland.<br>I didn’t learn how unusual I was until late in life.","Scientists tested me and were amazed.","They handed me worn T-shirts and asked me to sniff them.","I can smell Parkinson’s disease."],"The woman who can smell Parkinson’s","Accept Joy Milne. The first three clues also fit Jo Cameron, who feels no pain.","A person"],
+[["I did poorly when I came out.<br>Today I am called a classic.","Two of my stars are Aamir and Salman Khan.","My villain has a twin brother.","My heroes, Amar and Prem, both want to marry an heiress."],"Andaz Apna Apna","Sholay fits the first two clues. The villain is Teja, and his twin is Ram Gopal Bajaj.","A film"]]],
 [[["What is Jethalal’s shop called in Taarak Mehta Ka Ooltah Chashmah?","Gada Electronics","Gada is his surname."],
 ["In which fictional village is the series Panchayat set?","Phulera","Its hero, Abhishek, takes a job there as panchayat secretary."],
 ["Which actor played Shaktimaan on Doordarshan?","Mukesh Khanna","He had earlier played Bhishma in Mahabharat."],
@@ -176,11 +180,11 @@ const QZ=[{Q:[[[["How many spokes does the wheel on India’s flag have?","24","
 ["Which river flows through Baghdad?","Tigris","The Euphrates runs to the west of the city."],
 ["Counting overseas territories, which country has the most time zones?","France","It has 12, one more than Russia."],
 ["Name either of the two countries surrounded entirely by landlocked countries.","Liechtenstein or Uzbekistan","The term is “doubly landlocked”."]],
-[[["The name I was born with is not the one you know.","I played the keyboard to support my family when I was young.","I come from Chennai.","My first film as a composer was Roja.","I won two Oscars for Slumdog Millionaire."],"A.R. Rahman","He was born Dileep Kumar.","Desi pop culture"],
-[["I am a symbol of love, but I was built out of grief.","It took about 20,000 workers to make me.","I am made of white marble, and I seem to change colour through the day.","I stand on the bank of the Yamuna.","Shah Jahan built me in Agra."],"Taj Mahal","It is the tomb of Mumtaz Mahal.","India fun facts"],
-[["I am an alien stranded on Earth.","I only want to go home.","Humans find me very strange.","The device that calls my spaceship was stolen on my first day.","Aamir Khan played me."],"PK","The first three clues also fit E.T. and Jadoo.","Lost in space"],
-[["Botanically, I am a berry.","I am very slightly radioactive.","My wild relatives are full of big, hard seeds.","Most of me sold around the world are clones of one plant.","You peel me before you eat me."],"Banana","Grapes and tomatoes are berries too. The common type is called the Cavendish.","Unexpected facts"],
-[["Name three Indian batters, by the names fans use, starting with S, R and K.","S scored two Test triple centuries.","R has hit three double centuries in one-day internationals.","K has more one-day international centuries than anyone else.","S is Virender, R is a Sharma and K is Virat."],"Sehwag, Rohit, Kohli","All three parts are needed for the points.","SRK"]]]],
+[[["The name I was born with is not the one you know.<br>I played the keyboard to support my family when I was young.","I come from Chennai.","My first film as a composer was Roja.","I won two Oscars for Slumdog Millionaire."],"A.R. Rahman","He was born Dileep Kumar.","A person"],
+[["I am a symbol of love, but I was built out of grief.<br>It took about 20,000 workers to make me.","I am made of white marble, and I seem to change colour through the day.","I stand on the bank of the Yamuna.","Shah Jahan built me in Agra."],"Taj Mahal","It is the tomb of Mumtaz Mahal.","A place"],
+[["I am an alien stranded on Earth.<br>I only want to go home.","Humans find me very strange.","The device that calls my spaceship was stolen on my first day.","Aamir Khan played me."],"PK","The first three clues also fit E.T. and Jadoo.","A character"],
+[["Botanically, I am a berry.<br>I am very slightly radioactive.","My wild relatives are full of big, hard seeds.","Most of me sold around the world are clones of one plant.","You peel me before you eat me."],"Banana","Grapes and tomatoes are berries too. The common type is called the Cavendish.","A food"],
+[["S: The opener with two Test triple hundreds<br>R: The man with three one-day double hundreds<br>K: The man with the most one-day hundreds","Number of letters: S has 6, R has 5, K has 5.","Last letters: S ends in G, R ends in T, K ends in I."],"Sehwag, Rohit, Kohli","All three have opened or batted at the top for India.","S-R-K"]]]],
 TB:[["How tall is the Statue of Unity, in metres, without its base?",182,"metres"],
 ["In which year was Srinivasa Ramanujan born?",1887,""],
 ["In which year was Phir Hera Pheri released?",2006,""],
@@ -223,11 +227,11 @@ TB:[["How tall is the Statue of Unity, in metres, without its base?",182,"metres
 ["What is the name of the axe Thor gets in Infinity War?","Stormbreaker","Groot’s arm becomes its handle."],
 ["What is the name of Thanos’s home world?","Titan","Part of the Infinity War battle takes place there."],
 ["What is the name of the “cat” in Captain Marvel?","Goose","It is really an alien called a Flerken, and it scratches out Nick Fury’s eye."]],
-[[["I was born into a family of film stars.","My mother is the actress Tanuja.","My husband is an action star.","My first film with Shah Rukh Khan was Baazigar.","I played Simran in DDLJ and Anjali in Kuch Kuch Hota Hai."],"Kajol","Her husband is Ajay Devgn.","Shah Rukh Khan"],
-[["I was a merchant’s son who travelled around the Mediterranean.","I am an Italian from Pisa.","I helped bring Indian numerals to Europe.","My most famous puzzle is about breeding rabbits.","0, 1, 1, 2, 3, 5, 8, 13 is named after me."],"Fibonacci","Accept Leonardo of Pisa.","Mathematics"],
-[["People first wrote me off as a flop.","Today I am called a classic.","I star two heroes who are partners in crime.","I was shot among the rocky hills of Ramanagara, near Bengaluru.","My villain is Gabbar Singh."],"Sholay","The first three clues also fit Andaz Apna Apna.","Bollywood films"],
-[["I passed through the solar system, and I won’t be back.","I came from another star.","Some people wondered if I was an alien spacecraft.","I was the first visitor of my kind ever spotted, in 2017.","My name is Hawaiian and starts with an O."],"ʻOumuamua","Borisov and 3I/ATLAS also came from beyond the solar system. Accept any good try at the name.","Lost in space"],
-[["I have no way to the ocean.","I am smaller than Bengaluru.","I have no army of my own.","I use the Swiss franc, but I am not Switzerland.","I am a principality between Switzerland and Austria."],"Liechtenstein","The first three clues also fit Andorra. This is the other doubly landlocked country.","Landlocked countries"]]],
+[[["I was born into a family of film stars.<br>My mother is the actress Tanuja.","My husband is an action star.","My first film with Shah Rukh Khan was Baazigar.","I played Simran in DDLJ and Anjali in Kuch Kuch Hota Hai."],"Kajol","Her husband is Ajay Devgn.","A person"],
+[["I was a merchant’s son who travelled around the Mediterranean.<br>I am an Italian from Pisa.","I helped bring Indian numerals to Europe.","My most famous puzzle is about breeding rabbits.","0, 1, 1, 2, 3, 5, 8, 13 is named after me."],"Fibonacci","Accept Leonardo of Pisa.","A person"],
+[["People first wrote me off as a flop.<br>Today I am called a classic.","I star two heroes who are partners in crime.","I was shot among the rocky hills of Ramanagara, near Bengaluru.","My villain is Gabbar Singh."],"Sholay","The first three clues also fit Andaz Apna Apna.","A film"],
+[["I passed through the solar system, and I won’t be back.<br>I came from another star.","Some people wondered if I was an alien spacecraft.","I was the first visitor of my kind ever spotted, in 2017.","My name is Hawaiian and starts with an O."],"ʻOumuamua","Borisov and 3I/ATLAS also came from beyond the solar system. Accept any good try at the name.","Something in space"],
+[["I have no way to the ocean.<br>I am smaller than Bengaluru.","I have no army of my own.","I use the Swiss franc, but I am not Switzerland.","I am a principality between Switzerland and Austria."],"Liechtenstein","The first three clues also fit Andorra. This is the other doubly landlocked country.","A place"]]],
 [[["In which web series does Manoj Bajpayee play secret agent Srikant Tiwari?","The Family Man","His family thinks he has a boring desk job."],
 ["What is Pankaj Tripathi’s character in Mirzapur known as?","Kaleen Bhaiya","Carpets are the cover for his illegal business."],
 ["Which actor plays ACP Pradyuman in CID?","Shivaji Satam","He worked in a bank before acting full time."],
@@ -258,11 +262,11 @@ TB:[["How tall is the Statue of Unity, in metres, without its base?",182,"metres
 ["What is the capital of Canada?","Ottawa","Many people guess Toronto."],
 ["Which strait lies between Tamil Nadu and northern Sri Lanka?","Palk Strait","The chain of shoals known as Ram Setu lies just south of it."],
 ["Which country has the most islands in the world?","Sweden","It has more than 200,000, and most are uninhabited."]],
-[[["I never sleep, not even on bank holidays.","I am younger than WhatsApp.","I am run by an organisation called NPCI.","Chai stalls and shopping malls both rely on me.","I move money between bank accounts when you scan a QR code."],"UPI","It stands for Unified Payments Interface.","Tech"],
-[["I try to be the perfect daughter-in-law.","I only exist on television.","My mother-in-law, Kokila, terrifies everyone.","I once washed a laptop with soap and water.","I am the heroine of Saath Nibhaana Saathiya."],"Gopi Bahu","Accept Gopi. The laptop scene has been a meme for years.","Desi meme origins"],
-[["I am an alien stranded on Earth.","I only want to go home.","A few humans help me and keep me out of trouble.","I am blue, and I need sunlight to use my powers.","I am Hrithik Roshan’s friend in Koi… Mil Gaya."],"Jadoo","The first three clues also fit E.T. and PK.","Not of this Earth"],
-[["I was born outside India.","I had to work on my Hindi when I started.","I was a model before I got films.","I was born in Hong Kong.","I danced to “Sheila Ki Jawani” and “Chikni Chameli”."],"Katrina Kaif","The first three clues also fit Jacqueline Fernandez, who was born in Bahrain.","Bollywood people"],
-[["Name three countries starting with S, R and K.","S is mountainous, rich and known for its banks.","R is the largest country in the world.","K is where you would go to see the Maasai Mara.","Their capitals are Bern, Moscow and Nairobi."],"Switzerland, Russia, Kenya","All three parts are needed for the points.","SRK"]]]],
+[[["I never sleep, not even on bank holidays.<br>I am younger than WhatsApp.","I am run by an organisation called NPCI.","Chai stalls and shopping malls both rely on me.","I move money between bank accounts when you scan a QR code."],"UPI","It stands for Unified Payments Interface.","A thing"],
+[["I try to be the perfect daughter-in-law.<br>I only exist on television.","My mother-in-law, Kokila, terrifies everyone.","I once washed a laptop with soap and water.","I am the heroine of Saath Nibhaana Saathiya."],"Gopi Bahu","Accept Gopi. The laptop scene has been a meme for years.","A character"],
+[["I am an alien stranded on Earth.<br>I only want to go home.","A few humans help me and keep me out of trouble.","I am blue, and I need sunlight to use my powers.","I am Hrithik Roshan’s friend in Koi… Mil Gaya."],"Jadoo","The first three clues also fit E.T. and PK.","A character"],
+[["I was born outside India.<br>I had to work on my Hindi when I started.","I was a model before I got films.","I was born in Hong Kong.","I danced to “Sheila Ki Jawani” and “Chikni Chameli”."],"Katrina Kaif","The first three clues also fit Jacqueline Fernandez, who was born in Bahrain.","A person"],
+[["S: The land of the Alps, watches and secret bank accounts<br>R: The largest country in the world<br>K: The African country where you see the Maasai Mara","Number of letters: S has 11, R has 6, K has 5.","Last letters: S ends in D, R ends in A, K ends in A."],"Switzerland, Russia, Kenya","All three are countries.","S-R-K"]]]],
 TB:[["In which year did India’s first passenger train run?",1853,""],
 ["What is the 100th prime number?",541," "],
 ["In which year did “Pawri ho rahi hai” go viral?",2021,""],
@@ -305,11 +309,11 @@ TB:[["In which year did India’s first passenger train run?",1853,""],
 ["In which sea creature does the male give birth?","Seahorse","The female lays her eggs in his pouch."],
 ["What colour is a polar bear’s skin?","Black","Its hairs have no colour. They only look white."],
 ["Which bird has eyes bigger than its brain?","Ostrich","Its eyes are the largest of any land animal."]],
-[[["I kept winning after I became a mother.","I come from Manipur.","I am a six-time world champion.","Priyanka Chopra played me in a film.","I won boxing bronze at London 2012."],"Mary Kom","She competed in the flyweight class in London.","Olympics"],
-[["I am worth nothing, yet you can’t run a bank without me.","Add me to anything and it stays the same.","Roman numerals have no symbol for me.","Brahmagupta wrote down rules for me in the 7th century.","You are never allowed to divide by me."],"Zero","Accept shunya.","Mathematics"],
-[["I came from Australia.","Doctors treasured my blood.","I hated needles.","I gave blood more than 1,100 times, and helped over two million babies.","My nickname is a body part made of a precious metal."],"The Man with the Golden Arm","Accept James Harrison. The first two clues also point to golden blood, which was first found in Australia.","Real-life superhumans"],
-[["I live in Australia.","I raise my babies in a pouch.","My pouch opens towards the back.","I dig long burrows.","My poo comes out in cubes."],"Wombat","The first three clues also fit the koala, my closest living relative.","Unexpected facts"],
-[["Name three Shah Rukh Khan films starting with S, R and K.","In S, he leaves a job at NASA for an Indian village.","In R, he runs an illegal liquor business in Gujarat.","In K, he lives in New York and hides that his heart is failing.","S has one word, R has one word and K has four."],"Swades, Raees, Kal Ho Naa Ho","All three parts are needed for the points. Kuch Kuch Hota Hai and Kabhi Khushi Kabhie Gham are the tempting wrong ones.","SRK"]]],
+[[["I kept winning after I became a mother.<br>I come from Manipur.","I am a six-time world champion.","Priyanka Chopra played me in a film.","I won boxing bronze at London 2012."],"Mary Kom","She competed in the flyweight class in London.","A person"],
+[["I am worth nothing, yet you can’t run a bank without me.<br>Add me to anything and it stays the same.","Roman numerals have no symbol for me.","Brahmagupta wrote down rules for me in the 7th century.","You are never allowed to divide by me."],"Zero","Accept shunya.","A number"],
+[["I came from Australia.<br>Doctors treasured my blood.","I hated needles.","I gave blood more than 1,100 times, and helped over two million babies.","My nickname is a body part made of a precious metal."],"The Man with the Golden Arm","Accept James Harrison. The first two clues also point to golden blood, which was first found in Australia.","A person"],
+[["I live in Australia.<br>I raise my babies in a pouch.","My pouch opens towards the back.","I dig long burrows.","My poo comes out in cubes."],"Wombat","The first three clues also fit the koala, my closest living relative.","An animal"],
+[["S: He leaves NASA for an Indian village<br>R: He sells illegal liquor in Gujarat<br>K: He hides that his heart is failing in New York","Number of letters: S has 6, R has 5, K has 3 + 2 + 3 + 2.","Last letters: S ends in S, R ends in S, K ends in O."],"Swades, Raees, Kal Ho Naa Ho","All three are Shah Rukh Khan films.","S-R-K"]]],
 [[["Which brand is “utterly butterly delicious”?","Amul","The Amul girl has been on hoardings since the 1960s."],
 ["Which breed of dog followed a boy everywhere in the Hutch ads?","Pug","The ads made pugs hugely popular in India."],
 ["Which actor told us “Thanda matlab Coca-Cola”?","Aamir Khan","Prasoon Joshi wrote the line."],
@@ -340,11 +344,11 @@ TB:[["In which year did India’s first passenger train run?",1853,""],
 ["How was Angelo Mathews given out at the 2023 World Cup, a first in international cricket?","Timed out","His helmet strap broke while he was getting ready."],
 ["Which two IPL teams were suspended for 2016 and 2017?","Chennai Super Kings and Rajasthan Royals","Accept CSK and RR. It followed the 2013 betting scandal."],
 ["Which Australian bowled the last ball underarm to stop a six in 1981?","Trevor Chappell","His brother Greg, the captain, told him to. The opponents were New Zealand."]],
-[[["I came here from the future.","I am terrified of mice.","I will do almost anything for dorayaki.","I keep hundreds of gadgets in one pocket.","I am a blue robot cat who looks after Nobita."],"Doraemon","He comes from the 22nd century.","Popular anime"],
-[["My first office was a church in a fishing village.","My early parts travelled by bicycle.","My headquarters are in Bengaluru.","I reached Mars on my first attempt.","I run the Chandrayaan missions."],"ISRO","The church was in Thumba, Kerala. Accept Indian Space Research Organisation.","India fun facts"],
-[["Name three Indian cities starting with S, R and K.","S cuts and polishes most of the world’s diamonds.","R is M.S. Dhoni’s home town.","K is a port known for its Chinese fishing nets.","They are in Gujarat, Jharkhand and Kerala, in that order."],"Surat, Ranchi, Kochi","All three parts are needed for the points. Accept Cochin.","SRK"],
-[["I come from a small town in Uttar Pradesh.","I trained at the National School of Drama.","I played tiny parts for years before anyone noticed me.","I have worked as a chemist and as a watchman.","I was Faizal Khan in Gangs of Wasseypur."],"Nawazuddin Siddiqui","Rajpal Yadav also comes from Uttar Pradesh and trained at the same school.","Bollywood people"],
-[["I am a woman from Scotland.","I didn’t learn I was different until late in life.","Scientists tested me and were amazed.","I have only noticed I was being burnt when I smelled it.","I went through childbirth and surgery feeling almost nothing."],"The woman who feels no pain","Accept Jo Cameron. The first three clues also fit Joy Milne, who can smell Parkinson’s disease.","Real-life superhumans"]]]],
+[[["I came here from the future.<br>I am terrified of mice.","I will do almost anything for dorayaki.","I keep hundreds of gadgets in one pocket.","I am a blue robot cat who looks after Nobita."],"Doraemon","He comes from the 22nd century.","A character"],
+[["My first office was a church in a fishing village.<br>My early parts travelled by bicycle.","My headquarters are in Bengaluru.","I reached Mars on my first attempt.","I run the Chandrayaan missions."],"ISRO","The church was in Thumba, Kerala. Accept Indian Space Research Organisation.","An organisation"],
+[["S: The city in Gujarat that cuts most of the world’s diamonds<br>R: M.S. Dhoni’s home town<br>K: The port in Kerala with Chinese fishing nets","Number of letters: S has 5, R has 6, K has 5.","Last letters: S ends in T, R ends in I, K ends in I."],"Surat, Ranchi, Kochi","Accept Cochin. All three are Indian cities.","S-R-K"],
+[["I come from a small town in Uttar Pradesh.<br>I trained at the National School of Drama.","I played tiny parts for years before anyone noticed me.","I have worked as a chemist and as a watchman.","I was Faizal Khan in Gangs of Wasseypur."],"Nawazuddin Siddiqui","Rajpal Yadav also comes from Uttar Pradesh and trained at the same school.","A person"],
+[["I am a woman from Scotland.<br>I didn’t learn I was different until late in life.","Scientists tested me and were amazed.","I have only noticed I was being burnt when I smelled it.","I went through childbirth and surgery feeling almost nothing."],"The woman who feels no pain","Accept Jo Cameron. The first three clues also fit Joy Milne, who can smell Parkinson’s disease.","A person"]]]],
 TB:[["How many kilograms did the record samosa made in London in 2017 weigh, to the nearest kilo?",153,"kilograms"],
 ["In which year did Cartoon Network launch in India?",1995,""],
 ["To how many years in prison was the fraudster Bernie Madoff sentenced?",150,"years"],
@@ -387,11 +391,11 @@ TB:[["How many kilograms did the record samosa made in London in 2017 weigh, to 
 ["What turns flamingos pink?","Their food","Accept shrimp or algae. Chicks hatch grey."],
 ["Which sleepy Australian animal has fingerprints that look almost human?","Koala","They look alike even under a microscope."],
 ["Which shark can live for more than 250 years?","Greenland shark","It is the longest-living animal with a backbone."]],
-[[["I am a love story that would not leave the cinema.","I was my director’s first film.","I begin in London and end in Punjab.","I ran for more than 20 years at Maratha Mandir.","I end with Simran running for a train."],"Dilwale Dulhania Le Jayenge","Accept DDLJ. The director was Aditya Chopra.","Shah Rukh Khan"],
-[["I dropped out of college, but still sat in on a calligraphy class.","I was pushed out of the company I had started.","I helped turn Pixar into a film studio.","I wore a black turtleneck almost every day.","I introduced the first iPhone."],"Steve Jobs","He came back to Apple in 1997.","Tech"],
-[["I waited tables before I was famous.","The name you know is not the one I was born with.","I was a model before I got films.","I learned Muay Thai in Bangkok.","I am Bollywood’s Khiladi."],"Akshay Kumar","He was born Rajiv Bhatia. Randeep Hooda and Boman Irani also waited tables.","Bollywood people"],
-[["I have no way to the ocean.","I am in South America.","I still have a navy.","I lost my coast in a war with Chile, and I still want it back.","I am named after Simón Bolívar."],"Bolivia","The first three clues also fit Paraguay, whose navy sails on rivers.","Countries with a catch"],
-[["My blood is blue.","I have three hearts.","I can change colour in the blink of an eye.","Most of my nerve cells are in my arms.","I have eight of those arms."],"Octopus","The first three clues also fit the cuttlefish.","Unexpected facts"]]],
+[[["I am a love story that would not leave the cinema.<br>I was my director’s first film.","I begin in London and end in Punjab.","I ran for more than 20 years at Maratha Mandir.","I end with Simran running for a train."],"Dilwale Dulhania Le Jayenge","Accept DDLJ. The director was Aditya Chopra.","A film"],
+[["I dropped out of college, but still sat in on a calligraphy class.<br>I was pushed out of the company I had started.","I helped turn Pixar into a film studio.","I wore a black turtleneck almost every day.","I introduced the first iPhone."],"Steve Jobs","He came back to Apple in 1997.","A person"],
+[["I waited tables before I was famous.<br>The name you know is not the one I was born with.","I was a model before I got films.","I learned Muay Thai in Bangkok.","I am Bollywood’s Khiladi."],"Akshay Kumar","He was born Rajiv Bhatia. Randeep Hooda and Boman Irani also waited tables.","A person"],
+[["I have no way to the ocean.<br>I am in South America.","I still have a navy.","I lost my coast in a war with Chile, and I still want it back.","I am named after Simón Bolívar."],"Bolivia","The first three clues also fit Paraguay, whose navy sails on rivers.","A place"],
+[["My blood is blue.<br>I have three hearts.","I can change colour in the blink of an eye.","Most of my nerve cells are in my arms.","I have eight of those arms."],"Octopus","The first three clues also fit the cuttlefish.","An animal"]]],
 [[["“Daag achhe hain” sells which detergent?","Surf Excel","Children get dirty doing something kind."],
 ["“Taste the thunder” sells which drink?","Thums Up","Coca-Cola bought the brand in 1993."],
 ["The ZooZoos were made for which company?","Vodafone","They were real people in white suits, not animation."],
@@ -422,11 +426,11 @@ TB:[["How many kilograms did the record samosa made in London in 2017 weigh, to 
 ["Which Australian was on the other side of “Monkeygate” from Harbhajan Singh?","Andrew Symonds","It happened in the Sydney Test of January 2008."],
 ["Which England batter was stumped by Alex Carey after wandering out of his crease at Lord’s in 2023?","Jonny Bairstow","Members in the Long Room shouted at the Australian players."],
 ["What was England’s plan to bowl at Don Bradman’s body in 1932–33 called?","Bodyline","Douglas Jardine was the captain and Harold Larwood the main bowler."]],
-[[["I never went to a regular school.","I make my music with my older brother.","I was born in December 2001.","I won all four of the biggest Grammys in one night.","My 2019 hit was “Bad Guy”."],"Billie Eilish","Her brother is Finneas.","2010s global pop music"],
-[["I have died more than once, and it never quite sticks.","I found out late in life that I was adopted.","I was born a Frost Giant.","I led an alien army into New York.","I am Thor’s brother and the god of mischief."],"Loki","He is played by Tom Hiddleston.","Marvel Cinematic Universe"],
-[["I ran for years at Maratha Mandir in Mumbai.","I am about a love that a father forbids.","I broke box office records.","I took more than ten years to make, mostly in black and white.","I am the story of Salim and Anarkali."],"Mughal-e-Azam","The first three clues also fit DDLJ. A full-colour version came out in 2004.","Bollywood films"],
-[["I am a kingdom.","I have no way to the ocean.","I am covered in mountains.","All of my land is more than 1,000 metres above sea level.","I am completely surrounded by South Africa."],"Lesotho","The first three clues also fit Bhutan.","Countries with a catch"],
-[["Name three Indian foods starting with S, R and K.","S is a triangle, fried and usually filled with potato.","R is white, round and soaked in syrup.","K is a dense frozen dessert, often served on a stick.","S comes with chutney, R is claimed by both Bengal and Odisha, and K comes with falooda."],"Samosa, Rasgulla, Kulfi","All three parts are needed for the points.","SRK"]]]],
+[[["I never went to a regular school.<br>I make my music with my older brother.","I was born in December 2001.","I won all four of the biggest Grammys in one night.","My 2019 hit was “Bad Guy”."],"Billie Eilish","Her brother is Finneas.","A person"],
+[["I have died more than once, and it never quite sticks.<br>I found out late in life that I was adopted.","I was born a Frost Giant.","I led an alien army into New York.","I am Thor’s brother and the god of mischief."],"Loki","He is played by Tom Hiddleston.","A character"],
+[["I ran for years at Maratha Mandir in Mumbai.<br>I am about a love that a father forbids.","I broke box office records.","I took more than ten years to make, mostly in black and white.","I am the story of Salim and Anarkali."],"Mughal-e-Azam","The first three clues also fit DDLJ. A full-colour version came out in 2004.","A film"],
+[["I am a kingdom.<br>I have no way to the ocean.","I am covered in mountains.","All of my land is more than 1,000 metres above sea level.","I am completely surrounded by South Africa."],"Lesotho","The first three clues also fit Bhutan.","A place"],
+[["S: The fried triangle, usually full of potato<br>R: The white ball soaked in syrup<br>K: The dense frozen dessert on a stick","Number of letters: S has 6, R has 8, K has 5.","Last letters: S ends in A, R ends in A, K ends in I."],"Samosa, Rasgulla, Kulfi","Accept rosogolla. All three are Indian foods.","S-R-K"]]]],
 TB:[["In which year did India’s food regulator ban Maggi noodles for a few months?",2015,""],
 ["In which year did Zee TV launch?",1992,""],
 ["In which year was the stolen Mona Lisa found?",1913,""],
@@ -469,11 +473,11 @@ TB:[["In which year did India’s food regulator ban Maggi noodles for a few mon
 ["Which creature kills more people each year than any other animal?","Mosquito","It spreads malaria, dengue and other diseases."],
 ["What do sea otters sometimes do so they don’t drift apart while sleeping?","Hold hands","Accept hold paws. They also wrap themselves in seaweed."],
 ["Which tiny animal survived in open space in 2007?","Tardigrade","Accept water bear. It dries out and shuts down until things improve."]],
-[[["I come from an island.","I retired with eight Olympic gold medals.","I said I lived on chicken nuggets in Beijing.","My victory pose looks like a lightning bolt.","I hold the men’s 100 metres world record of 9.58 seconds."],"Usain Bolt","He comes from Jamaica.","Olympics"],
-[["I used to go by a different name.","I am famous for my tea.","I am an island nation.","I won the Cricket World Cup in 1996.","I sit just off the southern tip of India."],"Sri Lanka","It was called Ceylon until 1972.","Geography"],
-[["I have no way to the ocean.","None of my neighbours has a way to the ocean either.","Only one other country in the world can say that.","The names of all my neighbours end in the same four letters.","Samarkand and Tashkent are my cities."],"Uzbekistan","The first three clues also fit Liechtenstein. My neighbours all end in “-stan”.","Landlocked countries"],
-[["I waited tables before I was famous.","My film career only took off in my forties.","I spent years running my family’s wafer shop.","I was a photographer, and I shot boxing matches.","I played Virus in 3 Idiots."],"Boman Irani","He was a waiter at the Taj in Mumbai. Akshay Kumar fits clue 1 too.","Bollywood people"],
-[["I was first found in Australia.","Doctors treasure me, because I can save lives.","I flow through people’s veins.","Only about 50 people have ever been known to have me.","I am a blood type nicknamed after a precious metal."],"Golden blood","Accept Rh-null. The first three clues also fit the blood of James Harrison, a famous Australian donor.","Real-life superhumans"]]],
+[[["I come from an island.<br>I retired with eight Olympic gold medals.","I said I lived on chicken nuggets in Beijing.","My victory pose looks like a lightning bolt.","I hold the men’s 100 metres world record of 9.58 seconds."],"Usain Bolt","He comes from Jamaica.","A person"],
+[["I used to go by a different name.<br>I am famous for my tea.","I am an island nation.","I won the Cricket World Cup in 1996.","I sit just off the southern tip of India."],"Sri Lanka","It was called Ceylon until 1972.","A place"],
+[["I have no way to the ocean.<br>None of my neighbours has a way to the ocean either.","Only one other country in the world can say that.","The names of all my neighbours end in the same four letters.","Samarkand and Tashkent are my cities."],"Uzbekistan","The first three clues also fit Liechtenstein. My neighbours all end in “-stan”.","A place"],
+[["I waited tables before I was famous.<br>My film career only took off in my forties.","I spent years running my family’s wafer shop.","I was a photographer, and I shot boxing matches.","I played Virus in 3 Idiots."],"Boman Irani","He was a waiter at the Taj in Mumbai. Akshay Kumar fits clue 1 too.","A person"],
+[["I was first found in Australia.<br>Doctors treasure me, because I can save lives.","I flow through people’s veins.","Only about 50 people have ever been known to have me.","I am a blood type nicknamed after a precious metal."],"Golden blood","Accept Rh-null. The first three clues also fit the blood of James Harrison, a famous Australian donor.","A thing"]]],
 [[["“Kuch meetha ho jaaye” sells which brand?","Cadbury","Accept Dairy Milk."],
 ["“Dimaag ki batti jala de” sells which sweet?","Mentos","The ads show quick thinkers getting out of trouble."],
 ["“Kya aapke toothpaste mein namak hai?” Which brand asks?","Colgate","It was for Colgate Active Salt."],
@@ -504,11 +508,11 @@ TB:[["In which year did India’s food regulator ban Maggi noodles for a few mon
 ["Which India coach had a public fall-out with Sourav Ganguly in 2005?","Greg Chappell","His email criticising Ganguly was leaked."],
 ["Which bowler was called for throwing in the Boxing Day Test of 1995?","Muttiah Muralitharan","Accept Murali. Umpire Darrell Hair called him seven times."],
 ["Which team was ruled to have forfeited the Oval Test of 2006?","Pakistan","They stayed off the field after being accused of ball tampering."]],
-[[["I have a very small vocabulary.","I gave my life for my friends, then came back much smaller.","My best friend insists he is not a raccoon.","I am one of the Guardians of the Galaxy.","I am a walking tree who mostly says his own name."],"Groot","He is voiced by Vin Diesel.","Marvel Cinematic Universe"],
-[["Half the memes in your group chats come from me.","I came out in the year 2000.","I am a remake of a Malayalam film.","A wrong number brings my heroes a kidnapper’s call.","My heroes are Raju, Shyam and Baburao."],"Hera Pheri","The original is Ramji Rao Speaking.","Desi meme origins"],
-[["I am based on a true story.","I am a wrestling film set in Haryana.","My leading man is a Khan who changed his body for me.","I earned more in China than I did in India.","I tell the story of the Phogat sisters."],"Dangal","Sultan fits clues 2 and 3, but it isn’t a true story.","Bollywood films"],
-[["I am a moon.","I am bigger than the planet Mercury.","Scientists think I hide an ocean under my surface.","I have a thick atmosphere, and lakes of liquid methane.","I am Saturn’s largest moon."],"Titan","The first three clues also fit Jupiter’s moon Ganymede.","Not of this Earth"],
-[["Name three Hindi film stars by first name, starting with S, R and K.","S is a nawab’s son.","R played the lead in Barfi!","K is S’s wife and R’s cousin.","Their surnames are Ali Khan, Kapoor and Kapoor Khan."],"Saif, Ranbir, Kareena","All three parts are needed for the points. Salman, Ranveer and Katrina are the tempting wrong ones.","SRK"]]]],
+[[["I have a very small vocabulary.<br>I gave my life for my friends, then came back much smaller.","My best friend insists he is not a raccoon.","I am one of the Guardians of the Galaxy.","I am a walking tree who mostly says his own name."],"Groot","He is voiced by Vin Diesel.","A character"],
+[["Half the memes in your group chats come from me.<br>I came out in the year 2000.","I am a remake of a Malayalam film.","A wrong number brings my heroes a kidnapper’s call.","My heroes are Raju, Shyam and Baburao."],"Hera Pheri","The original is Ramji Rao Speaking.","A film"],
+[["I am based on a true story.<br>I am a wrestling film set in Haryana.","My leading man is a Khan who changed his body for me.","I earned more in China than I did in India.","I tell the story of the Phogat sisters."],"Dangal","Sultan fits clues 2 and 3, but it isn’t a true story.","A film"],
+[["I am a moon.<br>I am bigger than the planet Mercury.","Scientists think I hide an ocean under my surface.","I have a thick atmosphere, and lakes of liquid methane.","I am Saturn’s largest moon."],"Titan","The first three clues also fit Jupiter’s moon Ganymede.","Something in space"],
+[["First names only.<br>S: The nawab’s son who is Taimur’s father<br>R: The hero of Barfi! and Rockstar<br>K: The girl who plays Geet in Jab We Met","Number of letters: S has 4, R has 6, K has 7.","Last letters: S ends in F, R ends in R, K ends in A."],"Saif, Ranbir, Kareena","S and K are married, and K and R are cousins.","S-R-K"]]]],
 TB:[["In which year did McDonald’s open its first restaurant in India?",1996,""],
 ["In which year was the first mobile phone call made in India?",1995,""],
 ["In which year did Britain’s Great Train Robbery happen?",1963,""],
@@ -520,7 +524,223 @@ TB:[["In which year did McDonald’s open its first restaurant in India?",1996,"
 ["How many verses are in Valmiki’s Ramayana, by tradition?",24000,"verses"],
 ["In which year was Amazon founded?",1994,""],
 ["About how many languages are spoken in Papua New Guinea?",840,"languages"],
-["How many wickets did Muttiah Muralitharan take in Test cricket?",800,"wickets"]]}];
+["How many wickets did Muttiah Muralitharan take in Test cricket?",800,"wickets"]]},
+{L:NY,Q:[[[["<span class=\"emo\">3️⃣ 🤪</span>","3 Idiots","A number and three fools."],
+["<span class=\"emo\">👽 📻 🙏</span>","PK","An alien, a transistor radio and a lot of questions about God."],
+["<span class=\"emo\">🍱 ✉️ 🚆</span>","The Lunchbox","Letters travel in a tiffin sent to the wrong man."],
+["<span class=\"emo\">👻 👩 📝 🚪</span>","Stree","People write a message on the door asking her to come tomorrow."],
+["<span class=\"emo\">🚫 1️⃣ 🔪 👩</span>","No One Killed Jessica","Read it word by word."]],
+[["Raju · Shyam · Baburao · Kabira","Characters in Hera Pheri","Kabira is the kidnapper."],
+["Kapil Dev · M.S. Dhoni · Rohit Sharma · Suryakumar Yadav","Captains who won a men’s World Cup for India","1983, 2007 and 2011, 2024, and 2026."],
+["Mars · Galaxy · Milky Way · Twix","Chocolate bars","Space is the trap. Twix rules it out."],
+["Tokyo · Berlin · Nairobi · Rio","Characters in Money Heist","Cities is only half right. Accept Money Heist."],
+["Chad · Jordan · Georgia · India","Countries that are also people’s first names","Countries alone is not enough."]],
+[["A. Bananas are berries.<br>B. Strawberries are berries.<br>C. Watermelons are berries.","B: strawberries","In botany, a strawberry is not a berry, but the other two are."],
+["A. Hindi is India’s national language.<br>B. Chess has its roots in India.<br>C. Snakes and Ladders comes from India.","A: Hindi","India has no national language. Hindi is an official language."],
+["A. Cows can have best friends.<br>B. Goldfish forget everything after three seconds.<br>C. Sharks are older than trees.","B: goldfish","Goldfish can remember things for months."],
+["A. Lamborghini made tractors before sports cars.<br>B. Nokia began as a paper mill.<br>C. Samsung’s first product was a television.","C: Samsung","It began in 1938 as a trading company selling things like dried fish and noodles."],
+["A. A day on Venus is longer than its year.<br>B. You can see the Great Wall of China from the Moon.<br>C. Footprints on the Moon could last for millions of years.","B: the Great Wall","It is too narrow to see from that far away."]],
+[["A child left alone at Christmas badly injures two men with paint cans.","Home Alone","The two men are burglars."],
+["A woman goes on her honeymoon without a husband and has a better time.","Queen","Kangana Ranaut plays Rani."],
+["A man forgets everything every 15 minutes, but still plans the perfect revenge.","Ghajini","He keeps notes as tattoos."],
+["A sad rich man meets a stranger on a train who will not stop talking. It fixes his life.","Jab We Met","The talker is Geet."],
+["A man who can’t sleep starts a club, breaks its first rule and sells soap.","Fight Club","The first rule is not to talk about it."]],
+[[["S: The slowest mammal, always hanging from a branch<br>R: The one-horned giant of Kaziranga<br>K: The Australian who sleeps all day in a gum tree","Number of letters: S has 5, R has 5, K has 5.","Last letters: S ends in H, R ends in O, K ends in A."],"Sloth, Rhino, Koala","Accept rhinoceros.","S-R-K"],
+[["S: The body’s largest organ<br>R: The bones that guard your lungs<br>K: Two bean-shaped filters for your blood","Number of letters: S has 4, R has 4, K has 7.","Last letters: S ends in N, R ends in S, K ends in S."],"Skin, Ribs, Kidneys","You have 12 pairs of ribs.","S-R-K"],
+[["S: The most expensive spice in the world<br>R: Red beans, eaten with rice on Sundays<br>K: Rice and dal cooked soft, for when you are ill","Number of letters: S has 7, R has 5, K has 7.","Last letters: S ends in N, R ends in A, K ends in I."],"Saffron, Rajma, Khichdi","All three are in an Indian kitchen.","S-R-K"],
+[["S: The lion cub who grows up to be king<br>R: The rat who can cook<br>K: The hypnotising python in The Jungle Book","Number of letters: S has 5, R has 4, K has 3.","Last letters: S ends in A, R ends in Y, K ends in A."],"Simba, Remy, Kaa","All three are from Disney or Pixar films.","S-R-K"],
+[["S: The longest of Punjab’s five rivers<br>R: The river that flows past Cologne in Germany<br>K: The river that starts near Mahabaleshwar and runs to the Bay of Bengal","Number of letters: S has 6, R has 5, K has 7.","Last letters: S ends in J, R ends in E, K ends in A."],"Sutlej, Rhine, Krishna","All three are rivers.","S-R-K"]],
+[["Name 3 chai-time snacks","Any three","For example biscuits, samosa, pakora, rusk, mathri or bhujia."],
+["Name 3 Shah Rukh Khan films with one-word titles","Any three","For example Swades, Raees, Pathaan, Jawan, Darr, Don, Baazigar, Dilwale or Devdas."],
+["Name 3 countries that start with S","Any three","For example Spain, Sweden, Switzerland, Singapore, Sri Lanka, Sudan, Serbia, Somalia or South Africa."],
+["Name 3 Indian states that don’t touch the sea","Any three","For example Punjab, Haryana, Rajasthan, Uttar Pradesh, Bihar, Madhya Pradesh, Assam or Telangana."],
+["Name 3 Olympic sports that use a ball but no bat, stick or racket","Any three","For example football, basketball, volleyball, handball, water polo or rugby sevens."]]],
+[[["Which country won the men’s football World Cup in 2026?","Spain","They beat Argentina 1–0 after extra time."],
+["Which IPL team won the title for the second year in a row?","Royal Challengers Bengaluru","Accept RCB."],
+["Which number turned into a meme that everyone had to look up?","67","It was one of India’s biggest Google searches of the year."],
+["Who was Player of the Tournament when India won the T20 World Cup?","Sanju Samson","He made 321 runs in five matches, with 89 in the final."],
+["Which hot country won its first ever Winter Olympics gold?","Brazil","Lucas Pinheiro Braathen won the giant slalom."]],
+[["Potato · Carrot · Tomato · Radish","Tomato","The others grow under the ground."],
+["Jaipur · Udaipur · Jodhpur · Kanpur","Kanpur","It is in Uttar Pradesh. The others are in Rajasthan."],
+["Instagram · WhatsApp · YouTube · Facebook","YouTube","Google owns it. Meta owns the others."],
+["Lion · Tiger · Cheetah · Leopard","Cheetah","It can’t roar. It chirps and purrs."],
+["Norway · Sweden · Denmark · Finland","Finland","It is a republic. The others have a king."]],
+[["Smallest to biggest:<br>Earth · Jupiter · Moon","Moon, Earth, Jupiter","About 1,300 Earths would fit inside Jupiter."],
+["Oldest to newest:<br>Instagram · TikTok · Facebook","Facebook, Instagram, TikTok","2004, 2010 and 2016."],
+["Oldest to newest:<br>3 Idiots · Dilwale Dulhania Le Jayenge · Lagaan","DDLJ, Lagaan, 3 Idiots","1995, 2001 and 2009."],
+["Shortest to tallest:<br>Eiffel Tower · Qutub Minar · Statue of Unity","Qutub Minar, Statue of Unity, Eiffel Tower","About 73, 182 and 330 metres."],
+["Fewest people to most people:<br>Canada · Japan · Australia","Australia, Canada, Japan","Roughly 27, 41 and 123 million."]],
+[["Rohit Sharma lifts the T20 World Cup<br>Paris hosts the Olympics<br>Anant Ambani gets married","2024","All three were in June, July and August."],
+["The whole world goes into lockdown<br>Everyone learns to use Zoom<br>The Tokyo Olympics are postponed","2020","The Olympics kept the name Tokyo 2020 anyway."],
+["Princess Diana dies<br>India marks 50 years of independence<br>Titanic comes out","1997","Titanic reached Indian cinemas a few months later."],
+["Dhoni hits a six to win the World Cup<br>Steve Jobs dies<br>Prince William marries Kate","2011","The final was on 2 April in Mumbai."],
+["Lagaan and Gadar open on the same day<br>Dil Chahta Hai comes out<br>Wikipedia goes online","2001","Lagaan and Gadar both opened on 15 June."]],
+[["What number do we start the midnight countdown from?","10","Some people start from 60, but nobody can keep that up."],
+["Which song do people sing at midnight, with a name that means “times gone by”?","Auld Lang Syne","The words are by the Scottish poet Robert Burns."],
+["In Japan, how many times do temple bells ring at New Year?","108","Once for each human weakness, in Buddhist tradition."],
+["In the Chinese calendar, which animal’s year begins in February 2027?","The goat","Accept sheep. 2026 was the year of the horse."],
+["Which Roman god with two faces gave January its name?","Janus","One face looks back and the other looks ahead."]],
+[[["I am an Indian cricketer.<br>My nickname is also a fruit.","I wear number 18.","I gave up my favourite, chole bhature.","I married a film star in Italy."],"Virat Kohli","His nickname, Cheeku, is the Hindi name for sapodilla.","A person"],
+[["I am a Hindi film about three friends.<br>They fall out over one friend’s love for an older woman.","I made goatees and short hair cool.","I am set in Mumbai, Goa and Sydney.","I was Farhan Akhtar’s first film as a director."],"Dil Chahta Hai","It came out in 2001.","A film"],
+[["I am an app.<br>My creators first built an app called Burbn, then kept only the photos.","I borrowed Stories from Snapchat.","My first icon was a brown camera.","Meta owns me, and I am full of Reels."],"Instagram","It launched in 2010.","A brand"],
+[["I am something you cook at home.<br>I vanished from Indian shops for months in 2015.","I am named after a Swiss man called Julius.","Hostel students live on me.","I claim to be ready in two minutes."],"Maggi","Julius Maggi started the brand in the 1880s.","A food"],
+[["I am a very old city.<br>I have had more than one name.","I sit on two continents.","I was once Constantinople.","I am the biggest city in Turkey, but not its capital."],"Istanbul","The capital is Ankara.","A place"]]]],
+TB:[["In which year did India’s first film with sound, Alam Ara, come out?",1931,""],
+["How many countries are members of the United Nations?",193,"countries"],
+["How many metres tall is Mount Everest?",8849,"metres"],
+["In which year did the real Titanic sink?",1912,""],
+["In which year was Ranbir Kapoor born?",1982,""],
+["How many seconds are there in a day?",86400,"seconds"],
+["How many runs did India score in the 2026 T20 World Cup final?",255,"runs"],
+["How many keys does a standard piano have?",88,"keys"],
+["How many metres tall is the Statue of Unity, without its base?",182,"metres"],
+["In which year did the Berlin Wall go up?",1961,""],
+["In which year did the first ball drop in Times Square?",1907,""],
+["How many runs did Virat Kohli score in Test cricket?",9230,"runs"]]},
+{L:NY,Q:[[[["<span class=\"emo\">1️⃣ 🐅</span>","Ek Tha Tiger","Read it in Hindi."],
+["<span class=\"emo\">🏑 👩 👩 👩 🥇</span>","Chak De! India","The coach is Kabir Khan."],
+["<span class=\"emo\">👬 👨 🚗 🇪🇸 🍅 🐂</span>","Zindagi Na Milegi Dobara","Three friends, Spain, a tomato fight and a bull run."],
+["<span class=\"emo\">🕶️ 🎹 🔪 🐰</span>","Andhadhun","A pianist who may not be blind, a murder, and a very important rabbit."],
+["<span class=\"emo\">🔥 🛣️</span>","Agneepath","Fire and path. Read it in Hindi."]],
+[["Haldi · Mehndi · Sangeet · Baraat","Parts of an Indian wedding","Accept wedding events."],
+["Taj · Leela · Oberoi · Trident","Indian hotel chains","Accept luxury hotels."],
+["Java · Python · Ruby · Swift","Programming languages","Accept coding languages."],
+["Madam · Level · Racecar · Malayalam","They read the same backwards","Accept palindromes."],
+["Almost · Biopsy · Chintz · Ghost","Their letters are in alphabetical order","Say them slowly, letter by letter."]],
+[["A. Dhoni once worked as a railway ticket examiner.<br>B. Kohli has taken five wickets in a Test innings.<br>C. Tendulkar made 100 international hundreds.","B: Kohli","He never took a Test wicket at all."],
+["A. Tomatoes first grew in India.<br>B. The samosa came to India from further west.<br>C. The Portuguese brought chillies to India.","A: tomatoes","They come from South America."],
+["A. Fingernails grow faster than toenails.<br>B. Babies have more bones than adults.<br>C. We only use 10% of our brains.","C: the 10% brain","We use all of it, just not all at the same moment."],
+["A. All India Radio turned down Amitabh Bachchan’s voice.<br>B. Lagaan won an Oscar.<br>C. Sholay first ended with Gabbar being killed.","B: Lagaan","It was nominated, but No Man’s Land won."],
+["A. The Sahara is the largest desert in the world.<br>B. Russia has 11 time zones.<br>C. Australia is wider than the Moon.","A: the Sahara","Antarctica is a desert too, and bigger. The Sahara is the largest hot desert."]],
+[["A dad crosses an ocean with a stranger who forgets everything, to collect his son from a dentist.","Finding Nemo","The stranger is Dory."],
+["A man dies, is born again as a film star, and takes revenge using a film set.","Om Shanti Om","Deepika Padukone’s first Hindi film."],
+["Three men lose the groom, find a tiger and can’t remember why.","The Hangover","The groom was on the roof."],
+["A family lies its way into every job in one rich house. Then the doorbell rings.","Parasite","It won the Oscar for Best Picture in 2020."],
+["A botanist is left behind by his friends and lives on potatoes until they feel bad enough to come back.","The Martian","Matt Damon plays him."]],
+[[["S: Rama’s wife<br>R: The king with ten heads<br>K: The brother who sleeps for six months","Number of letters: S has 4, R has 6, K has 11.","Last letters: S ends in A, R ends in A, K ends in A."],"Sita, Ravana, Kumbhakarna","All three are from the Ramayana.","S-R-K"],
+[["S: The green app for music<br>R: The site made of subreddits<br>K: Amazon’s e-book reader","Number of letters: S has 7, R has 6, K has 6.","Last letters: S ends in Y, R ends in T, K ends in E."],"Spotify, Reddit, Kindle","All three are from the world of tech.","S-R-K"],
+[["S: The hero bitten by a radioactive spider<br>R: Batman’s sidekick<br>K: The planet Superman came from","Number of letters: S has 9, R has 5, K has 7.","Last letters: S ends in N, R ends in N, K ends in N."],"Spider-Man, Robin, Krypton","All three are from comics.","S-R-K"],
+[["S: Gujarat fills the sky with kites for this<br>R: A sister ties a thread on her brother’s wrist<br>K: Wives fast until they see the moon","Number of letters: S has 9, R has 6 + 7, K has 5 + 6.","Last letters: S ends in I, R ends in N, K ends in H."],"Sankranti, Raksha Bandhan, Karwa Chauth","Accept Rakhi for R. Gujarat calls the first one Uttarayan.","S-R-K"],
+[["S: The capital of Chile<br>R: The capital of Saudi Arabia<br>K: The capital of Malaysia","Number of letters: S has 8, R has 6, K has 5 + 6.","Last letters: S ends in O, R ends in H, K ends in R."],"Santiago, Riyadh, Kuala Lumpur","All three are capitals.","S-R-K"]],
+[["Name 3 things people do at midnight on New Year’s Eve","Any three","For example hug, count down, light fireworks, call home, dance or make a wish."],
+["Name 3 IPL teams","Any three","Chennai, Mumbai, Bengaluru, Kolkata, Delhi, Punjab, Rajasthan, Hyderabad, Gujarat or Lucknow."],
+["Name 3 rivers in India","Any three","For example Ganga, Yamuna, Godavari, Krishna, Narmada, Kaveri or Brahmaputra."],
+["Name 3 words that rhyme with “cake”","Any three","For example bake, lake, fake, make, snake, shake, break or steak."],
+["Name 3 prime ministers of India from before the year 2000","Any three","For example Nehru, Shastri, Indira Gandhi, Morarji Desai, Charan Singh, Rajiv Gandhi, V.P. Singh, Narasimha Rao or Vajpayee."]]],
+[[["Whom did India beat in the 2026 T20 World Cup final?","New Zealand","By 96 runs, in Ahmedabad."],
+["Who plays Ravana in Ramayana: Part 1?","Yash","Ranbir Kapoor plays Rama and Sai Pallavi plays Sita."],
+["What was India’s top trending Google search of the year?","Gold rate today","Accept gold price. The IPL came second."],
+["Which NASA mission took four people around the Moon?","Artemis II","They flew around it and came back without landing."],
+["Which film won the Oscar for Best Picture in 2026?","One Battle After Another","Leonardo DiCaprio stars in it."]],
+[["Venus · Mars · Moon · Jupiter","Moon","The others are planets."],
+["Everest · K2 · Kilimanjaro · Kangchenjunga","Kilimanjaro","It is in Africa. The others are in Asia."],
+["Thor · Zeus · Odin · Loki","Zeus","He is Greek. The others are Norse."],
+["Iron · Gold · Copper · Mercury","Mercury","It is a liquid at room temperature."],
+["Peru · Chile · Brazil · Argentina","Brazil","People speak Portuguese there. The others speak Spanish."]],
+[["Slowest to fastest:<br>Horse · Tortoise · Cheetah","Tortoise, Horse, Cheetah","A cheetah only keeps it up for a few seconds."],
+["Oldest to newest:<br>Sholay · Hum Aapke Hain Koun..! · Mughal-e-Azam","Mughal-e-Azam, Sholay, Hum Aapke Hain Koun..!","1960, 1975 and 1994."],
+["Oldest to newest:<br>The iPhone · Google · YouTube","Google, YouTube, the iPhone","1998, 2005 and 2007."],
+["Smallest state to biggest state, by area:<br>Punjab · Rajasthan · Kerala","Kerala, Punjab, Rajasthan","About 39,000, 50,000 and 342,000 square kilometres."],
+["Nearest to Delhi to furthest from Delhi:<br>London · Tokyo · New York","Tokyo, London, New York","About 5,800, 6,700 and 11,800 kilometres."]],
+[["Chandrayaan-3 lands near the Moon’s south pole<br>Barbie and Oppenheimer open on the same day<br>India lose the World Cup final at home","2023","The final was in Ahmedabad, against Australia."],
+["The first IPL is played<br>Beijing hosts the Olympics<br>Abhinav Bindra wins gold","2008","It was India’s first individual Olympic gold."],
+["500 and 1,000 rupee notes stop being valid<br>Jio launches<br>Everyone walks around playing Pokémon Go","2016","Notes were withdrawn on 8 November."],
+["Kaun Banega Crorepati begins<br>Hrithik Roshan makes his debut as a hero<br>Priyanka Chopra wins Miss World","2000","Lara Dutta won Miss Universe the same year."],
+["Sushmita Sen wins Miss Universe<br>Nelson Mandela becomes president<br>Hum Aapke Hain Koun..! comes out","1994","Aishwarya Rai won Miss World the same year."]],
+[["What do you call a promise that you make on 1 January and break by February?","A resolution","The ancient Babylonians made them too."],
+["Which city sets off fireworks from its Harbour Bridge?","Sydney","It is one of the first big cities to reach midnight."],
+["In Italy, what colour underwear do people wear for luck on New Year’s Eve?","Red","It is meant to bring love and luck."],
+["What do people in Denmark throw at their friends’ front doors for luck?","Plates","Accept dishes or crockery."],
+["Nowruz, in March, is the new year of which country?","Iran","Accept Persia. Parsis in India mark it too."]],
+[[["I am an actor.<br>I was born in Jamshedpur.","I won Miss World at 18.","I led an American TV show called Quantico.","I am married to a Jonas brother."],"Priyanka Chopra","She won in 2000.","A person"],
+[["I am an animal.<br>I can recognise myself in a mirror.","I can’t jump.","My pregnancy lasts nearly two years.","I drink with my nose."],"Elephant","It sucks water into its trunk, then squirts it into its mouth.","An animal"],
+[["I am a character from a book.<br>I play the violin when I am thinking.","My best friend is a doctor.","My enemy is Moriarty.","I live at 221B Baker Street."],"Sherlock Holmes","Arthur Conan Doyle created him.","A character"],
+[["I live in your kitchen.<br>I always work under pressure.","People tell the time by the noise I make.","Your mother says “three, then switch it off”.","I whistle."],"Pressure cooker","Accept cooker.","A thing"],
+[["I am a country.<br>I measure my success in happiness.","I had no television until 1999.","My capital has no traffic lights.","I sit between India and China, and I start with B."],"Bhutan","The capital is Thimphu.","A place"]]]],
+TB:[["In which year did the film Mother India come out?",1957,""],
+["How many dots are there on a pair of dice?",42,"dots"],
+["How many languages are printed on an Indian banknote?",17,"languages"],
+["In which year did Finding Nemo come out?",2003,""],
+["In which year was Rajinikanth born?",1950,""],
+["How many minutes are there in a week?",10080,"minutes"],
+["How many medals did India win at the 2026 Asian Games?",85,"medals"],
+["How many coins are on a carrom board at the start, with the queen?",19,"coins"],
+["About how many kilometres long is the Ganga?",2525,"kilometres"],
+["In which year did India launch its first satellite, Aryabhata?",1975,""],
+["How many hours pass between the first and the last place on Earth to reach New Year?",26,"hours"],
+["How many Test matches did Sachin Tendulkar play?",200,"matches"]]},
+{L:NY,Q:[[[["<span class=\"emo\">👨 👧 👧 🤼 🥇</span>","Dangal","A father trains his daughters to wrestle."],
+["<span class=\"emo\">🏏 💰 🌧️ 🇬🇧</span>","Lagaan","A cricket match against the British over tax."],
+["<span class=\"emo\">😎 🔫 👨‍⚕️ 🤗</span>","Munna Bhai M.B.B.S.","A gangster, a medical college and a magic hug."],
+["<span class=\"emo\">⭐ ⭐ ⬇️ 🌍</span>","Taare Zameen Par","Stars on Earth."],
+["<span class=\"emo\">👨 👩 👧 👧 🤐 🎬 👮‍♀️</span>","Drishyam","A family, a secret, a love of films and a policewoman."]],
+[["Tiger · Peacock · Lotus · Banyan","National symbols of India","Animal, bird, flower and tree."],
+["Duck · Maiden · Gully · Googly","Cricket words","Accept cricket."],
+["Puma · Jaguar · Dove · Red Bull","Brands named after animals","Animals alone is not enough."],
+["Foot · Yard · Stone · Chain","Units of measurement","A chain is 22 yards, the length of a cricket pitch."],
+["Dilip Kumar · Madhubala · Meena Kumari · Johnny Walker","None of them used their birth names","Actors is only half right. Accept stage names."]],
+[["A. Kangaroos struggle to walk backwards.<br>B. Wild penguins live at the North Pole.<br>C. An octopus has three hearts.","B: penguins","They live in the southern half of the world."],
+["A. Bata is an Indian company by birth.<br>B. Royal Enfield started in England.<br>C. Old Monk is made in India.","A: Bata","It was founded in what is now the Czech Republic."],
+["A. Coca-Cola once contained cocaine.<br>B. Fanta was created in Germany during the war.<br>C. Pepsi is older than Coca-Cola.","C: Pepsi","Coca-Cola dates from 1886, a few years before Pepsi."],
+["A. “Shampoo” comes from an Indian word.<br>B. “Jungle” comes from an Indian word.<br>C. “Banana” comes from an Indian word.","C: banana","It came from West Africa. Shampoo is from “champi”."],
+["A. Vikings wore helmets with horns.<br>B. Oxford University is older than the Aztec Empire.<br>C. Cleopatra lived closer in time to the Moon landing than to the building of the Great Pyramid.","A: Viking helmets","The horns came from 19th-century opera costumes."]],
+[["An old woman wastes a treasure hunter’s day, then throws the treasure into the sea.","Titanic","She still had the necklace all along."],
+["A rat controls a man by pulling his hair, and the critics love it.","Ratatouille","The rat is Remy."],
+["A psychiatrist treats a woman by letting her think she has cut off a man’s head.","Bhool Bhulaiyaa","Vidya Balan plays Avni, who believes she is Manjulika."],
+["A team falls asleep on a plane to talk a man out of his inheritance.","Inception","They plant the idea in a dream inside a dream inside a dream."],
+["A musician pretends he can’t see, then sees something he really should not have.","Andhadhun","Ayushmann Khurrana plays the pianist."]],
+[[["S: The small Himalayan state with Kangchenjunga<br>R: India’s largest state by area<br>K: “God’s Own Country”","Number of letters: S has 6, R has 9, K has 6.","Last letters: S ends in M, R ends in N, K ends in A."],"Sikkim, Rajasthan, Kerala","All three are Indian states.","S-R-K"],
+[["S: Six yards, one drape<br>R: You wear it on a finger<br>K: It goes with a pyjama","Number of letters: S has 5, R has 4, K has 5.","Last letters: S ends in E, R ends in G, K ends in A."],"Saree, Ring, Kurta","All three are things you wear to a wedding.","S-R-K"],
+[["S: A table game with 15 red balls<br>R: Oval ball, scrums and the All Blacks<br>K: You hold your breath and raid","Number of letters: S has 7, R has 5, K has 7.","Last letters: S ends in R, R ends in Y, K ends in I."],"Snooker, Rugby, Kabaddi","All three are sports.","S-R-K"],
+[["S: The film with Jai and Veeru<br>R: Students play freedom fighters, then become them<br>K: Rahul, Anjali and a basketball court","Number of letters: S has 6, R has 4 + 2 + 7, K has 4 + 4 + 4 + 3.","Last letters: S ends in Y, R ends in I, K ends in I."],"Sholay, Rang De Basanti, Kuch Kuch Hota Hai","All three are Hindi films.","S-R-K"],
+[["S: The gladiator who led a slave revolt against Rome<br>R: The mystic who charmed Russia’s last royal family<br>K: The Mongol grandson who ruled China","Number of letters: S has 9, R has 8, K has 6 + 4.","Last letters: S ends in S, R ends in N, K ends in N."],"Spartacus, Rasputin, Kublai Khan","All three are from history. Accept Kublai.","S-R-K"]],
+[["Name 3 excuses for being late","Any three","The room decides. Traffic only counts once."],
+["Name 3 cartoon animals","Any three","For example Tom, Jerry, Mickey, Scooby-Doo, Bugs Bunny, Simba, Dumbo or Peppa."],
+["Name 3 spices in an Indian kitchen","Any three","For example haldi, jeera, dhania, elaichi, laung, dalchini or mirch."],
+["Name 3 capital cities in Africa","Any three","For example Cairo, Nairobi, Accra, Addis Ababa, Rabat, Tunis, Abuja, Harare or Pretoria."],
+["Name 3 Indian cities that have changed their names","Any three","For example Mumbai, Chennai, Kolkata, Bengaluru, Pune, Kochi, Prayagraj, Gurugram or Mysuru."]]],
+[[["Which Hindi film was the most searched in India this year?","Dhurandhar: The Revenge","Accept Dhurandhar 2. Ramayana: Part 1 came second."],
+["Which three countries hosted the football World Cup together?","USA, Canada and Mexico","All three are needed. It was the first with 48 teams."],
+["Which Indian women’s team ended a 44-year wait for Asian Games gold?","Hockey","They beat China 1–0 in the final."],
+["Which Christopher Nolan film of 2026 is based on an ancient Greek poem?","The Odyssey","Homer is said to have written it."],
+["Which young Indian won the Norway Chess tournament in June?","R. Praggnanandhaa","Accept Pragg. His sister Vaishali won the Women’s Candidates."]],
+[["Chess · Carrom · Ludo · Kho kho","Kho kho","You play it by running. The others are played on a board."],
+["Sushi · Kimchi · Ramen · Tempura","Kimchi","It is Korean. The others are Japanese."],
+["Canberra · Ottawa · Sydney · Ankara","Sydney","It isn’t a capital city."],
+["Rum · Whisky · Vodka · Wine","Wine","It isn’t distilled."],
+["Penguin · Ostrich · Bat · Kiwi","Bat","It is a mammal. It is also the only one that can fly."]],
+[["Lightest to heaviest:<br>Elephant · Blue whale · Tiger","Tiger, Elephant, Blue whale","A blue whale can weigh as much as 25 elephants."],
+["Oldest to youngest:<br>Shah Rukh Khan · Ranveer Singh · Amitabh Bachchan","Amitabh Bachchan, Shah Rukh Khan, Ranveer Singh","Born in 1942, 1965 and 1985."],
+["Oldest to newest:<br>Television · Printing press · Telephone","Printing press, Telephone, Television","About 1440, 1876 and the 1920s."],
+["Fewest strings to most strings:<br>Guitar · Violin · Sitar","Violin, Guitar, Sitar","4, 6 and about 18 to 21."],
+["Oldest to newest:<br>Eiffel Tower · Gateway of India · Taj Mahal","Taj Mahal, Eiffel Tower, Gateway of India","Finished around 1653, 1889 and 1924."]],
+[["GST begins<br>Baahubali 2 comes out<br>Virat Kohli marries Anushka Sharma","2017","The wedding was in December."],
+["Avengers: Endgame comes out<br>Chandrayaan-2 lifts off<br>England win a World Cup final by counting boundaries","2019","New Zealand lost that final."],
+["Dhoni wins the first T20 World Cup<br>Apple launches the first iPhone<br>Chak De! India comes out","2007","India beat Pakistan in the final."],
+["The Berlin Wall falls<br>Sachin Tendulkar plays his first Test<br>Maine Pyar Kiya comes out","1989","Tendulkar was 16."],
+["India win their first cricket World Cup<br>The first Maruti 800 is sold<br>Michael Jackson first shows the moonwalk on TV","1983","India beat the West Indies at Lord’s."]],
+[["What do people in Spain eat 12 of at midnight?","Grapes","One for each stroke of the clock."],
+["What drops in Times Square at midnight?","A ball","It first dropped in 1907."],
+["Whose new year falls on the day after Diwali: Gujaratis, Punjabis or Bengalis?","Gujaratis","It is called Bestu Varas."],
+["What do the Scots call New Year’s Eve?","Hogmanay","The first visitor after midnight is meant to bring luck."],
+["Which Pacific island nation is the first to reach the new year?","Kiribati","Its Line Islands are 14 hours ahead of London."]],
+[[["I am an Indian athlete.<br>I come from a village in Haryana.","I am also in the army.","I throw something for a living.","I won gold with a javelin in Tokyo."],"Neeraj Chopra","He won silver in Paris too.","A person"],
+[["I am a game.<br>I was made in India to teach right from wrong.","You need luck to win me, not skill.","One bad roll can cost you the whole game.","I am full of snakes."],"Snakes and Ladders","Virtues took you up and vices took you down.","A thing"],
+[["I am a character in a Hindi film.<br>I make big decisions by tossing a coin.","My coin has the same face on both sides.","My best friend talks too much and loves Basanti.","Amitabh Bachchan played me in Sholay."],"Jai","The friend is Veeru.","A character"],
+[["I am a car brand.<br>I am named after a girl.","I am German.","My cars are a favourite of politicians and grooms.","My logo is a star with three points."],"Mercedes-Benz","Mercédès was the daughter of a businessman who sold the early cars.","A brand"],
+[["I am a place in India.<br>My name means “land of high passes”.","People visit me by motorbike.","The last scene of 3 Idiots was filmed at one of my lakes.","I became a union territory in 2019, and Leh is my main town."],"Ladakh","The lake is Pangong.","A place"]]]],
+TB:[["In which year were the first Filmfare Awards held?",1954,""],
+["How many pieces are on a chessboard at the start of a game?",32,"pieces"],
+["How old was the oldest person ever recorded when she died?",122,"years"],
+["In which year did the first Toy Story come out?",1995,""],
+["In which year did Shah Rukh Khan’s Don come out?",2006,""],
+["How many countries are there in Africa?",54,"countries"],
+["How many medals did India win at the 2026 Commonwealth Games?",39,"medals"],
+["How many elements are in the periodic table?",118,"elements"],
+["How many metres tall is the Qutub Minar, to the nearest metre?",73,"metres"],
+["In which year did the Chernobyl disaster happen?",1986,""],
+["In which year did 1 January become the legal start of the year in England?",1752,""],
+["In which year did Sherlock Holmes first appear in print?",1887,""]]}];
 const HOST=new URLSearchParams(location.search).get('host')==='1';
 let Q=QZ[0].Q,TB=QZ[0].TB,K=null;
 // buzzer round: ten quick questions for each quiz
@@ -528,11 +748,15 @@ const BZ=[[["What is 15% of 200?","30"],["Which Avenger turns green when he gets
 [["What is 12 × 12?","144"],["What is Spider-Man’s real name in the Marvel films?","Peter Parker"],["What is the capital of Japan?","Tokyo"],["What is India’s national animal?","Tiger"],["Which singer is nicknamed Queen Bey?","Beyoncé"],["In which sport did Sakshi Malik win an Olympic medal?","Wrestling"],["What does PDF stand for?","Portable Document Format"],["What is the square root of 81?","9"],["Thiruvananthapuram is the capital of which state?","Kerala"],["In which anime does writing a name in a notebook kill someone?","Death Note"]],
 [["What do you call a baby dog?","A puppy"],["Which spice makes haldi doodh yellow?","Turmeric"],["How many balls are in an over in cricket?","6"],["Which company makes Dairy Milk?","Cadbury"],["Who is the Greek god of the sea?","Poseidon"],["Which vegetable is the main filling in a samosa?","Potato"],["How many legs does a spider have?","8"],["Which city is home to Hollywood?","Los Angeles"],["How many zeros are in one lakh?","5"],["Which is the fastest land animal?","Cheetah"]],
 [["Which soft, white, steamed cake is eaten with sambar?","Idli"],["What is a group of wolves called?","A pack"],["Which superhero drives the Batmobile?","Batman"],["Which colour do you get by mixing blue and yellow?","Green"],["Which app has a white phone on a green logo?","WhatsApp"],["Which island was Ravana’s kingdom?","Lanka"],["How many players are in a football team on the pitch?","11"],["Which animal is the king of the jungle?","Lion"],["Which country is Sydney in?","Australia"],["How many days are there in a leap year?","366"]],
-[["Which fruit are raisins made from?","Grapes"],["How many strings does a normal guitar have?","6"],["Which animal is known as the ship of the desert?","Camel"],["Which boy wizard goes to Hogwarts?","Harry Potter"],["Which planet has the most famous rings?","Saturn"],["What is paneer made from?","Milk"],["How many runs is a hit over the boundary worth, without a bounce?","6"],["Which bird is a symbol of peace?","Dove"],["Which festival is known as the festival of lights?","Diwali"],["What is frozen water called?","Ice"]]];
-const QN=["Quiz 1","Quiz 2","Quiz 3","Quiz 4","Quiz 5"],nextQ=()=>(S.quiz+1)%QZ.length,isWho=e=>Array.isArray(e[0]),whoQ=()=>isWho(Q[S.set][S.q.t][S.q.i]),perSet=(k=S.set)=>Q[k].reduce((a,t)=>a+t.length,0),rows=()=>Math.max(...Q[S.set].map(t=>t.length));
+[["Which fruit are raisins made from?","Grapes"],["How many strings does a normal guitar have?","6"],["Which animal is known as the ship of the desert?","Camel"],["Which boy wizard goes to Hogwarts?","Harry Potter"],["Which planet has the most famous rings?","Saturn"],["What is paneer made from?","Milk"],["How many runs is a hit over the boundary worth, without a bounce?","6"],["Which bird is a symbol of peace?","Dove"],["Which festival is known as the festival of lights?","Diwali"],["What is frozen water called?","Ice"]],
+[["What is the last month of the year?","December"],["What do you call a baby cat?","A kitten"],["How many wheels does an auto rickshaw have?","3"],["Which planet do we live on?","Earth"],["Emoji film: 🦁 = 👑","Singh Is Kinng"],["What is the capital of France?","Paris"],["How many sides does a triangle have?","3"],["Which bird says “cuckoo” and is also called koyal?","Koel"],["What is 25 times 4?","100"],["Which drink is made by squeezing lemons into sugar and water?","Nimbu paani"]],
+[["What is the first month of the year?","January"],["What does a caterpillar turn into?","A butterfly"],["Which fruit do you associate with Newton?","Apple"],["How many letters are in the English alphabet?","26"],["Which animal gives us wool?","Sheep"],["What is the capital of Japan?","Tokyo"],["Which game has a king, a queen and pawns?","Chess"],["What colour is an emerald?","Green"],["What is half of 90?","45"],["Which sweet is orange, spiral and dripping with syrup?","Jalebi"]],
+[["How many months have 31 days?","7"],["What do bees make?","Honey"],["Which vehicle has two wheels and pedals?","Bicycle"],["What colour do you get if you mix red and white?","Pink"],["Which sport uses a shuttlecock?","Badminton"],["What is the capital of India?","New Delhi"],["How many minutes are in half an hour?","30"],["What is the opposite of “hot”?","Cold"],["Which fruit is the main ingredient in guacamole?","Avocado"],["Which year starts at midnight tonight?","2027"]]];
+const QN=["Quiz 1","Quiz 2","Quiz 3","Quiz 4","Quiz 5","New Year 1","New Year 2","New Year 3"],nextQ=()=>(S.quiz+1)%QZ.length,isWho=e=>Array.isArray(e[0]),steps=()=>Q[S.set][S.q.t][S.q.i][0].length-1,whoQ=()=>isWho(Q[S.set][S.q.t][S.q.i]),perSet=(k=S.set)=>Q[k].reduce((a,t)=>a+t.length,0),rows=()=>Math.max(...Q[S.set].map(t=>t.length));
 // clues shown so far: the newest large, the earlier ones above it
 const clues=(c,n)=>`${n?`<ol class="old">${c.slice(0,n).map(x=>`<li>${x}</li>`).join('')}</ol>`:''}<p class="ask">${c[n]}</p><p class="cl">Clue ${n+1} of ${c.length}</p>`;
-const themes=z=>QZ[z].L||L0,L0=L;const topic=q=>q[3]?` ${q[3]}`:'';const ties=z=>themes(z).flatMap(s=>s.slice(0,6));let LT=ties(0);const num=(v,n)=>Number(v).toLocaleString('en-IN',{useGrouping:!!TB[n][2]});
+const themes=z=>QZ[z].L||L0,L0=L;const title=(l,q)=>q[3]==='S-R-K'?q[3]:l+(q[3]?' '+q[3]:''),rule=(l,q)=>RULE[title(l,q)]||RULE[l],ruleP=(l,q)=>rule(l,q)?`<p class="rule">${rule(l,q)}</p>`:'';
+const fast=()=>L[S.set][S.q.t].startsWith('Name 3'),secs=()=>fast()?10:S.opts.secs;const ties=z=>themes(z).flatMap(s=>s.slice(0,6));let LT=ties(0);const num=(v,n)=>Number(v).toLocaleString('en-IN',{useGrouping:!!TB[n][2]});
 const $=s=>document.querySelector(s),app=$('#app'),KEY='trivia-night-4';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const fresh=(n=6,o={secs:30,eyes:'all',half:false})=>({v:5,quiz:0,screen:'setup',players:Array.from({length:n},()=>({name:'',pts:0,tb:[]})),set:0,done:{},turn:0,q:null,tie:null,bz:null,tbUsed:[],opts:o});
@@ -594,7 +818,7 @@ const id=x=>x&&[x.quiz,x.set,x.screen,x.t,x.i,x.tie,x.screen==='buzz'?x.n:''].jo
 const nowCard=()=>{const o=live,Z=o&&QZ[o.quiz];
 if(PAIR&&!code)return `<form id="pair" class="card"><p class="big">Enter the code from the game screen</p><div class="row"><input id="code" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Host code" style="max-width:180px;text-transform:uppercase"><button class="go">Connect</button></div></form>`;
 if(status==='off'&&!o)return `<div class="card"><p class="big">Can’t reach the game screen</p><p>Use the full answer key below for now. This page keeps trying.</p></div>`;
-if(o?.screen==='question'){const[ask,ans,fact]=Z.Q[o.set][o.t][o.i];return `<div class="card"><p class="meta"><span>${themes(o.quiz)[o.set][o.t]}${topic(Z.Q[o.set][o.t][o.i])}</span><span>${Array.isArray(ask)?50-10*o.out:(o.i+1)*10} points</span></p><p class="ans" style="max-width:none;margin:12px 0"><b class="huge">${ans}</b>${fact}</p>${Array.isArray(ask)?`<ol class="old all">${ask.map((x,k)=>`<li class="${k===o.out?'now':''}">${x}</li>`).join('')}</ol>`:`<p style="font-size:19px;margin:0 0 8px">${ask}</p>`}<p style="margin:0"><b>${o.end===1?'Answered correctly':o.end===2?'Nobody got it':o.name?esc(o.name)+' is answering':'Waiting for an answer'}</b>${o.out?`, passed ${o.out} time${o.out>1?'s':''}`:''}</p></div>`}
+if(o?.screen==='question'){const[ask,ans,fact]=Z.Q[o.set][o.t][o.i];return `<div class="card"><p class="meta"><span>${title(themes(o.quiz)[o.set][o.t],Z.Q[o.set][o.t][o.i])}</span><span>${Array.isArray(ask)?50-10*o.out:(o.i+1)*10} points</span></p>${ruleP(themes(o.quiz)[o.set][o.t],Z.Q[o.set][o.t][o.i])}<p class="ans" style="max-width:none;margin:12px 0"><b class="huge">${ans}</b>${fact}</p>${Array.isArray(ask)?`<ol class="old all">${ask.map((x,k)=>`<li class="${k===o.out?'now':''}">${x}</li>`).join('')}</ol>`:`<p style="font-size:19px;margin:0 0 8px">${ask}</p>`}<p style="margin:0"><b>${o.end===1?'Answered correctly':o.end===2?'Nobody got it':o.name?esc(o.name)+' is answering':'Waiting for an answer'}</b>${o.out?`, passed ${o.out} time${o.out>1?'s':''}`:''}</p></div>`}
 if(o?.screen==='tie'&&o.tie!==undefined){const[ask,ans,unit]=Z.TB[o.tie];return `<div class="card"><p class="meta"><span>Tie-breaker: ${ties(o.quiz)[o.tie]}</span></p><p class="ans" style="max-width:none;margin:12px 0"><b class="huge">${Number(ans).toLocaleString('en-IN',{useGrouping:!!unit})} ${unit}</b></p><p style="font-size:19px;margin:0">${ask}</p></div>`}
 if(o?.screen==='buzz')return hostBuzz(o);
 return `<div class="card"><p class="big" style="margin:0">${status==='wait'?'Connecting to the game screen':'Waiting for the next coin'}</p><p style="margin:8px 0 0">The answer shows here as soon as a question is picked.</p></div>`};
@@ -617,7 +841,7 @@ c.on('message',(t,m)=>{let x;try{x=JSON.parse(m.toString())}catch(e){return}t===
 link={send(o){clients.forEach(c=>{if(c.connected)c.publish(topic,JSON.stringify(o),{qos:1,retain:true})})},cmd(o){clients.forEach(c=>{if(c.connected)c.publish(topic+'/host',JSON.stringify(o),{qos:1})})}}
 }).catch(()=>{status='off';redrawKey()});
 const qCtl=()=>{const q=S.q,over=q.res!==undefined,n=S.players.length,who=whoQ(),last=lastTry(),next=(q.who+1)%n;return (over?`<p class="big">${q.res<0?'Nobody got it. No points.':`${esc(nm(q.res))} gets ${worth()} points.`}</p><button class="go" data-a="next">${count()>=perSet()-1?(S.set?'See the final scores':'See the scores'):`Next: ${esc(nm((S.turn+1)%n))} picks`}</button>`:
-`<p class="big">${q.out.length?'Passed to ':''}${esc(nm(q.who))}${q.out.length?'':' to answer'}</p><div class="row"><button class="ok" data-a="right">Correct</button><button class="go" data-a="wrong">${last?'Wrong, show the answer':`Wrong, ${who?'next clue for':'pass to'} ${esc(nm(next))}`}</button>${S.opts.secs?`<button class="time" data-a="time" aria-label="Restart the timer" title="Restart the timer">${S.remote?'Restart timer':S.opts.secs+'s left'}</button>`:''}<button data-a="giveup">Nobody knows</button></div>`)};
+`<p class="big">${q.out.length?'Passed to ':''}${esc(nm(q.who))}${q.out.length?'':' to answer'}</p><div class="row"><button class="ok" data-a="right">Correct</button><button class="go" data-a="wrong">${last?'Wrong, show the answer':`Wrong, ${who?'next clue for':'pass to'} ${esc(nm(next))}`}</button>${secs()?`<button class="time" data-a="time" aria-label="Restart the timer" title="Restart the timer">${fast()?'Start 10 seconds':S.remote?'Restart timer':S.opts.secs+'s left'}</button>`:''}<button data-a="giveup">Nobody knows</button></div>`)};
 const tMsg=t=>t.w.length>1?'Still level: '+t.w.map(i=>esc(nm(i))).join(' and ')+'.':esc(nm(t.w[0]))+' is closest.';
 const tCtl=()=>{const t=S.tie;return (t.over?`<p class="big">${tMsg(t)}</p><ul class="players">${t.g.map(i=>`<li><span>${esc(nm(i))}</span><b>${num(t.v[i],t.n)}</b></li>`).join('')}</ul><button class="go" data-a="tiedone">Back to the final scores</button>`:
 `<p>Write your guesses on paper first, then enter them all.</p><div class="guess">${t.g.map(i=>`<label>${esc(nm(i))}<input id="g${i}" data-g="${i}" type="number" inputmode="decimal" value="${esc(t.v[i]??'')}"></label>`).join('')}</div><button class="go" data-a="check">Compare guesses</button><p id="err" role="status"></p>`)};
@@ -644,12 +868,12 @@ setup(){const n=S.players.length,all=perSet(0)+perSet(1),x=all%n;return `<div cl
 <label>Answer timer<select id="secs" data-o="secs"><option value="15">15 seconds</option><option value="30">30 seconds</option><option value="60">60 seconds</option><option value="0">No timer</option></select></label>
 <label>A passed question is worth<select id="half" data-o="half"><option value="">Full points</option><option value="1">Half points</option></select></label></div>
 <div class="row"><button class="go" data-a="start">Start Set 1</button>${HOST?'<a class="btn" href="#answers">Open host view</a>':''}</div>
-<p class="note" style="margin-top:16px">${x?`With ${n} players, the ${all} questions don’t split evenly: the first ${x} get${x===1?'s':''} one extra turn.`:`Everyone gets ${all/n} turns across both sets.`}</p><p class="note">Every set has a “Who am I?” theme, marked with ? coins. The first clue is worth 50 points. Each pass adds a clearer clue and takes 10 points off.</p></div></div>${art}</div>`},
+<p class="note" style="margin-top:16px">${x?`With ${n} players, the ${all} questions don’t split evenly: the first ${x} get${x===1?'s':''} one extra turn.`:`Everyone gets ${all/n} turns across both sets.`}</p><p class="note">Coins marked ? have clues. They start at 50 points. Each pass adds a clue and takes 10 points off.</p></div></div>${art}</div>`},
 board(){return `<h1>${esc(nm(S.turn))}, pick a coin</h1><p class="note">${QN[S.quiz]} · Set ${S.set+1} of 2. ${perSet()-count()} questions left.</p>${strip(S.turn)}
 <div class="board"><div class="grid" style="--n:${rows()};--m:${Q[S.set].length}">${L[S.set].map((t,c)=>`<h3>${t}</h3>`+Array.from({length:rows()},(_,i)=>{if(!Q[S.set][c][i])return '<span></span>';const d=S.done[[S.set,c,i]];return d===undefined?`<button class="coin ${i===4?'q':(i+c)%2?'w':'k'}" data-a="open" data-v="${c},${i}" aria-label="${t}, ${isWho(Q[S.set][c][i])?'mystery '+(i+1):(i+1)*10+' points'}">${isWho(Q[S.set][c][i])?'?':(i+1)*10}</button>`:`<span class="hole">${d<0?'':S.remote?'P'+(d+1):esc(nm(d).slice(0,3))}</span>`}).join('')).join('')}</div></div>
 <button data-a="endset">${S.set?'Finish the game now':'End Set 1 now'}</button>${adjust()}`},
 question(){const q=S.q,[ask,ans,fact]=Q[S.set][q.t][q.i],over=q.res!==undefined,n=S.players.length,who=Array.isArray(ask),last=lastTry(),next=(q.who+1)%n;
-return `${strip(over?(q.res<0?-1:q.res):q.who,who?[]:q.out)}<div class="card"><p class="meta"><span>${L[S.set][q.t]}${topic(Q[S.set][q.t][q.i])}</span><span>${worth()} points</span></p>${who?clues(ask,over&&q.res<0?ask.length-1:q.out.length):`<p class="ask">${ask}</p>`}${over||S.opts.eyes==='host'?`<p class="ans" style="max-width:none"><b>${ans}</b>${fact}</p>`:''}</div>`+qCtl()},
+return `${strip(over?(q.res<0?-1:q.res):q.who,who?[]:q.out)}<div class="card"><p class="meta"><span>${title(L[S.set][q.t],Q[S.set][q.t][q.i])}</span><span>${worth()} points</span></p>${ruleP(L[S.set][q.t],Q[S.set][q.t][q.i])}${who?clues(ask,over&&q.res<0?ask.length-1:q.out.length):`<p class="ask">${ask}</p>`}${over||S.opts.eyes==='host'?`<p class="ans" style="max-width:none"><b>${ans}</b>${fact}</p>`:''}</div>`+qCtl()},
 half(){return `<h1>Set 1 is done</h1>${standings()}<div class="row"><button class="go" data-a="set2">Start Set 2</button><button data-a="finish">Finish here</button></div>${adjust()}`},
 buzz(){const b=S.bz,[ask,ans]=BZ[S.quiz][b.n],on=[...phones.values()];
 if(b.ph==='lobby')return `<h1>Last round: buzzers</h1><div class="join"><div class="qr">${qr(buzzUrl())}</div><div><p class="big">Scan this with your phone, then tap your team number</p><ol class="nums">${S.players.map((p,i)=>`<li class="${on.includes(i)?'in':''}"><b>${i+1}</b><span>${esc(nm(i))}</span><span>${on.includes(i)?'Ready':'Waiting'}</span></li>`).join('')}</ol><p>Ten quick questions. First to buzz answers: 20 points if right, 10 off if wrong. Press too early and you’re locked for 2 seconds.</p><p class="note">Can’t scan? Open ${esc(buzzUrl().replace(/^https?:\/\//,''))}</p></div></div><div class="row">${bzBtns('lobby')}</div>`;
@@ -659,7 +883,7 @@ tie(){const t=S.tie;if(t.n===null)return `<h1>Pick a tie-breaker theme</h1><p>${
 const[ask,ans,unit]=TB[t.n];return `<h1>Tie-breaker</h1><div class="card"><p class="meta"><span>${LT[t.n]}</span><span>Closest number wins</span></p><p class="ask">${ask}</p>${t.over||S.opts.eyes==='host'?`<p class="ans" style="max-width:none"><b>${num(ans,t.n)} ${unit}</b></p>`:''}</div>`+tCtl()},
 key(){return `${live?.s?ctl():'<h1>Host view</h1>'+nowCard()}<p class="row">${PAIR&&code?`<span class="note">Code ${esc(code)}</span><button data-a="unpair">Change code</button>`:''}<a class="btn" href="#">Open the game instead</a></p><details id="all" ${keyOpen?'open':''}><summary>Full answer key, ${QN[K??live?.quiz??S.quiz]}</summary><div class="pick">${pick(K??live?.quiz??S.quiz,'kq')}</div><div class="key">${Q.map((s,n)=>s.map((t,c)=>`<section><h3>Set ${n+1}: ${L[n][c]}</h3><dl>${t.map((q,i)=>`<dt>${isWho(q)?q[0].join(' '):(i+1)*10+'. '+q[0]}</dt><dd>${q[1]}</dd>`).join('')}</dl></section>`).join('')).join('')}<section><h3>Tie-breakers</h3><dl>${TB.map((q,n)=>`<dt>${LT[n]}. ${q[0]}</dt><dd>${num(q[1],n)} ${q[2]}</dd>`).join('')}</dl></section></div></details>`}
 };
-const lastTry=()=>S.q.out.length>=(whoQ()?4:S.players.length-1);
+const lastTry=()=>S.q.out.length>=(whoQ()?steps():S.players.length-1);
 function count(){return Object.keys(S.done).filter(k=>k[0]==S.set).length}
 function draw(){const key=HOST&&location.hash==='#answers';if(!key)K=null;else if($('#all'))keyOpen=$('#all').open;const z=key?K??live?.quiz??S.quiz:S.quiz;({Q,TB}=QZ[z]);L=themes(z);LT=ties(z);app.innerHTML=V[key?'key':S.screen]();
 $('#hc').textContent=key?'':'Code '+(HOST?store('trivia-game-code')||'':code);$('#hc').hidden=key||HOST;
@@ -675,8 +899,8 @@ for(let v=u*(S.screen==='board'||S.screen==='setup'?1.1:1.35);;v*=.97){app.style
 addEventListener('resize',()=>{if(!/INPUT|SELECT/.test(document.activeElement?.tagName))fit()});
 document.fonts?.ready.then(()=>fit());
 // the timer starts by itself for every open question, and again after a pass
-function auto(){if(!onKey()&&$('.time')&&S.screen==='question'&&S.q.res===undefined)timer()}
-function timer(){stop();left=+S.opts.secs;const show=()=>{const b=$('.time');if(!b)return stop();b.textContent=left>0?left+'s left':'Time’s up';b.classList.toggle('up',left<=0);if(left--<=0)clearInterval(tick)};show();tick=setInterval(show,1000)}
+function auto(){if(!onKey()&&$('.time')&&!fast()&&S.screen==='question'&&S.q.res===undefined)timer()}
+function timer(){stop();left=+secs();const show=()=>{const b=$('.time');if(!b)return stop();b.textContent=left>0?left+'s left':'Time’s up';b.classList.toggle('up',left<=0);if(left--<=0)clearInterval(tick)};show();tick=setInterval(show,1000)}
 const wipe=()=>{const z=S.quiz,o=S.opts,p=S.players.map(x=>({name:x.name,pts:0,tb:[]}));S=fresh(2,o);S.players=p;S.quiz=z};
 const toEnd=()=>{if(S.bz)S.screen='final';else{S.bz={ph:'lobby',n:0,r:0,who:null,no:[],ok:null};S.screen='buzz'}};
 const A={

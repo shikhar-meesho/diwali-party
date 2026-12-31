@@ -1,6 +1,6 @@
 # Trivia night
 
-A carrom-styled quiz game for 2 to 12 players or teams, played on one shared screen. Five quizzes of 70 questions, three New Year quizzes of 60 questions in popular formats (emoji, odd one out, name 3 and more), and a buzzer round, all in `index.html`. There is no build step.
+A carrom-styled quiz game for 2 to 12 players or teams, played on one shared screen. Five quizzes of 70 questions, three New Year quizzes of 65 questions, with a two-question Double trouble round and ×2/×3 multipliers, in popular formats (emoji, odd one out, name 3 and more), and a buzzer round, all in `index.html`. There is no build step.
 
 - **Play:** https://shikhar-diwali-party.onrender.com/trivia/
 - **Host view:** open `?host=1#answers` on the host's phone and enter the code from the game's top bar. The phone shows each answer and works as a remote: pick coins, mark answers, pass, undo, correct scores and run the buzzer round.

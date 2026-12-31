@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Trivia night game</title>
-<meta name="description" content="Eight quizzes, three made for New Year, and phone buzzers. Get your friends around one screen.">
+<meta name="description" content="Eight quizzes, three made for New Year, with multipliers and phone buzzers. Get your friends around one screen.">
 <meta property="og:title" content="Trivia night">
-<meta property="og:description" content="Eight quizzes, three made for New Year, and phone buzzers. Get your friends around one screen.">
+<meta property="og:description" content="Eight quizzes, three made for New Year, with multipliers and phone buzzers. Get your friends around one screen.">
 <meta property="og:type" content="website"><meta property="og:url" content="https://shikhar-diwali-party.onrender.com/trivia/">
 <meta property="og:image" content="https://shikhar-diwali-party.onrender.com/trivia/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -69,6 +69,8 @@ details{margin-top:18px}summary{cursor:pointer;min-height:44px;padding-top:10px;
 .ctl .board{box-shadow:0 8px 0 var(--deep);margin-bottom:24px;border-width:8px;padding:6px}.busy{opacity:.55;transition:opacity .2s}
 @media(max-width:560px){.ctl .grid{gap:5px 8px;padding:6px 8px 10px}.ctl .grid h3{font-size:16px;margin-top:2px}.ctl .coin,.ctl .hole{width:46px}}
 .rule{font-weight:600;margin:10px 0 0;padding-bottom:10px;border-bottom:2px solid #1d1a1c33}.emo{font-size:1.5em;letter-spacing:.08em;line-height:1.3}
+.foot{align-items:center;margin-bottom:14px}.mult{display:inline-flex;flex-wrap:wrap;gap:8px;align-items:center;font-weight:600;margin-right:10px}
+.ctl .mult{display:flex;margin:0 0 18px}.ctl .mult span{flex:1 0 100%}.ctl .mult button{flex:1}.ctl .foot .mult{display:none}
 /* TV and landscape screens: every size comes from --u (about 1% of the window height, set in fit()), so each screen fits without scrolling */
 .tv body{font-size:calc(var(--u)*3.3);line-height:1.35}
 .tv header,.tv main{width:100%;padding-inline:calc(var(--u)*3)}
@@ -99,6 +101,7 @@ details{margin-top:18px}summary{cursor:pointer;min-height:44px;padding-top:10px;
 .tv .old{font-size:calc(var(--u)*3.4);margin:calc(var(--u)*1.2) 0;padding-left:calc(var(--u)*4)}.tv .old li{margin-bottom:0}.tv .cl{margin-bottom:calc(var(--u)*1)}
 .tv .ans{padding:calc(var(--u)*1.4) calc(var(--u)*2.4);margin:0;border-radius:calc(var(--u)*1.6);font-size:calc(var(--u)*3.6)}.tv .ans b{font-size:calc(var(--u)*5.2)}
 .tv .rule{font-size:calc(var(--u)*3.4);margin:calc(var(--u)*.6) 0 0;padding-bottom:calc(var(--u)*1)}
+.tv .foot{margin:0}.tv .mult{gap:calc(var(--u)*1);flex-wrap:nowrap}.tv .mult button{min-width:calc(var(--u)*9)}
 .tv .big{font-size:calc(var(--u)*4.8);margin-bottom:calc(var(--u)*1.6)}.tv .time{min-width:7.5em}
 .tv ol.rank{max-width:calc(var(--u)*110);margin-bottom:calc(var(--u)*2)}.tv .rank li{padding:calc(var(--u)*1.1) calc(var(--u)*2.4);margin-bottom:calc(var(--u)*1);font-size:calc(var(--u)*3.8);break-inside:avoid;border-radius:calc(var(--u)*1.4)}.tv .rank b{font-size:calc(var(--u)*5)}.tv.many ol.rank{max-width:none;columns:2;column-gap:calc(var(--u)*3)}.tv .rank p{margin-bottom:calc(var(--u)*1)}
 .tv .guess{grid-template-columns:repeat(auto-fit,minmax(calc(var(--u)*24),1fr));gap:calc(var(--u)*1.4);margin-bottom:calc(var(--u)*2)}
@@ -110,9 +113,9 @@ details{margin-top:18px}summary{cursor:pointer;min-height:44px;padding-top:10px;
 </style>
 <main id="app" aria-live="polite"></main>
 <script>{
-let L=[["India fun facts","Mathematics","Desi meme origins","Popular anime","Shah Rukh Khan","Marvel Cinematic Universe","Who am I?"],["Desi pop culture","Tech","Olympics","2010s global pop music","Top content creators","Geography","Who am I?"]],NL=[["Indian street food","90s kid nostalgia","Scams and heists","Famous firsts and last words","Weird laws","Animals","Who am I?"],["Indian ads and slogans","Hollywood","Mythology","Startups and flops","Words English doesn’t have","Cricket controversies","Who am I?"]],NY=[["Emoji Bollywood","Connections","Two truths and a lie","Explained badly","S-R-K","Name 3 in 10 seconds"],["2026 rewind","Odd one out","Put in order","Guess the year","New Year around the world","Who am I?"]];
+let L=[["India fun facts","Mathematics","Desi meme origins","Popular anime","Shah Rukh Khan","Marvel Cinematic Universe","Who am I?"],["Desi pop culture","Tech","Olympics","2010s global pop music","Top content creators","Geography","Who am I?"]],NL=[["Indian street food","90s kid nostalgia","Scams and heists","Famous firsts and last words","Weird laws","Animals","Who am I?"],["Indian ads and slogans","Hollywood","Mythology","Startups and flops","Words English doesn’t have","Cricket controversies","Who am I?"]],NY=[["Emoji Bollywood","Connections","Two truths and a lie","Explained badly","S-R-K","Name 3 in 10 seconds"],["2026 rewind","Odd one out","Put in order","Guess the year","New Year around the world","Who am I?","Double trouble"]];
 // what to do, shown above each question
-const RULE={"Emoji Bollywood":"Name the Hindi film.","Connections":"What links all four?","Two truths and a lie":"Two are true. Which one is the lie?","Explained badly":"Name the film.","S-R-K":"Three separate clues. Give all three answers: one starting with S, one with R and one with K.","Name 3 in 10 seconds":"Any three that fit are right. After a pass, you can’t repeat an answer.","Odd one out":"Which one doesn’t belong, and why?","Guess the year":"All three happened in the same year. Which one?","Who am I?":"Only one answer is right. Guess from the clues."};
+const RULE={"Emoji Bollywood":"Name the Hindi film.","Connections":"What links all four?","Two truths and a lie":"Two are true. Which one is the lie?","Explained badly":"Name the film.","S-R-K":"Three separate clues. Give all three answers: one starting with S, one with R and one with K.","Name 3 in 10 seconds":"Any three that fit are right. After a pass, you can’t repeat an answer.","Double trouble":"Both right on the first try: full points. Otherwise each right answer is worth a quarter. No multiplier here.","Odd one out":"Which one doesn’t belong, and why?","Guess the year":"All three happened in the same year. Which one?","Who am I?":"Only one answer is right. Guess from the clues."};
 // quizzes 1 and 2 share the themes in L, 3 to 5 those in NL, the New Year ones those in NY.
 // A question with a list instead of a text shows one more clue after each pass: [[clues], answer, fact, kind]. TB is one tie-breaker for each of the first six themes of Set 1, then Set 2
 const QZ=[{Q:[[[["How many spokes does the wheel on India’s flag have?","24","It is the Ashoka Chakra."],
@@ -584,7 +587,12 @@ TB:[["In which year did McDonald’s open its first restaurant in India?",1996,"
 [["I am a Hindi film about three friends.<br>They fall out over one friend’s love for an older woman.","I made goatees and short hair cool.","I am set in Mumbai, Goa and Sydney.","I was Farhan Akhtar’s first film as a director."],"Dil Chahta Hai","It came out in 2001.","A film"],
 [["I am an app.<br>My creators first built an app called Burbn, then kept only the photos.","I borrowed Stories from Snapchat.","My first icon was a brown camera.","Meta owns me, and I am full of Reels."],"Instagram","It launched in 2010.","A brand"],
 [["I am something you cook at home.<br>I vanished from Indian shops for months in 2015.","I am named after a Swiss man called Julius.","Hostel students live on me.","I claim to be ready in two minutes."],"Maggi","Julius Maggi started the brand in the 1880s.","A food"],
-[["I am a very old city.<br>I have had more than one name.","I sit on two continents.","I was once Constantinople.","I am the biggest city in Turkey, but not its capital."],"Istanbul","The capital is Ankara.","A place"]]]],
+[["I am a very old city.<br>I have had more than one name.","I sit on two continents.","I was once Constantinople.","I am the biggest city in Turkey, but not its capital."],"Istanbul","The capital is Ankara.","A place"]],
+[["A. Which animal is on the Ferrari logo?<br>B. Which animal is on the Lamborghini logo?","A: A horse<br>B: A bull","","2"],
+["A. Who played Munna Bhai?<br>B. Who played his sidekick, Circuit?","A: Sanjay Dutt<br>B: Arshad Warsi","","2"],
+["A. What is the currency of Japan?<br>B. What is the currency of South Korea?","A: Yen<br>B: Won","","2"],
+["A. In which country is Machu Picchu?<br>B. In which country is the ancient city of Petra?","A: Peru<br>B: Jordan","","2"],
+["A. Which is the smallest country in the world?<br>B. Which is the smallest country in Asia?","A: Vatican City<br>B: Maldives","","2"]]]],
 TB:[["In which year did India’s first film with sound, Alam Ara, come out?",1931,""],
 ["How many countries are members of the United Nations?",193,"countries"],
 ["How many metres tall is Mount Everest?",8849,"metres"],
@@ -656,7 +664,12 @@ TB:[["In which year did India’s first film with sound, Alam Ara, come out?",19
 [["I am an animal.<br>I can recognise myself in a mirror.","I can’t jump.","My pregnancy lasts nearly two years.","I drink with my nose."],"Elephant","It sucks water into its trunk, then squirts it into its mouth.","An animal"],
 [["I am a character from a book.<br>I play the violin when I am thinking.","My best friend is a doctor.","My enemy is Moriarty.","I live at 221B Baker Street."],"Sherlock Holmes","Arthur Conan Doyle created him.","A character"],
 [["I live in your kitchen.<br>I always work under pressure.","People tell the time by the noise I make.","Your mother says “three, then switch it off”.","I whistle."],"Pressure cooker","Accept cooker.","A thing"],
-[["I am a country.<br>I measure my success in happiness.","I had no television until 1999.","My capital has no traffic lights.","I sit between India and China, and I start with B."],"Bhutan","The capital is Thimphu.","A place"]]]],
+[["I am a country.<br>I measure my success in happiness.","I had no television until 1999.","My capital has no traffic lights.","I sit between India and China, and I start with B."],"Bhutan","The capital is Thimphu.","A place"]],
+[["A. Which mouse does Tom chase?<br>B. Who is Scooby-Doo’s hungry best friend?","A: Jerry<br>B: Shaggy","","2"],
+["A. Which metal has the symbol Au?<br>B. Which metal has the symbol Fe?","A: Gold<br>B: Iron","","2"],
+["A. What do you call a baby kangaroo?<br>B. What do you call a baby swan?","A: A joey<br>B: A cygnet","","2"],
+["A. Who wrote “Jana Gana Mana”?<br>B. Who wrote “Vande Mataram”?","A: Rabindranath Tagore<br>B: Bankim Chandra Chattopadhyay","","2"],
+["A. Who directed Gangs of Wasseypur?<br>B. Who directed Masaan?","A: Anurag Kashyap<br>B: Neeraj Ghaywan","","2"]]]],
 TB:[["In which year did the film Mother India come out?",1957,""],
 ["How many dots are there on a pair of dice?",42,"dots"],
 ["How many languages are printed on an Indian banknote?",17,"languages"],
@@ -728,7 +741,12 @@ TB:[["In which year did the film Mother India come out?",1957,""],
 [["I am a game.<br>I was made in India to teach right from wrong.","You need luck to win me, not skill.","One bad roll can cost you the whole game.","I am full of snakes."],"Snakes and Ladders","Virtues took you up and vices took you down.","A thing"],
 [["I am a character in a Hindi film.<br>I make big decisions by tossing a coin.","My coin has the same face on both sides.","My best friend talks too much and loves Basanti.","Amitabh Bachchan played me in Sholay."],"Jai","The friend is Veeru.","A character"],
 [["I am a car brand.<br>I am named after a girl.","I am German.","My cars are a favourite of politicians and grooms.","My logo is a star with three points."],"Mercedes-Benz","Mercédès was the daughter of a businessman who sold the early cars.","A brand"],
-[["I am a place in India.<br>My name means “land of high passes”.","People visit me by motorbike.","The last scene of 3 Idiots was filmed at one of my lakes.","I became a union territory in 2019, and Leh is my main town."],"Ladakh","The lake is Pangong.","A place"]]]],
+[["I am a place in India.<br>My name means “land of high passes”.","People visit me by motorbike.","The last scene of 3 Idiots was filmed at one of my lakes.","I became a union territory in 2019, and Leh is my main town."],"Ladakh","The lake is Pangong.","A place"]],
+[["A. Which planet is closest to the Sun?<br>B. Which planet is furthest from the Sun?","A: Mercury<br>B: Neptune","","2"],
+["A. Which film won A.R. Rahman his Oscars?<br>B. Which song from RRR won an Oscar?","A: Slumdog Millionaire<br>B: Naatu Naatu","","2"],
+["A. How many players does a kabaddi team have on the mat?<br>B. How many players does a volleyball team have on court?","A: 7<br>B: 6","","2"],
+["A. In which state is Gir National Park?<br>B. In which state is Kaziranga National Park?","A: Gujarat<br>B: Assam","","2"],
+["A. Who painted The Starry Night?<br>B. Who painted Girl with a Pearl Earring?","A: Vincent van Gogh<br>B: Johannes Vermeer","","2"]]]],
 TB:[["In which year were the first Filmfare Awards held?",1954,""],
 ["How many pieces are on a chessboard at the start of a game?",32,"pieces"],
 ["How old was the oldest person ever recorded when she died?",122,"years"],
@@ -755,7 +773,8 @@ const BZ=[[["What is 15% of 200?","30"],["Which Avenger turns green when he gets
 const QN=["Quiz 1","Quiz 2","Quiz 3","Quiz 4","Quiz 5","New Year 1","New Year 2","New Year 3"],nextQ=()=>(S.quiz+1)%QZ.length,isWho=e=>Array.isArray(e[0]),steps=()=>Q[S.set][S.q.t][S.q.i][0].length-1,whoQ=()=>isWho(Q[S.set][S.q.t][S.q.i]),perSet=(k=S.set)=>Q[k].reduce((a,t)=>a+t.length,0),rows=()=>Math.max(...Q[S.set].map(t=>t.length));
 // clues shown so far: the newest large, the earlier ones above it
 const clues=(c,n)=>`${n?`<ol class="old">${c.slice(0,n).map(x=>`<li>${x}</li>`).join('')}</ol>`:''}<p class="ask">${c[n]}</p><p class="cl">Clue ${n+1} of ${c.length}</p>`;
-const themes=z=>QZ[z].L||L0,L0=L;const title=(l,q)=>q[3]==='S-R-K'?q[3]:l+(q[3]?' '+q[3]:''),rule=(l,q)=>RULE[title(l,q)]||RULE[l],ruleP=(l,q)=>rule(l,q)?`<p class="rule">${rule(l,q)}</p>`:'';
+const themes=z=>QZ[z].L||L0,L0=L;const isTwo=q=>q[3]==='2',cur=()=>Q[S.set][S.q.t][S.q.i],val=(q,i,out)=>isWho(q)?50-10*out:(isTwo(q)?20:10)*(i+1);
+const title=(l,q)=>isTwo(q)?l:q[3]==='S-R-K'?q[3]:l+(q[3]?' '+q[3]:''),rule=(l,q)=>RULE[title(l,q)]||RULE[l],ruleP=(l,q)=>rule(l,q)?`<p class="rule">${rule(l,q)}</p>`:'';
 const fast=()=>L[S.set][S.q.t].startsWith('Name 3'),secs=()=>fast()?10:S.opts.secs;const ties=z=>themes(z).flatMap(s=>s.slice(0,6));let LT=ties(0);const num=(v,n)=>Number(v).toLocaleString('en-IN',{useGrouping:!!TB[n][2]});
 const $=s=>document.querySelector(s),app=$('#app'),KEY='trivia-night-4';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -769,7 +788,14 @@ function act(f,stay){past.push(JSON.stringify(S));if(past.length>80)past.shift()
 // ranking: points first, then tie-breaker results in order
 const cmp=(a,b)=>{const A=S.players[a],B=S.players[b];if(A.pts!==B.pts)return B.pts-A.pts;for(let i=0;i<Math.max(A.tb.length,B.tb.length);i++){const d=(B.tb[i]||0)-(A.tb[i]||0);if(d)return d}return 0};
 const groups=()=>{const o=S.players.map((_,i)=>i).sort(cmp),g=[];for(const i of o){const l=g[g.length-1];l&&!cmp(l[0],i)?l.push(i):g.push([i])}return g};
-const worth=()=>{if(whoQ())return 50-10*S.q.out.length;const v=(S.q.i+1)*10;return S.q.out.length&&S.opts.half?v/2:v};
+// a multiplier counts only for the player who asked for it; a passed question is back to normal points
+const worth=()=>{const q=S.q,c=cur(),v=val(c,q.i,q.out.length);if(!q.out.length)return v*(q.m||1);return S.opts.half&&!isWho(c)&&!isTwo(c)?v/2:v};
+const fine=()=>{const q=S.q;if(!q.out.length&&q.m>1)S.players[q.who].pts-=worth()};
+const fined=()=>{const q=S.q;return q.m>1&&(q.out.length||q.res<0)?`<p class="big">${esc(nm(q.out[0]??q.who))} loses ${val(cur(),q.i,0)*q.m} points for a wrong answer at ×${q.m}.</p>`:''};
+const mults=()=>`<span class="mult"><span>Multiplier for this turn</span>${[1,2,3].map(m=>`<button data-a="mult" data-v="${m}" class="${m===(S.mult||1)?'ok':''}" aria-pressed="${m===(S.mult||1)}">${m>1?'×'+m:'Off'}</button>`).join('')}</span>`;
+// two questions at once: both on the first try pay in full, any other right answer pays a quarter
+const twoMsg=()=>{const g=S.q.got,v=val(cur(),S.q.i,0),[a,b]=g;if(a==null&&b==null)return 'Nobody got either. No points.';if(a===b)return `${esc(nm(a))} got both: ${S.q.full?v:v/2} points.`;return ['A','B'].map((l,k)=>g[k]==null?`Nobody got ${l}.`:`${esc(nm(g[k]))} gets ${v/4} for ${l}.`).join(' ')};
+const twoBtns=()=>{const g=S.q.got,o=g.map(x=>x==null);return (o[0]&&o[1]?'<button class="ok" data-a="both">Both right</button>':'')+(o[0]?`<button class="ok" data-a="one" data-v="0">${o[1]?'Only A':'A is right'}</button>`:'')+(o[1]?`<button class="ok" data-a="one" data-v="1">${o[0]?'Only B':'B is right'}</button>`:'')};
 const strip=(on,out=[])=>`<ul class="players">${S.players.map((p,i)=>`<li class="${i===on?'on':out.includes(i)?'out':''}"><span>${esc(nm(i))}</span><b>${p.pts}</b></li>`).join('')}</ul>`;
 const standings=btn=>{let place=1;return `<ol class="rank">${groups().map(g=>{const p=place;place+=g.length;return g.map((i,k)=>`<li class="${p===1?'first':''}"><b>${p}${g.length>1?'=':''}</b><span>${esc(nm(i))}</span><b>${S.players[i].pts}</b></li>`).join('')+(btn&&g.length>1&&S.tbUsed.length<TB.length?`<p><button class="go" data-a="tie" data-v="${g.join()}">Break the tie for ${ord(p)}</button></p>`:'')}).join('')}</ol>`};
 const ord=n=>n+(['th','st','nd','rd'][n%100>10&&n%100<14?0:n%10]||'th');
@@ -802,23 +828,23 @@ const redrawKey=()=>{if(onKey()&&!/INPUT|SELECT/.test(document.activeElement?.ta
 function tell(){if(HOST)return;const q=S.q,o={v:1,at:Math.max(Date.now(),(pending?.at||0)+1),quiz:S.quiz,set:S.set,screen:S.screen};
 if(S.screen==='question'&&q)Object.assign(o,{t:q.t,i:q.i,out:q.out.length,end:q.res===undefined?0:q.res<0?2:1});
 o.teams=S.players.length;o.boot=boot;if(S.screen==='buzz')Object.assign(o,{ph:S.bz.ph,n:S.bz.n,r:S.bz.r,who:S.bz.who,no:S.bz.no,ok:S.bz.ok,on:[...phones.values()]});
-const t=S.tie;o.undo=past.length>0;o.st={pl:S.players.map(p=>[p.pts,...p.tb]),done:S.done,turn:S.turn,q:q&&{t:q.t,i:q.i,who:q.who,out:q.out,res:q.res},tie:t&&{g:t.g,n:t.n,v:t.v,over:!!t.over,w:t.w},bz:S.bz,used:S.tbUsed,opts:S.opts};
+const t=S.tie;o.undo=past.length>0;o.st={pl:S.players.map(p=>[p.pts,...p.tb]),done:S.done,turn:S.turn,q:q&&{t:q.t,i:q.i,who:q.who,out:q.out,res:q.res,m:q.m,got:q.got,full:q.full},mult:S.mult,tie:t&&{g:t.g,n:t.n,v:t.v,over:!!t.over,w:t.w},bz:S.bz,used:S.tbUsed,opts:S.opts};
 if(S.screen==='tie'&&S.tie?.n!=null)o.tie=S.tie.n;pending=o;link?.send(o)}
 // rebuild the game's state from a message. The relays are public, so keep only values of the right type and size.
 function read(o){try{const s=o.st,Z=QZ[o.quiz],I=(v,a,b)=>{if(!Number.isInteger(v)||v<a||v>b)throw 0;return v},n=I(s.pl.length,2,12),P=v=>I(v,0,n-1),list=(a,g)=>{if(!Array.isArray(a)||a.length>40)throw 0;return a.map(g)},opt=(v,g)=>v==null?v:g(v);
 if(!Object.hasOwn(CTL,o.screen))throw 0;const done={};for(const k of Object.keys(s.done)){if(!/^[01],\d,[0-4]$/.test(k))throw 0;done[k]=I(s.done[k],-1,n-1)}
-const cell=(t,i)=>{if(!Z.Q[o.set][t]?.[i])throw 0},q=s.q&&{t:I(s.q.t,0,9),i:I(s.q.i,0,4),who:P(s.q.who),out:list(s.q.out,P),res:s.q.res==null?undefined:I(s.q.res,-1,n-1)};if(q)cell(q.t,q.i);
+const cell=(t,i)=>{if(!Z.Q[o.set][t]?.[i])throw 0},q=s.q&&{t:I(s.q.t,0,9),i:I(s.q.i,0,4),who:P(s.q.who),out:list(s.q.out,P),res:s.q.res==null?undefined:I(s.q.res,-1,n-1),m:I(s.q.m??1,1,3),got:list(s.q.got||[null,null],v=>opt(v,P)??null).slice(0,2),full:!!s.q.full};if(q)cell(q.t,q.i);
 const e=s.tie,tie=e&&{g:list(e.g,P),n:opt(e.n,v=>I(v,0,Z.TB.length-1)),v:{},over:!!e.over,w:list(e.w||[],P)};if(tie){for(const p of tie.g){const v=e.v?.[p];if(v!==''&&v!=null&&Number.isFinite(+v))tie.v[p]=+v}if(tie.over&&!(tie.w.length&&tie.g.every(p=>p in tie.v)))throw 0}
 const b=s.bz,bz=b&&{ph:o.ph??b.ph,n:I(b.n,0,9),who:opt(b.who,P),no:list(b.no,P),ok:opt(b.ok,P)};
 if(o.screen==='question'&&!q||o.screen==='tie'&&!tie||o.screen==='buzz'&&!bz)throw 0;o.on=list(o.on||[],P);
-return{remote:true,quiz:o.quiz,screen:o.screen,set:o.set,players:s.pl.map(p=>({name:'',pts:I(p[0],-1e6,1e6),tb:list(p.slice(1),v=>I(v,-12,0))})),done,turn:P(s.turn),q,tie,bz,tbUsed:list(s.used,v=>I(v,0,Z.TB.length-1)),opts:{secs:I(s.opts.secs,0,60),eyes:s.opts.eyes==='host'?'host':'all',half:!!s.opts.half}}}catch(e){return null}}
+return{remote:true,mult:I(s.mult??1,1,3),quiz:o.quiz,screen:o.screen,set:o.set,players:s.pl.map(p=>({name:'',pts:I(p[0],-1e6,1e6),tb:list(p.slice(1),v=>I(v,-12,0))})),done,turn:P(s.turn),q,tie,bz,tbUsed:list(s.used,v=>I(v,0,Z.TB.length-1)),opts:{secs:I(s.opts.secs,0,60),eyes:s.opts.eyes==='host'?'host':'all',half:!!s.opts.half}}}catch(e){return null}}
 function got(o){const n=(v,m)=>Number.isInteger(v)&&v>=0&&v<m;if(!o||o.v!==1||!n(o.quiz,QZ.length)||!n(o.set,2)||!(o.at>(live?.at||0)))return;
 if(o.screen==='question'&&!(n(o.t,9)&&n(o.i,5)&&QZ[o.quiz].Q[o.set][o.t]?.[o.i]&&n(o.out,12)))return;if(o.tie!==undefined&&!n(o.tie,QZ[o.quiz].TB.length))return;if(o.screen==='buzz'&&!(n(o.n,10)&&['lobby','read','open','hit','end'].includes(o.ph)))return;
 const id=x=>x&&[x.quiz,x.set,x.screen,x.t,x.i,x.tie,x.screen==='buzz'?x.n:''].join(),moved=id(o)!==id(live);o.s=read(o);live=o;clearTimeout(sent);sent=0;lost=false;app.classList.remove('busy');if(moved){K=null;adjOpen=false;for(const k in draft)delete draft[k]}redrawKey();if(moved&&onKey())scrollTo(0,0)}
 const nowCard=()=>{const o=live,Z=o&&QZ[o.quiz];
 if(PAIR&&!code)return `<form id="pair" class="card"><p class="big">Enter the code from the game screen</p><div class="row"><input id="code" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Host code" style="max-width:180px;text-transform:uppercase"><button class="go">Connect</button></div></form>`;
 if(status==='off'&&!o)return `<div class="card"><p class="big">Can’t reach the game screen</p><p>Use the full answer key below for now. This page keeps trying.</p></div>`;
-if(o?.screen==='question'){const[ask,ans,fact]=Z.Q[o.set][o.t][o.i];return `<div class="card"><p class="meta"><span>${title(themes(o.quiz)[o.set][o.t],Z.Q[o.set][o.t][o.i])}</span><span>${Array.isArray(ask)?50-10*o.out:(o.i+1)*10} points</span></p>${ruleP(themes(o.quiz)[o.set][o.t],Z.Q[o.set][o.t][o.i])}<p class="ans" style="max-width:none;margin:12px 0"><b class="huge">${ans}</b>${fact}</p>${Array.isArray(ask)?`<ol class="old all">${ask.map((x,k)=>`<li class="${k===o.out?'now':''}">${x}</li>`).join('')}</ol>`:`<p style="font-size:19px;margin:0 0 8px">${ask}</p>`}<p style="margin:0"><b>${o.end===1?'Answered correctly':o.end===2?'Nobody got it':o.name?esc(o.name)+' is answering':'Waiting for an answer'}</b>${o.out?`, passed ${o.out} time${o.out>1?'s':''}`:''}</p></div>`}
+if(o?.screen==='question'){const[ask,ans,fact]=Z.Q[o.set][o.t][o.i];return `<div class="card"><p class="meta"><span>${title(themes(o.quiz)[o.set][o.t],Z.Q[o.set][o.t][o.i])}</span><span>${(o.s?.q?.m>1&&!o.out?o.s.q.m:1)*val(Z.Q[o.set][o.t][o.i],o.i,o.out)} points</span></p>${ruleP(themes(o.quiz)[o.set][o.t],Z.Q[o.set][o.t][o.i])}<p class="ans" style="max-width:none;margin:12px 0"><b class="huge">${ans}</b>${fact}</p>${Array.isArray(ask)?`<ol class="old all">${ask.map((x,k)=>`<li class="${k===o.out?'now':''}">${x}</li>`).join('')}</ol>`:`<p style="font-size:19px;margin:0 0 8px">${ask}</p>`}<p style="margin:0"><b>${o.end===1?'Answered correctly':o.end===2?'Nobody got it':o.name?esc(o.name)+' is answering':'Waiting for an answer'}</b>${o.out?`, passed ${o.out} time${o.out>1?'s':''}`:''}</p></div>`}
 if(o?.screen==='tie'&&o.tie!==undefined){const[ask,ans,unit]=Z.TB[o.tie];return `<div class="card"><p class="meta"><span>Tie-breaker: ${ties(o.quiz)[o.tie]}</span></p><p class="ans" style="max-width:none;margin:12px 0"><b class="huge">${Number(ans).toLocaleString('en-IN',{useGrouping:!!unit})} ${unit}</b></p><p style="font-size:19px;margin:0">${ask}</p></div>`}
 if(o?.screen==='buzz')return hostBuzz(o);
 return `<div class="card"><p class="big" style="margin:0">${status==='wait'?'Connecting to the game screen':'Waiting for the next coin'}</p><p style="margin:8px 0 0">The answer shows here as soon as a question is picked.</p></div>`};
@@ -840,8 +866,8 @@ c.on('close',()=>set(false));c.on('error',()=>{});
 c.on('message',(t,m)=>{let x;try{x=JSON.parse(m.toString())}catch(e){return}t===topic?got(x):HOST?0:t.endsWith('/in')?fromPlayer(x):fromHost(x)});return c});
 link={send(o){clients.forEach(c=>{if(c.connected)c.publish(topic,JSON.stringify(o),{qos:1,retain:true})})},cmd(o){clients.forEach(c=>{if(c.connected)c.publish(topic+'/host',JSON.stringify(o),{qos:1})})}}
 }).catch(()=>{status='off';redrawKey()});
-const qCtl=()=>{const q=S.q,over=q.res!==undefined,n=S.players.length,who=whoQ(),last=lastTry(),next=(q.who+1)%n;return (over?`<p class="big">${q.res<0?'Nobody got it. No points.':`${esc(nm(q.res))} gets ${worth()} points.`}</p><button class="go" data-a="next">${count()>=perSet()-1?(S.set?'See the final scores':'See the scores'):`Next: ${esc(nm((S.turn+1)%n))} picks`}</button>`:
-`<p class="big">${q.out.length?'Passed to ':''}${esc(nm(q.who))}${q.out.length?'':' to answer'}</p><div class="row"><button class="ok" data-a="right">Correct</button><button class="go" data-a="wrong">${last?'Wrong, show the answer':`Wrong, ${who?'next clue for':'pass to'} ${esc(nm(next))}`}</button>${secs()?`<button class="time" data-a="time" aria-label="Restart the timer" title="Restart the timer">${fast()?'Start 10 seconds':S.remote?'Restart timer':S.opts.secs+'s left'}</button>`:''}<button data-a="giveup">Nobody knows</button></div>`)};
+const qCtl=()=>{const q=S.q,over=q.res!==undefined,n=S.players.length,who=whoQ(),two=isTwo(cur()),last=lastTry(),next=(q.who+1)%n;return (over?`<p class="big">${two?twoMsg():q.res<0?'Nobody got it. No points.':`${esc(nm(q.res))} gets ${worth()} points${q.m>1&&!q.out.length?' at ×'+q.m:''}.`}</p>${fined()}<button class="go" data-a="next">${count()>=perSet()-1?(S.set?'See the final scores':'See the scores'):`Next: ${esc(nm((S.turn+1)%n))} picks`}</button>`:
+`${fined()}<p class="big">${two&&q.got.some(x=>x!=null)?`${q.got[0]!=null?'A':'B'} is done. ${q.got[0]!=null?'B':'A'} goes to `:q.out.length?'Passed to ':''}${esc(nm(q.who))}${q.out.length?'':' to answer'}${q.m>1&&!q.out.length?' at ×'+q.m:''}</p><div class="row">${two?twoBtns():'<button class="ok" data-a="right">Correct</button>'}<button class="go" data-a="wrong">${last?'Wrong, show the answer':`Wrong, ${who?'next clue for':'pass to'} ${esc(nm(next))}`}</button>${secs()?`<button class="time" data-a="time" aria-label="Restart the timer" title="Restart the timer">${fast()?'Start 10 seconds':S.remote?'Restart timer':S.opts.secs+'s left'}</button>`:''}<button data-a="giveup">Nobody knows</button></div>`)};
 const tMsg=t=>t.w.length>1?'Still level: '+t.w.map(i=>esc(nm(i))).join(' and ')+'.':esc(nm(t.w[0]))+' is closest.';
 const tCtl=()=>{const t=S.tie;return (t.over?`<p class="big">${tMsg(t)}</p><ul class="players">${t.g.map(i=>`<li><span>${esc(nm(i))}</span><b>${num(t.v[i],t.n)}</b></li>`).join('')}</ul><button class="go" data-a="tiedone">Back to the final scores</button>`:
 `<p>Write your guesses on paper first, then enter them all.</p><div class="guess">${t.g.map(i=>`<label>${esc(nm(i))}<input id="g${i}" data-g="${i}" type="number" inputmode="decimal" value="${esc(t.v[i]??'')}"></label>`).join('')}</div><button class="go" data-a="check">Compare guesses</button><p id="err" role="status"></p>`)};
@@ -849,7 +875,7 @@ const tCtl=()=>{const t=S.tie;return (t.over?`<p class="big">${tMsg(t)}</p><ul c
 const sel=(o,l,v,a)=>`<label>${l}<select data-o="${o}">${a.map(([x,t])=>`<option value="${x}" ${String(x)===String(v)?'selected':''}>${t}</option>`).join('')}</select></label>`;
 const CTL={
 setup(){const n=S.players.length;return `<h1>Set up the game</h1><div class="pick">${pick(S.quiz,'quiz')}</div><div class="step"><button data-a="less" aria-label="Fewer players" ${n<3?'disabled':''}>−</button><output>${n}</output><button data-a="more" aria-label="More players" ${n>11?'disabled':''}>+</button><span>players or teams</span></div><div class="opts">${sel('eyes','Who can see the TV?',S.opts.eyes,[['all','Everyone (answers stay hidden)'],['host','Only the host (answers shown)']])}${sel('secs','Answer timer',S.opts.secs,[[15,'15 seconds'],[30,'30 seconds'],[60,'60 seconds'],[0,'No timer']])}${sel('half','A passed question is worth',S.opts.half?1:'',[['','Full points'],[1,'Half points']])}</div><p class="note">Type the players’ names on the TV. This page calls them Player 1, Player 2 and so on, in the same order.</p><button class="go" data-a="start">Start Set 1</button>`},
-board:()=>V.board(),question:()=>nowCard()+qCtl()+strip(S.q.res===undefined?S.q.who:S.q.res),half:()=>V.half(),final:()=>V.final(),
+board:()=>mults()+V.board(),question:()=>nowCard()+qCtl()+strip(S.q.res===undefined?S.q.who:S.q.res),half:()=>V.half(),final:()=>V.final(),
 tie:()=>S.tie.n===null?V.tie():nowCard()+tCtl(),
 buzz:()=>nowCard()+(S.bz.ph==='lobby'?`<p>${new Set(live.on).size} of ${S.players.length} teams have a phone ready.</p>`:strip(S.bz.ph==='hit'?S.bz.who:S.bz.ok??-1,S.bz.no)+(S.bz.ph==='end'?adjust():''))};
 let sent=0,lost=false,warn='';const draft={};
@@ -868,12 +894,12 @@ setup(){const n=S.players.length,all=perSet(0)+perSet(1),x=all%n;return `<div cl
 <label>Answer timer<select id="secs" data-o="secs"><option value="15">15 seconds</option><option value="30">30 seconds</option><option value="60">60 seconds</option><option value="0">No timer</option></select></label>
 <label>A passed question is worth<select id="half" data-o="half"><option value="">Full points</option><option value="1">Half points</option></select></label></div>
 <div class="row"><button class="go" data-a="start">Start Set 1</button>${HOST?'<a class="btn" href="#answers">Open host view</a>':''}</div>
-<p class="note" style="margin-top:16px">${x?`With ${n} players, the ${all} questions don’t split evenly: the first ${x} get${x===1?'s':''} one extra turn.`:`Everyone gets ${all/n} turns across both sets.`}</p><p class="note">Coins marked ? have clues. They start at 50 points. Each pass adds a clue and takes 10 points off.</p></div></div>${art}</div>`},
+<p class="note" style="margin-top:16px">${x?`With ${n} players, the ${all} questions don’t split evenly: the first ${x} get${x===1?'s':''} one extra turn.`:`Everyone gets ${all/n} turns across both sets.`}</p><p class="note">Coins marked ? have clues. They start at 50 points. Each pass adds a clue and takes 10 points off.</p><p class="note">Before picking a coin, a player can ask for ×2 or ×3. A wrong answer then costs that many points.</p></div></div>${art}</div>`},
 board(){return `<h1>${esc(nm(S.turn))}, pick a coin</h1><p class="note">${QN[S.quiz]} · Set ${S.set+1} of 2. ${perSet()-count()} questions left.</p>${strip(S.turn)}
-<div class="board"><div class="grid" style="--n:${rows()};--m:${Q[S.set].length}">${L[S.set].map((t,c)=>`<h3>${t}</h3>`+Array.from({length:rows()},(_,i)=>{if(!Q[S.set][c][i])return '<span></span>';const d=S.done[[S.set,c,i]];return d===undefined?`<button class="coin ${i===4?'q':(i+c)%2?'w':'k'}" data-a="open" data-v="${c},${i}" aria-label="${t}, ${isWho(Q[S.set][c][i])?'mystery '+(i+1):(i+1)*10+' points'}">${isWho(Q[S.set][c][i])?'?':(i+1)*10}</button>`:`<span class="hole">${d<0?'':S.remote?'P'+(d+1):esc(nm(d).slice(0,3))}</span>`}).join('')).join('')}</div></div>
-<button data-a="endset">${S.set?'Finish the game now':'End Set 1 now'}</button>${adjust()}`},
+<div class="board"><div class="grid" style="--n:${rows()};--m:${Q[S.set].length}">${L[S.set].map((t,c)=>`<h3>${t}</h3>`+Array.from({length:rows()},(_,i)=>{if(!Q[S.set][c][i])return '<span></span>';const d=S.done[[S.set,c,i]];return d===undefined?`<button class="coin ${i===4?'q':(i+c)%2?'w':'k'}" data-a="open" data-v="${c},${i}" aria-label="${t}, ${isWho(Q[S.set][c][i])?'mystery '+(i+1):val(Q[S.set][c][i],i,0)+' points'}">${isWho(Q[S.set][c][i])?'?':val(Q[S.set][c][i],i,0)}</button>`:`<span class="hole">${d<0?'':S.remote?'P'+(d+1):esc(nm(d).slice(0,3))}</span>`}).join('')).join('')}</div></div>
+<div class="row foot">${mults()}<button data-a="endset">${S.set?'Finish the game now':'End Set 1 now'}</button></div>${adjust()}`},
 question(){const q=S.q,[ask,ans,fact]=Q[S.set][q.t][q.i],over=q.res!==undefined,n=S.players.length,who=Array.isArray(ask),last=lastTry(),next=(q.who+1)%n;
-return `${strip(over?(q.res<0?-1:q.res):q.who,who?[]:q.out)}<div class="card"><p class="meta"><span>${title(L[S.set][q.t],Q[S.set][q.t][q.i])}</span><span>${worth()} points</span></p>${ruleP(L[S.set][q.t],Q[S.set][q.t][q.i])}${who?clues(ask,over&&q.res<0?ask.length-1:q.out.length):`<p class="ask">${ask}</p>`}${over||S.opts.eyes==='host'?`<p class="ans" style="max-width:none"><b>${ans}</b>${fact}</p>`:''}</div>`+qCtl()},
+return `${strip(over?(q.res<0?-1:q.res):q.who,who?[]:q.out)}<div class="card"><p class="meta"><span>${title(L[S.set][q.t],Q[S.set][q.t][q.i])}</span><span>${isTwo(cur())?val(cur(),q.i,0):worth()} points${q.m>1&&!q.out.length?' (×'+q.m+')':''}</span></p>${ruleP(L[S.set][q.t],Q[S.set][q.t][q.i])}${who?clues(ask,over&&q.res<0?ask.length-1:q.out.length):`<p class="ask">${ask}</p>`}${over||S.opts.eyes==='host'?`<p class="ans" style="max-width:none"><b>${ans}</b>${fact}</p>`:''}</div>`+qCtl()},
 half(){return `<h1>Set 1 is done</h1>${standings()}<div class="row"><button class="go" data-a="set2">Start Set 2</button><button data-a="finish">Finish here</button></div>${adjust()}`},
 buzz(){const b=S.bz,[ask,ans]=BZ[S.quiz][b.n],on=[...phones.values()];
 if(b.ph==='lobby')return `<h1>Last round: buzzers</h1><div class="join"><div class="qr">${qr(buzzUrl())}</div><div><p class="big">Scan this with your phone, then tap your team number</p><ol class="nums">${S.players.map((p,i)=>`<li class="${on.includes(i)?'in':''}"><b>${i+1}</b><span>${esc(nm(i))}</span><span>${on.includes(i)?'Ready':'Waiting'}</span></li>`).join('')}</ol><p>Ten quick questions. First to buzz answers: 20 points if right, 10 off if wrong. Press too early and you’re locked for 2 seconds.</p><p class="note">Can’t scan? Open ${esc(buzzUrl().replace(/^https?:\/\//,''))}</p></div></div><div class="row">${bzBtns('lobby')}</div>`;
@@ -881,7 +907,7 @@ return `${strip(b.ph==='hit'?b.who:b.ph==='end'&&b.ok!=null?b.ok:-1,b.no)}<div c
 final(){const g=groups()[0],tied=g.length>1;return `<h1>${tied?(S.tbUsed.length<TB.length?'It’s a tie for first':'Shared win'):esc(nm(g[0]))+' wins'}</h1>${standings(true)}<div class="row"><button class="ok" data-a="other">Play ${QN[nextQ()]} with the same players</button><button data-a="again">New game</button></div>${adjust()}`},
 tie(){const t=S.tie;if(t.n===null)return `<h1>Pick a tie-breaker theme</h1><p>${t.g.map(i=>esc(nm(i))).join(', ')} are level. The closest number wins.</p><div class="row">${LT.map((l,n)=>S.tbUsed.includes(n)?'':`<button class="ok" data-a="theme" data-v="${n}">${l}</button>`).join('')}</div>`;
 const[ask,ans,unit]=TB[t.n];return `<h1>Tie-breaker</h1><div class="card"><p class="meta"><span>${LT[t.n]}</span><span>Closest number wins</span></p><p class="ask">${ask}</p>${t.over||S.opts.eyes==='host'?`<p class="ans" style="max-width:none"><b>${num(ans,t.n)} ${unit}</b></p>`:''}</div>`+tCtl()},
-key(){return `${live?.s?ctl():'<h1>Host view</h1>'+nowCard()}<p class="row">${PAIR&&code?`<span class="note">Code ${esc(code)}</span><button data-a="unpair">Change code</button>`:''}<a class="btn" href="#">Open the game instead</a></p><details id="all" ${keyOpen?'open':''}><summary>Full answer key, ${QN[K??live?.quiz??S.quiz]}</summary><div class="pick">${pick(K??live?.quiz??S.quiz,'kq')}</div><div class="key">${Q.map((s,n)=>s.map((t,c)=>`<section><h3>Set ${n+1}: ${L[n][c]}</h3><dl>${t.map((q,i)=>`<dt>${isWho(q)?q[0].join(' '):(i+1)*10+'. '+q[0]}</dt><dd>${q[1]}</dd>`).join('')}</dl></section>`).join('')).join('')}<section><h3>Tie-breakers</h3><dl>${TB.map((q,n)=>`<dt>${LT[n]}. ${q[0]}</dt><dd>${num(q[1],n)} ${q[2]}</dd>`).join('')}</dl></section></div></details>`}
+key(){return `${live?.s?ctl():'<h1>Host view</h1>'+nowCard()}<p class="row">${PAIR&&code?`<span class="note">Code ${esc(code)}</span><button data-a="unpair">Change code</button>`:''}<a class="btn" href="#">Open the game instead</a></p><details id="all" ${keyOpen?'open':''}><summary>Full answer key, ${QN[K??live?.quiz??S.quiz]}</summary><div class="pick">${pick(K??live?.quiz??S.quiz,'kq')}</div><div class="key">${Q.map((s,n)=>s.map((t,c)=>`<section><h3>Set ${n+1}: ${L[n][c]}</h3><dl>${t.map((q,i)=>`<dt>${isWho(q)?q[0].join(' '):val(q,i,0)+'. '+q[0]}</dt><dd>${q[1]}</dd>`).join('')}</dl></section>`).join('')).join('')}<section><h3>Tie-breakers</h3><dl>${TB.map((q,n)=>`<dt>${LT[n]}. ${q[0]}</dt><dd>${num(q[1],n)} ${q[2]}</dd>`).join('')}</dl></section></div></details>`}
 };
 const lastTry=()=>S.q.out.length>=(whoQ()?steps():S.players.length-1);
 function count(){return Object.keys(S.done).filter(k=>k[0]==S.set).length}
@@ -905,10 +931,13 @@ const wipe=()=>{const z=S.quiz,o=S.opts,p=S.players.map(x=>({name:x.name,pts:0,t
 const toEnd=()=>{if(S.bz)S.screen='final';else{S.bz={ph:'lobby',n:0,r:0,who:null,no:[],ok:null};S.screen='buzz'}};
 const A={
 less(){S.players.pop()},more(){S.players.push({name:'',pts:0,tb:[]})},start(){S.screen='board'},
-open(v){const[t,i]=v.split(',').map(Number);S.q={t,i,who:S.turn,out:[]};S.screen='question'},
+open(v){const[t,i]=v.split(',').map(Number);const c=Q[S.set][t][i];S.q={t,i,who:S.turn,out:[],m:isTwo(c)?1:S.mult||1,got:[null,null]};S.mult=1;S.screen='question'},
 right(){S.players[S.q.who].pts+=worth();S.q.res=S.q.who},
-wrong(){const q=S.q;if(lastTry())q.res=-1;else{q.out.push(q.who);q.who=(q.who+1)%S.players.length}},
-giveup(){S.q.res=-1},
+mult(v){S.mult=+v},
+both(){const q=S.q,v=val(cur(),q.i,0);q.full=!q.out.length;S.players[q.who].pts+=q.full?v:v/2;q.got=[q.who,q.who];q.res=q.who},
+one(v){const q=S.q;S.players[q.who].pts+=val(cur(),q.i,0)/4;q.got[+v]=q.who;if(q.got.every(x=>x!=null)||lastTry())q.res=q.who;else{q.out.push(q.who);q.who=(q.who+1)%S.players.length}},
+wrong(){const q=S.q;fine();if(lastTry())q.res=q.got?.find(x=>x!=null)??-1;else{q.out.push(q.who);q.who=(q.who+1)%S.players.length}},
+giveup(){fine();S.q.res=S.q.got?.find(x=>x!=null)??-1},
 next(){const q=S.q;S.done[[S.set,q.t,q.i]]=q.res;S.q=null;S.turn=(S.turn+1)%S.players.length;if(count()<perSet())S.screen='board';else if(S.set)toEnd();else S.screen='half'},
 endset(){if(S.set)toEnd();else S.screen='half'},set2(){S.set=1;S.screen='board'},finish(){toEnd()},
 setpts(){},
@@ -927,7 +956,7 @@ if(onKey()){if(a==='kq'){K=+b.dataset.v;return draw()}if(a==='unpair'){code='';l
 if(a==='undo'){stop();adjOpen=!!$('#fix')?.open;S=JSON.parse(past.pop());if(S.bz?.ph==='open')S.bz.r=Date.now();save();draw();auto();return tell()}
 if(a==='time'){timer();return tell()}
 if(a==='check'&&S.tie.g.some(i=>S.tie.v[i]===undefined||S.tie.v[i]==='')){$('#err').textContent='Enter a number for every player.';return}
-act(()=>A[a](b.dataset.v),a==='adj'||a==='setpts')});
+act(()=>A[a](b.dataset.v),a==='adj'||a==='setpts'||a==='mult')});
 document.addEventListener('submit',e=>{if(e.target.id!=='pair')return;e.preventDefault();const v=$('#code').value.trim().toUpperCase();if(!/^[A-Z]{5}$/.test(v))return $('#code').focus();code=store('trivia-host-code',v);status='wait';live=null;$('#code').blur();draw();linkUp();stayOn()});
 document.addEventListener('focusin',e=>{if(e.target.dataset.s!==undefined)e.target.select()});
 document.addEventListener('keydown',e=>{const i=e.target.dataset?.s;if(e.key==='Enter'&&i!==undefined){e.preventDefault();if(onKey())return remote('setpts');act(()=>{},true);$('#s'+i)?.focus()}});
